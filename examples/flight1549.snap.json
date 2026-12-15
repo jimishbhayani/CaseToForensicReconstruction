@@ -1,0 +1,99 @@
+{
+  "case_id": "flight1549",
+  "model": "subq-snap-1.3",
+  "systemone_url": "https://api.subq.ai/v1/systemone",
+  "metrics": {
+    "case_id": "flight1549",
+    "title": "US Airways flight 1549 bird strike and Hudson River ditching",
+    "source_tokens": 63279,
+    "entities": 4,
+    "events": 13,
+    "sightlines": 0,
+    "tracks": 4,
+    "contradictions": 3,
+    "citations": 45,
+    "cited_documents": [
+      "NTSB-AAR-1003"
+    ],
+    "witness_tracks": 1,
+    "telemetry_tracks": 1,
+    "official_tracks": 1,
+    "reconstructed_tracks": 1
+  },
+  "verification": {
+    "total": 45,
+    "exact_quote": 43,
+    "normalized_quote": 2,
+    "doc_match": 45,
+    "loc_match": 44,
+    "verified": 44,
+    "verification_rate": 0.9778,
+    "by_status": {
+      "verified_exact": 42,
+      "verified_normalized": 2,
+      "loc_mismatch": 1
+    }
+  },
+  "snap": {
+    "citations_grounded": {
+      "type": "noul",
+      "noul": 0.9999245405197144
+    },
+    "competing_accounts_separated": {
+      "type": "noul",
+      "noul": 0.9998935461044312
+    },
+    "reconstruction_quality": {
+      "type": "score",
+      "score": 2.098151821643114,
+      "legend": {
+        "0": "Incomplete",
+        "1": "Basic",
+        "2": "Solid",
+        "3": "Courtroom-grade"
+      },
+      "probabilities": {
+        "0": 0.0020552589558064938,
+        "1": 0.03771989420056343,
+        "2": 0.8202425837516785,
+        "3": 0.13998225331306458
+      },
+      "confidence": 0.818187334574759
+    }
+  },
+  "snap_status": "ok",
+  "raw_response": {
+    "model": "subq-snap-1.3",
+    "answers": {
+      "citations_grounded": {
+        "type": "noul",
+        "noul": 0.9999245405197144
+      },
+      "competing_accounts_separated": {
+        "type": "noul",
+        "noul": 0.9998935461044312
+      },
+      "reconstruction_quality": {
+        "type": "score",
+        "score": 2.098151821643114,
+        "legend": {
+          "0": "Incomplete",
+          "1": "Basic",
+          "2": "Solid",
+          "3": "Courtroom-grade"
+        },
+        "probabilities": {
+          "0": 0.0020552589558064938,
+          "1": 0.03771989420056343,
+          "2": 0.8202425837516785,
+          "3": 0.13998225331306458
+        },
+        "confidence": 0.818187334574759
+      }
+    },
+    "usage": {
+      "input_tokens": 11705,
+      "output_tokens": 0
+    }
+  }
+}

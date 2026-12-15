@@ -1,0 +1,622 @@
+{
+  "scene": "examples/keybridge.scene.json",
+  "corpus": "data/blinded/keybridge.txt",
+  "summary": {
+    "total": 40,
+    "exact_quote": 37,
+    "normalized_quote": 3,
+    "doc_match": 40,
+    "loc_match": 36,
+    "verified": 36,
+    "verification_rate": 0.9,
+    "by_status": {
+      "verified_exact": 33,
+      "verified_normalized": 3,
+      "loc_mismatch": 4
+    }
+  },
+  "results": [
+    {
+      "path": "landmarks[0].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.25",
+      "quote": "the southern pier that supported the central span",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.25",
+        "p.231"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[0].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.49",
+      "quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.49"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[1].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.69",
+      "quote": "The clear space between the two piers was 1,100 feet wide",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.69"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[2].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.109",
+      "quote": "The channel was 700 feet wide and 4 miles long",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.109"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[3].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.69",
+      "quote": "The centers of Dolphin 1 and Dolphin 2 were located 489 feet west of the",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.69"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[4].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.69",
+      "quote": "The centers of Dolphin 1 and Dolphin 2 were located 489 feet west of the",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.69"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[5].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.62",
+      "quote": "continuous steel through-truss bridge",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.62"
+      ],
+      "note": ""
+    },
+    {
+      "path": "entities[0].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.80",
+      "quote": "Length (overall) 983.9 ft (299.9 m)",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.80"
+      ],
+      "note": ""
+    },
+    {
+      "path": "entities[0].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.80",
+      "quote": "Breadth (max.) 158.1 ft (48.2 m)",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.80"
+      ],
+      "note": ""
+    },
+    {
+      "path": "entities[1].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.62",
+      "quote": "continuous steel through-truss bridge",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.62"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[0].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.37",
+      "quote": "the Dali experienced a loss of low-voltage",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.37"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[0].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.37",
+      "quote": "heading of 142°, and its bow was about 3,200 feet",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.37"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[1].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.40",
+      "quote": "at 0125:08 (-4:01), the main engine shut down, and propulsion was lost",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.40"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[2].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.224",
+      "quote": "Swinging to starboard, wheel on hard port sir",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.224"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[2].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.40",
+      "quote": "none of the three steering gear pumps were powered",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.40"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[3].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.41",
+      "quote": "restoring power to the LV switchboard",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.41"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[4].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.42",
+      "quote": "At 0126:10 (-2:59), 70 seconds after the blackout",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "p.43"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[5].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.44",
+      "quote": "At 0126:38 (-2:31), the senior pilot requested tugboat assistance by radio.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.44"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[6].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.44",
+      "quote": "At 0127:02 (-2:07), with the vessel at 7.9 knots (9.1 mph) and about 1,500 feet",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.44"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[7].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.44",
+      "quote": "The vessel then experienced both an HV and LV switchboard blackout",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.44"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[8].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.48",
+      "quote": "At 0127:46 (-1:23), the ship was about 939 feet (less than one ship length)",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.48"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[8].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.48",
+      "quote": "on a heading of 156.6°",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.48"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[9].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.49",
+      "quote": "At 0128:10 (-0:59)",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.49"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[9].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.49",
+      "quote": "began to ground in the mud near Pier 17",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.49"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[10].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.49",
+      "quote": "confirmed he had been able to manually release the brake and let go the anchor",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.49"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[11].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.49",
+      "quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.49"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[12].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.50",
+      "quote": "At 0129:22, about 13 seconds after the initial impact, Pier 17 collapsed.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "p.51"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[0].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.37",
+      "quote": "heading of 142°, and its bow was about 3,200 feet",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.37"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[0].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.48",
+      "quote": "At 0127:46 (-1:23), the ship was about 939 feet (less than one ship length)",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.48"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[0].evidence[2]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.49",
+      "quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.49"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[1].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.223",
+      "quote": "We have steering.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.223"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[1].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.224",
+      "quote": "Swinging to starboard, wheel on hard port sir",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.224"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[2].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.39",
+      "quote": "stopped recording parametric data",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.39",
+        "p.223"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[2].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.39",
+      "quote": "continued to transmit location, speed, heading, course, and rate of turn data",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.39"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.223",
+      "quote": "We have steering.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.223"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.40",
+      "quote": "none of the three steering gear pumps were powered",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.40"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[2]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.41",
+      "quote": "rudder, which was midships at the time of the blackout, could not be moved",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.41"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[0]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.42",
+      "quote": "At 0126:10 (-2:59), 70 seconds after the blackout",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "p.43"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[1]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.85",
+      "quote": "within 45 seconds of the loss of power",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "p.84"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[2]",
+      "doc_id": "NTSB-MIR-2540",
+      "loc": "p.85",
+      "quote": "During testing, the EDG successfully started and connected to the emergency bus in less than 45 seconds.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.85"
+      ],
+      "note": ""
+    }
+  ]
+}

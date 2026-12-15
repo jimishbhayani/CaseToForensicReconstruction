@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/blinded/
+node_modules/
+dist/
+out/
+*.mp4
+.env
+
+.remotion/

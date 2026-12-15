@@ -1,0 +1,1077 @@
+{
+  "schema_version": "1.0",
+  "case_meta": {
+    "case_id": "flight1549",
+    "title": "US Airways flight 1549 bird strike and Hudson River ditching",
+    "source_corpus": "data/blinded/flight1549.txt",
+    "case_type": "aviation",
+    "accident_date": "2009-01-15",
+    "location": "Hudson River near Weehawken, New Jersey",
+    "jurisdiction": "National Transportation Safety Board",
+    "compiled_by": "SubQ Savant",
+    "model": null,
+    "generated_at": null,
+    "source_documents": [
+      "NTSB-AAR-1003"
+    ],
+    "notes": "Local coordinates are a schematic reconstruction in meters from the supplied corpus only; origin is the runway 4 departure area at LGA, +x east and +y north."
+  },
+  "map_bounds": {
+    "min_x": -25000.0,
+    "max_x": 7200.0,
+    "min_y": -10000.0,
+    "max_y": 15000.0,
+    "units": "meters",
+    "origin_description": "Runway 4 departure end at LaGuardia Airport; +x east, +y north, local schematic meters.",
+    "north_axis_deg": 0.0
+  },
+  "landmarks": [
+    {
+      "id": "lga_airport",
+      "name": "LaGuardia Airport (LGA)",
+      "kind": "airport",
+      "x": 0.0,
+      "y": 0.0,
+      "z": null,
+      "uncertainty_m": 500.0,
+      "description": "Departure airport and local origin.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.42",
+          "verbatim_quote": "8 miles from midtown Manhattan and is at sea level.",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "lga_runway_4",
+      "name": "LGA runway 4",
+      "kind": "runway",
+      "x": 0.0,
+      "y": 0.0,
+      "z": null,
+      "uncertainty_m": 200.0,
+      "description": "Takeoff runway used by flight 1549.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.18",
+          "verbatim_quote": "cleared the flight for takeoff from runway 4",
+          "source_kind": "cvr",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "lga_runway_22_approach_end",
+      "name": "Approach end of LGA runway 22",
+      "kind": "runway",
+      "x": -2000.0,
+      "y": -1000.0,
+      "z": null,
+      "uncertainty_m": 1000.0,
+      "description": "Reference point used by the FDR data for the bird-encounter distance.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.19",
+          "verbatim_quote": "approach end of runway 22 at LGA",
+          "source_kind": "telemetry",
+          "witness": "FDR",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "lga_runway_31",
+      "name": "LGA runway 31",
+      "kind": "runway",
+      "x": 1000.0,
+      "y": -1500.0,
+      "z": null,
+      "uncertainty_m": 1000.0,
+      "description": "Runway offered to the flight during the return attempt.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.20",
+          "verbatim_quote": "runway three one",
+          "source_kind": "atc",
+          "witness": "LGA departure controller",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "teb_airport",
+      "name": "Teterboro Airport (TEB)",
+      "kind": "airport",
+      "x": -16000.0,
+      "y": 8000.0,
+      "z": null,
+      "uncertainty_m": 2000.0,
+      "description": "Alternate airport considered after the dual engine loss.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.20",
+          "verbatim_quote": "off your right side is Teterboro Airport [TEB]",
+          "source_kind": "atc",
+          "witness": "LGA departure controller",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ewr_airport",
+      "name": "Newark Liberty International Airport (EWR)",
+      "kind": "airport",
+      "x": -18000.0,
+      "y": -2000.0,
+      "z": null,
+      "uncertainty_m": 2000.0,
+      "description": "Airport mentioned by ATC as another landing option.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.201",
+          "verbatim_quote": "runway uh two nine available at Newark",
+          "source_kind": "atc",
+          "witness": "LGA departure controller",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "hudson_river",
+      "name": "Hudson River",
+      "kind": "channel",
+      "x": -13000.0,
+      "y": 4000.0,
+      "z": null,
+      "uncertainty_m": 3000.0,
+      "description": "Water area used for the ditching.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.18",
+          "verbatim_quote": "ditched on the Hudson River",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "port_imperial_terminal",
+      "name": "NY WW Port Imperial Ferry Terminal",
+      "kind": "pier",
+      "x": -13500.0,
+      "y": 3500.0,
+      "z": null,
+      "uncertainty_m": 1500.0,
+      "description": "Central triage site and ferry terminal near the ditching location.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.62",
+          "verbatim_quote": "Port Imperial Ferry",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "central_park_asos",
+      "name": "Central Park ASOS",
+      "kind": "other",
+      "x": -10425.0,
+      "y": 4000.0,
+      "z": null,
+      "uncertainty_m": 1000.0,
+      "description": "Closest automated surface observing system to the accident site.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.41",
+          "verbatim_quote": "about 1.6 miles east of the accident site in Central Park",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "aircraft_us1549",
+      "name": "US Airways flight 1549",
+      "kind": "aircraft",
+      "role": "accident airplane",
+      "description": "Airbus A320-214, registration N106US, ditched on the Hudson River after bird ingestion and loss of thrust in both engines.",
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "initial_x": 0.0,
+      "initial_y": 0.0,
+      "color": null,
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.18",
+          "verbatim_quote": "Airbus Industrie A320-214, N106US",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "canada_geese_flock",
+      "name": "Canada goose flock",
+      "kind": "wildlife",
+      "role": "bird flock struck during climb",
+      "description": "Canada goose remains were identified from engine and airframe samples.",
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "initial_x": 5000.0,
+      "initial_y": 6000.0,
+      "color": null,
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.66",
+          "verbatim_quote": "Canada goose (Branta canadensis)",
+          "source_kind": "physical_evidence",
+          "witness": "Smithsonian Feather Identification Laboratory",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "helicopter_n461sa",
+      "name": "AS350 helicopter N461SA",
+      "kind": "aircraft",
+      "role": "air-tour helicopter near the Hudson River",
+      "description": "One of two AS350 helicopters operating nearby when the airplane passed close above it.",
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "initial_x": -12000.0,
+      "initial_y": 4500.0,
+      "color": null,
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.45",
+          "verbatim_quote": "two AS350 helicopters (N152TA and N461SA)",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ferry_thomas_jefferson",
+      "name": "Thomas Jefferson ferry",
+      "kind": "vessel",
+      "role": "NY Waterway rescue ferry",
+      "description": "One of the NY Waterway ferries that responded and recovered occupants.",
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "initial_x": -13000.0,
+      "initial_y": 3000.0,
+      "color": null,
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.63",
+          "verbatim_quote": "Thomas Jefferson, NY WW Ferry",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    }
+  ],
+  "timeline_events": [
+    {
+      "id": "ev_takeoff",
+      "time": "1524:54",
+      "time_seconds": 0.0,
+      "kind": "other",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": "lga_runway_4",
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "heading_deg": 40.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 0.0,
+      "description": "Takeoff clearance from runway 4; thrust levers advanced at 1524:57.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.18",
+          "verbatim_quote": "cleared the flight for takeoff from runway 4",
+          "source_kind": "cvr",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.64",
+          "verbatim_quote": "At 1524:57, both thrust levers were advanced",
+          "source_kind": "telemetry",
+          "witness": "FDR",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_bird_impact",
+      "time": "1527:11",
+      "time_seconds": 137.0,
+      "kind": "impact",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": 5000.0,
+      "y": 6000.0,
+      "z": 859.0,
+      "heading_deg": 40.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 85.0,
+      "description": "Bird encounter at 2,818 feet agl; CVR recorded thumps and shuddering.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.19",
+          "verbatim_quote": "2,818 feet above ground level (agl)",
+          "source_kind": "telemetry",
+          "witness": "FDR",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.186",
+          "verbatim_quote": "birds.",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_engine_rollback",
+      "time": "1527:15",
+      "time_seconds": 141.0,
+      "kind": "engine_failure",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": 5200.0,
+      "y": 6200.0,
+      "z": 860.0,
+      "heading_deg": 40.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 84.0,
+      "description": "Both engines began rolling back after the bird encounter.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.19",
+          "verbatim_quote": "speeds started to decelerate",
+          "source_kind": "telemetry",
+          "witness": "FDR",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.187",
+          "verbatim_quote": "we got one rol- both of 'em rolling back.",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_captain_takes_control",
+      "time": "1527:23",
+      "time_seconds": 149.0,
+      "kind": "other",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": 5400.0,
+      "y": 6400.0,
+      "z": 870.0,
+      "heading_deg": 40.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 84.0,
+      "description": "Captain took control of the airplane.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.187",
+          "verbatim_quote": "my aircraft.",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_peak_altitude",
+      "time": "1527:30",
+      "time_seconds": 156.0,
+      "kind": "climb",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": 6000.0,
+      "y": 7000.0,
+      "z": 932.0,
+      "heading_deg": 40.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 95.0,
+      "description": "Highest altitude reached, about 3,060 feet, at about 185 KCAS.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.64",
+          "verbatim_quote": "highest altitude of about 3,060 feet",
+          "source_kind": "telemetry",
+          "witness": "FDR",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_mayday",
+      "time": "1527:33",
+      "time_seconds": 159.0,
+      "kind": "mayday",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": 5600.0,
+      "y": 6600.0,
+      "z": 900.0,
+      "heading_deg": 40.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 82.0,
+      "description": "Captain declared mayday and reported loss of thrust in both engines.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.189",
+          "verbatim_quote": "mayday mayday mayday.",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_left_turn_220",
+      "time": "1527:46",
+      "time_seconds": 172.0,
+      "kind": "turn",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": 5500.0,
+      "y": 6500.0,
+      "z": 850.0,
+      "heading_deg": 220.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 84.0,
+      "description": "ATC instruction to turn left heading 220 was acknowledged.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.190",
+          "verbatim_quote": "two two zero.",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_unable_runway",
+      "time": "1528:10",
+      "time_seconds": 196.0,
+      "kind": "descent",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": 4000.0,
+      "y": 5000.0,
+      "z": 500.0,
+      "heading_deg": 220.0,
+      "tilt_deg": -5.0,
+      "speed_mps": 108.0,
+      "description": "Captain replied unable and said the flight might end up in the Hudson.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.191",
+          "verbatim_quote": "we're unable. we may end up in the Hudson.",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_teterboro_request",
+      "time": "1529:03",
+      "time_seconds": 249.0,
+      "kind": "turn",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": "teb_airport",
+      "x": -2000.0,
+      "y": 3000.0,
+      "z": 400.0,
+      "heading_deg": 220.0,
+      "tilt_deg": -4.0,
+      "speed_mps": 95.0,
+      "description": "Captain accepted ATC suggestion to try Teterboro.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.194",
+          "verbatim_quote": "you wanna try and go to Teterboro?",
+          "source_kind": "atc",
+          "witness": "LGA departure controller",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_brace_call",
+      "time": "1529:11",
+      "time_seconds": 257.0,
+      "kind": "other",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": -6000.0,
+      "y": 3500.0,
+      "z": 300.0,
+      "heading_deg": 220.0,
+      "tilt_deg": -3.0,
+      "speed_mps": 92.0,
+      "description": "Captain made the brace-for-impact PA.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.195",
+          "verbatim_quote": "this is the Captain brace for impact.",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_right_turn_280",
+      "time": "1529:21",
+      "time_seconds": 267.0,
+      "kind": "turn",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": -7000.0,
+      "y": 3800.0,
+      "z": 260.0,
+      "heading_deg": 280.0,
+      "tilt_deg": -3.0,
+      "speed_mps": 90.0,
+      "description": "ATC instructed a right turn to 280 while offering Teterboro runway 1.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.195",
+          "verbatim_quote": "turn right two eight zero",
+          "source_kind": "atc",
+          "witness": "LGA departure controller",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_ditching",
+      "time": "1530:43",
+      "time_seconds": 349.0,
+      "kind": "ditching",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": "hudson_river",
+      "x": -13000.0,
+      "y": 4000.0,
+      "z": 0.0,
+      "heading_deg": 280.0,
+      "tilt_deg": 9.5,
+      "speed_mps": 64.3,
+      "description": "Airplane touched down on the Hudson River at 125 KCAS with pitch 9.5 degrees.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.65",
+          "verbatim_quote": "125 KCAS with a pitch angle of 9.5°",
+          "source_kind": "telemetry",
+          "witness": "FDR",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_evacuation",
+      "time": "1530:58",
+      "time_seconds": 364.0,
+      "kind": "evacuation",
+      "entity_id": "aircraft_us1549",
+      "landmark_id": null,
+      "x": -13000.0,
+      "y": 4000.0,
+      "z": 0.0,
+      "heading_deg": 280.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 0.0,
+      "description": "Evacuation began; left overwing exits opened.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.58",
+          "verbatim_quote": "left overwing exits opened",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    }
+  ],
+  "narrative_tracks": [
+    {
+      "id": "track_fdr_cvr",
+      "label": "FDR/CVR reconstructed flight path",
+      "account_type": "telemetry",
+      "source_name": "FDR and CVR",
+      "entity_id": "aircraft_us1549",
+      "confidence": 0.9,
+      "waypoints": [
+        {
+          "time": "1524:57",
+          "time_seconds": 0.0,
+          "x": 0.0,
+          "y": 0.0,
+          "heading_deg": 40.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 0.0,
+          "note": "thrust levers advanced"
+        },
+        {
+          "time": "1527:11",
+          "time_seconds": 137.0,
+          "x": 5000.0,
+          "y": 6000.0,
+          "heading_deg": 40.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 85.0,
+          "note": "bird encounter"
+        },
+        {
+          "time": "1527:30",
+          "time_seconds": 156.0,
+          "x": 6000.0,
+          "y": 7000.0,
+          "heading_deg": 40.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 95.0,
+          "note": "highest altitude"
+        },
+        {
+          "time": "1528:10",
+          "time_seconds": 196.0,
+          "x": 4000.0,
+          "y": 5000.0,
+          "heading_deg": 220.0,
+          "tilt_deg": -5.0,
+          "speed_mps": 108.0,
+          "note": "descent after return was judged impossible"
+        },
+        {
+          "time": "1529:21",
+          "time_seconds": 267.0,
+          "x": -7000.0,
+          "y": 3800.0,
+          "heading_deg": 280.0,
+          "tilt_deg": -3.0,
+          "speed_mps": 90.0,
+          "note": "right turn toward 280"
+        },
+        {
+          "time": "1530:43",
+          "time_seconds": 349.0,
+          "x": -13000.0,
+          "y": 4000.0,
+          "heading_deg": 280.0,
+          "tilt_deg": 9.5,
+          "speed_mps": 64.3,
+          "note": "Hudson River touchdown"
+        }
+      ],
+      "summary": "FDR/CVR-derived path from runway 4 takeoff through bird strike, loss of thrust, turn, and Hudson ditching.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.64",
+          "verbatim_quote": "highest altitude of about 3,060 feet",
+          "source_kind": "telemetry",
+          "witness": "FDR",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.65",
+          "verbatim_quote": "125 KCAS with a pitch angle of 9.5°",
+          "source_kind": "telemetry",
+          "witness": "FDR",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "track_atc",
+      "label": "ATC radar and radio account",
+      "account_type": "official",
+      "source_name": "LGA departure control and TRACON radar",
+      "entity_id": "aircraft_us1549",
+      "confidence": 0.7,
+      "waypoints": [
+        {
+          "time": "1527:33",
+          "time_seconds": 159.0,
+          "x": 5600.0,
+          "y": 6600.0,
+          "heading_deg": 40.0,
+          "tilt_deg": null,
+          "speed_mps": 82.0,
+          "note": "mayday received"
+        },
+        {
+          "time": "1528:10",
+          "time_seconds": 196.0,
+          "x": 4000.0,
+          "y": 5000.0,
+          "heading_deg": 220.0,
+          "tilt_deg": null,
+          "speed_mps": 108.0,
+          "note": "return offer declined"
+        },
+        {
+          "time": "1529:53",
+          "time_seconds": 299.0,
+          "x": -10000.0,
+          "y": 3900.0,
+          "heading_deg": 280.0,
+          "tilt_deg": null,
+          "speed_mps": 80.0,
+          "note": "radar contact lost"
+        }
+      ],
+      "summary": "Controller and radar view: mayday, return attempts, Teterboro offer, and eventual radar contact loss.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.20",
+          "verbatim_quote": "turn right 280°",
+          "source_kind": "atc",
+          "witness": "LGA departure controller",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.20",
+          "verbatim_quote": "lost radar contact",
+          "source_kind": "atc",
+          "witness": "LGA departure controller",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "track_captain",
+      "label": "Captain's decision account",
+      "account_type": "witness",
+      "source_name": "Captain interview statements",
+      "entity_id": "aircraft_us1549",
+      "confidence": 0.65,
+      "waypoints": [
+        {
+          "time": "1527:23",
+          "time_seconds": 149.0,
+          "x": 5400.0,
+          "y": 6400.0,
+          "heading_deg": 40.0,
+          "tilt_deg": null,
+          "speed_mps": 84.0,
+          "note": "my aircraft"
+        },
+        {
+          "time": "1528:10",
+          "time_seconds": 196.0,
+          "x": 4000.0,
+          "y": 5000.0,
+          "heading_deg": 220.0,
+          "tilt_deg": null,
+          "speed_mps": 108.0,
+          "note": "unable runway; Hudson likely"
+        },
+        {
+          "time": "1529:03",
+          "time_seconds": 249.0,
+          "x": -2000.0,
+          "y": 3000.0,
+          "heading_deg": 220.0,
+          "tilt_deg": null,
+          "speed_mps": 95.0,
+          "note": "Teterboro considered"
+        },
+        {
+          "time": "1529:28",
+          "time_seconds": 274.0,
+          "x": -7500.0,
+          "y": 3800.0,
+          "heading_deg": 280.0,
+          "tilt_deg": null,
+          "speed_mps": 90.0,
+          "note": "Hudson chosen"
+        },
+        {
+          "time": "1530:43",
+          "time_seconds": 349.0,
+          "x": -13000.0,
+          "y": 4000.0,
+          "heading_deg": 280.0,
+          "tilt_deg": 9.5,
+          "speed_mps": 64.0,
+          "note": "ditching"
+        }
+      ],
+      "summary": "Captain described LGA as not possible and Teterboro as too far, too low, and too slow, selecting the Hudson.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.71",
+          "verbatim_quote": "returning to LGA was not possible",
+          "source_kind": "witness_testimony",
+          "witness": "Captain",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.72",
+          "verbatim_quote": "too far away, too low, and too slow",
+          "source_kind": "witness_testimony",
+          "witness": "Captain",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "track_simulation",
+      "label": "Simulator return-to-airport trials",
+      "account_type": "reconstructed",
+      "source_name": "Airbus/NTSB flight simulations",
+      "entity_id": "aircraft_us1549",
+      "confidence": 0.55,
+      "waypoints": [
+        {
+          "time": "1527:33",
+          "time_seconds": 159.0,
+          "x": 1000.0,
+          "y": -1500.0,
+          "heading_deg": 220.0,
+          "tilt_deg": null,
+          "speed_mps": null,
+          "note": "immediate-turn simulation toward LGA runway 13"
+        },
+        {
+          "time": "1528:08",
+          "time_seconds": 194.0,
+          "x": -16000.0,
+          "y": 8000.0,
+          "heading_deg": 280.0,
+          "tilt_deg": null,
+          "speed_mps": null,
+          "note": "Teterboro runway 19 option"
+        }
+      ],
+      "summary": "Engineering-simulator runs tested immediate returns to LGA or TEB after thrust loss; a delayed return was unsuccessful.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.67",
+          "verbatim_quote": "eight of the 15 runs",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "contradiction_call_sign",
+      "topic": "Call sign used for flight 1549",
+      "description": "ATC radio traffic referred to Cactus 1539/1529, while the aircraft and CVR identify Cactus 1549.",
+      "track_ids": [
+        "track_atc",
+        "track_fdr_cvr"
+      ],
+      "event_ids": [
+        "ev_mayday"
+      ],
+      "discrepancy_time_s": null,
+      "discrepancy_distance_m": null,
+      "severity": "low",
+      "resolution": "The NTSB notes that the flight number was 1549, not 1539; the sequencer controller later provided the correct call sign.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.19",
+          "verbatim_quote": "flight number was 1549 not 1539",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.189",
+          "verbatim_quote": "Cactus fifteen thirty nine",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.44",
+          "verbatim_quote": "Cactus 1549",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "contradiction_return_lga",
+      "topic": "Feasibility of returning to LGA",
+      "description": "The captain judged a return to LGA not possible and called it an irrevocable choice; simulator runs found that immediate turns could land successfully in 8 of 15 runs, while a return after a 35-second delay was unsuccessful.",
+      "track_ids": [
+        "track_captain",
+        "track_simulation"
+      ],
+      "event_ids": [
+        "ev_unable_runway"
+      ],
+      "discrepancy_time_s": 35.0,
+      "discrepancy_distance_m": null,
+      "severity": "medium",
+      "resolution": "The simulator successes did not account for real-world recognition and decision delay; the delayed run failed.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.71",
+          "verbatim_quote": "returning to LGA was not possible",
+          "source_kind": "witness_testimony",
+          "witness": "Captain",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.67",
+          "verbatim_quote": "eight of the 15 runs",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.67",
+          "verbatim_quote": "after a 35-second delay",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "contradiction_left_engine",
+      "topic": "Left engine recovery indication",
+      "description": "The captain remarked that the left engine was coming back up, but FDR-derived data show the left engine master switch was moved OFF at 1529:27 with N2 about 83 percent, then ON about 10 seconds later at about 39 percent, and the crew later called no relight.",
+      "track_ids": [
+        "track_captain",
+        "track_fdr_cvr"
+      ],
+      "event_ids": [
+        "ev_engine_rollback"
+      ],
+      "discrepancy_time_s": 10.0,
+      "discrepancy_distance_m": null,
+      "severity": "medium",
+      "resolution": "The apparent left-engine response did not result in a sustained relight.",
+      "evidence": [
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.20",
+          "verbatim_quote": "coming back up a little bit",
+          "source_kind": "cvr",
+          "witness": "Captain",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.72",
+          "verbatim_quote": "N2 speed was about 83 percent",
+          "source_kind": "telemetry",
+          "witness": "FDR-derived engine data",
+          "note": null
+        },
+        {
+          "doc_id": "NTSB-AAR-1003",
+          "loc": "p.197",
+          "verbatim_quote": "no relight.",
+          "source_kind": "cvr",
+          "witness": "First Officer",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "landmark_count": 9,
+    "entity_count": 4,
+    "timeline_event_count": 13,
+    "sightline_count": 0,
+    "narrative_track_count": 4,
+    "contradiction_count": 3,
+    "citation_count": 45,
+    "source_documents": 1,
+    "source_tokens": 63279
+  }
+}

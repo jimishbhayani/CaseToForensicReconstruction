@@ -1,0 +1,128 @@
+{
+  "case_id": "titanic",
+  "model": "subq-snap-1.3",
+  "systemone_url": "https://api.subq.ai/v1/systemone",
+  "metrics": {
+    "case_id": "titanic",
+    "title": "Loss of the SS Titanic, 14-15 April 1912",
+    "source_tokens": 3089852,
+    "entities": 4,
+    "events": 16,
+    "sightlines": 5,
+    "tracks": 12,
+    "contradictions": 6,
+    "citations": 55,
+    "cited_documents": [
+      "BOT-D01-Order",
+      "BOT-D02",
+      "BOT-D02-Jewell01",
+      "BOT-D02-Scarrott01",
+      "BOT-D03-Hichens01",
+      "BOT-D05-Cavell01",
+      "BOT-D06-Rule01",
+      "BOT-D07-Lord01",
+      "BOT-D07-Stone01",
+      "BOT-D09-Mackay01",
+      "BOT-D10-Barr01",
+      "BOT-D12-Lightoller01",
+      "BOT-D13-Boxhall01",
+      "BOT-D13-Lowe01",
+      "BOT-D13-Pitman01",
+      "BOT-D15-Hendrickson01",
+      "BOT-D21-Hayes01",
+      "BOT-D30-Arguments01",
+      "BOT-D36-Arguments03",
+      "US-D01-Rostron01",
+      "US-D02-Bride01",
+      "US-D05-Rowe01",
+      "US-D07-Buley01",
+      "US-D08-Lord01",
+      "US-D09-Moore01",
+      "US-D10-PVMT01",
+      "US-D17-KnappMemo01",
+      "US-D17-KnappMemo03"
+    ],
+    "witness_tracks": 8,
+    "telemetry_tracks": 1,
+    "official_tracks": 0,
+    "reconstructed_tracks": 3
+  },
+  "verification": {
+    "total": 55,
+    "exact_quote": 47,
+    "normalized_quote": 1,
+    "doc_match": 52,
+    "loc_match": 34,
+    "verified": 34,
+    "verification_rate": 0.6182,
+    "by_status": {
+      "verified_exact": 33,
+      "loc_mismatch": 14,
+      "doc_mismatch": 3,
+      "verified_normalized": 1,
+      "not_found": 4
+    }
+  },
+  "snap": {
+    "citations_grounded": {
+      "type": "noul",
+      "noul": 0.9996569156646729
+    },
+    "competing_accounts_separated": {
+      "type": "noul",
+      "noul": 0.9998341798782349
+    },
+    "reconstruction_quality": {
+      "type": "score",
+      "score": 2.2015260830521584,
+      "legend": {
+        "0": "Incomplete",
+        "1": "Basic",
+        "2": "Solid",
+        "3": "Courtroom-grade"
+      },
+      "probabilities": {
+        "0": 0.002821047557517886,
+        "1": 0.042371176183223724,
+        "2": 0.7052683234214783,
+        "3": 0.24953942000865936
+      },
+      "confidence": 0.7024473086930811
+    }
+  },
+  "snap_status": "ok",
+  "raw_response": {
+    "model": "subq-snap-1.3",
+    "answers": {
+      "citations_grounded": {
+        "type": "noul",
+        "noul": 0.9996569156646729
+      },
+      "competing_accounts_separated": {
+        "type": "noul",
+        "noul": 0.9998341798782349
+      },
+      "reconstruction_quality": {
+        "type": "score",
+        "score": 2.2015260830521584,
+        "legend": {
+          "0": "Incomplete",
+          "1": "Basic",
+          "2": "Solid",
+          "3": "Courtroom-grade"
+        },
+        "probabilities": {
+          "0": 0.002821047557517886,
+          "1": 0.042371176183223724,
+          "2": 0.7052683234214783,
+          "3": 0.24953942000865936
+        },
+        "confidence": 0.7024473086930811
+      }
+    },
+    "usage": {
+      "input_tokens": 18657,
+      "output_tokens": 0
+    }
+  }
+}

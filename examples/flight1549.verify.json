@@ -1,0 +1,711 @@
+{
+  "scene": "examples/flight1549.scene.json",
+  "corpus": "data/blinded/flight1549.txt",
+  "summary": {
+    "total": 45,
+    "exact_quote": 43,
+    "normalized_quote": 2,
+    "doc_match": 45,
+    "loc_match": 44,
+    "verified": 44,
+    "verification_rate": 0.9778,
+    "by_status": {
+      "verified_exact": 42,
+      "verified_normalized": 2,
+      "loc_mismatch": 1
+    }
+  },
+  "results": [
+    {
+      "path": "landmarks[0].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.42",
+      "quote": "8 miles from midtown Manhattan and is at sea level.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.42"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[1].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.18",
+      "quote": "cleared the flight for takeoff from runway 4",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.18"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[2].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.19",
+      "quote": "approach end of runway 22 at LGA",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[3].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.20",
+      "quote": "runway three one",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.20",
+        "p.151",
+        "p.192"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[4].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.20",
+      "quote": "off your right side is Teterboro Airport [TEB]",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.20"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[5].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.201",
+      "quote": "runway uh two nine available at Newark",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.201"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[6].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.18",
+      "quote": "ditched on the Hudson River",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.18",
+        "p.62",
+        "p.149"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[7].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.62",
+      "quote": "Port Imperial Ferry",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.62",
+        "p.63",
+        "p.64"
+      ],
+      "note": ""
+    },
+    {
+      "path": "landmarks[8].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.41",
+      "quote": "about 1.6 miles east of the accident site in Central Park",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.41"
+      ],
+      "note": ""
+    },
+    {
+      "path": "entities[0].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.18",
+      "quote": "Airbus Industrie A320-214, N106US",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.18"
+      ],
+      "note": ""
+    },
+    {
+      "path": "entities[1].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.66",
+      "quote": "Canada goose (Branta canadensis)",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.66"
+      ],
+      "note": ""
+    },
+    {
+      "path": "entities[2].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.45",
+      "quote": "two AS350 helicopters (N152TA and N461SA)",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.45"
+      ],
+      "note": ""
+    },
+    {
+      "path": "entities[3].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.63",
+      "quote": "Thomas Jefferson, NY WW Ferry",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.63"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[0].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.18",
+      "quote": "cleared the flight for takeoff from runway 4",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.18"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[0].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.64",
+      "quote": "At 1524:57, both thrust levers were advanced",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.64"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[1].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.19",
+      "quote": "2,818 feet above ground level (agl)",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[1].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.186",
+      "quote": "birds.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19",
+        "p.34",
+        "p.43",
+        "p.46",
+        "p.84",
+        "p.186"
+      ],
+      "note": "very short quote"
+    },
+    {
+      "path": "timeline_events[2].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.19",
+      "quote": "speeds started to decelerate",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[2].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.187",
+      "quote": "we got one rol- both of 'em rolling back.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.187"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[3].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.187",
+      "quote": "my aircraft.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19",
+        "p.182",
+        "p.187"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[4].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.64",
+      "quote": "highest altitude of about 3,060 feet",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.64"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[5].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.189",
+      "quote": "mayday mayday mayday.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.189"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[6].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.190",
+      "quote": "two two zero.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.189",
+        "p.190"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[7].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.191",
+      "quote": "we're unable. we may end up in the Hudson.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.191"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[8].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.194",
+      "quote": "you wanna try and go to Teterboro?",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.194"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[9].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.195",
+      "quote": "this is the Captain brace for impact.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.195"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[10].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.195",
+      "quote": "turn right two eight zero",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.195"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[11].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.65",
+      "quote": "125 KCAS with a pitch angle of 9.5°",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.65"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[12].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.58",
+      "quote": "left overwing exits opened",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.58"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[0].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.64",
+      "quote": "highest altitude of about 3,060 feet",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.64"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[0].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.65",
+      "quote": "125 KCAS with a pitch angle of 9.5°",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.65"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[1].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.20",
+      "quote": "turn right 280°",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.20"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[1].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.20",
+      "quote": "lost radar contact",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.20"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[2].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.71",
+      "quote": "returning to LGA was not possible",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.71"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[2].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.72",
+      "quote": "too far away, too low, and too slow",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.72"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[3].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.67",
+      "quote": "eight of the 15 runs",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.67"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.19",
+      "quote": "flight number was 1549 not 1539",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.189",
+      "quote": "Cactus fifteen thirty nine",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19",
+        "p.189"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[2]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.44",
+      "quote": "Cactus 1549",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.44"
+      ],
+      "note": "very short quote"
+    },
+    {
+      "path": "contradictions[1].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.71",
+      "quote": "returning to LGA was not possible",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.71"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.67",
+      "quote": "eight of the 15 runs",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.67"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[2]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.67",
+      "quote": "after a 35-second delay",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.66",
+        "p.67"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[2].evidence[0]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.20",
+      "quote": "coming back up a little bit",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "p.192"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[2].evidence[1]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.72",
+      "quote": "N2 speed was about 83 percent",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.72"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[2].evidence[2]",
+      "doc_id": "NTSB-AAR-1003",
+      "loc": "p.197",
+      "quote": "no relight.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.197"
+      ],
+      "note": "very short quote"
+    }
+  ]
+}

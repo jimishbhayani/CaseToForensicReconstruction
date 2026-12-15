@@ -1,0 +1,99 @@
+{
+  "case_id": "keybridge",
+  "model": "subq-snap-1.3",
+  "systemone_url": "https://api.subq.ai/v1/systemone",
+  "metrics": {
+    "case_id": "keybridge",
+    "title": "Contact of Containership Dali with Francis Scott Key Bridge and Subsequent Bridge Collapse",
+    "source_tokens": 67553,
+    "entities": 2,
+    "events": 13,
+    "sightlines": 0,
+    "tracks": 3,
+    "contradictions": 2,
+    "citations": 40,
+    "cited_documents": [
+      "NTSB-MIR-2540"
+    ],
+    "witness_tracks": 1,
+    "telemetry_tracks": 1,
+    "official_tracks": 1,
+    "reconstructed_tracks": 0
+  },
+  "verification": {
+    "total": 40,
+    "exact_quote": 37,
+    "normalized_quote": 3,
+    "doc_match": 40,
+    "loc_match": 36,
+    "verified": 36,
+    "verification_rate": 0.9,
+    "by_status": {
+      "verified_exact": 33,
+      "verified_normalized": 3,
+      "loc_mismatch": 4
+    }
+  },
+  "snap": {
+    "citations_grounded": {
+      "type": "noul",
+      "noul": 0.9998778104782104
+    },
+    "competing_accounts_separated": {
+      "type": "noul",
+      "noul": 0.9998894929885864
+    },
+    "reconstruction_quality": {
+      "type": "score",
+      "score": 2.1302576921880245,
+      "legend": {
+        "0": "Incomplete",
+        "1": "Basic",
+        "2": "Solid",
+        "3": "Courtroom-grade"
+      },
+      "probabilities": {
+        "0": 0.0020334338769316673,
+        "1": 0.03482307121157646,
+        "2": 0.7939959168434143,
+        "3": 0.16914759576320648
+      },
+      "confidence": 0.7919624652713537
+    }
+  },
+  "snap_status": "ok",
+  "raw_response": {
+    "model": "subq-snap-1.3",
+    "answers": {
+      "citations_grounded": {
+        "type": "noul",
+        "noul": 0.9998778104782104
+      },
+      "competing_accounts_separated": {
+        "type": "noul",
+        "noul": 0.9998894929885864
+      },
+      "reconstruction_quality": {
+        "type": "score",
+        "score": 2.1302576921880245,
+        "legend": {
+          "0": "Incomplete",
+          "1": "Basic",
+          "2": "Solid",
+          "3": "Courtroom-grade"
+        },
+        "probabilities": {
+          "0": 0.0020334338769316673,
+          "1": 0.03482307121157646,
+          "2": 0.7939959168434143,
+          "3": 0.16914759576320648
+        },
+        "confidence": 0.7919624652713537
+      }
+    },
+    "usage": {
+      "input_tokens": 10370,
+      "output_tokens": 0
+    }
+  }
+}
