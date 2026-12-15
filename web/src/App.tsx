@@ -19,6 +19,7 @@ function errorMessage(error: unknown): string {
 
 export default function App() {
   const [cases, setCases] = useState<CaseIndexEntry[]>([]);
+  const [examplesVersion, setExamplesVersion] = useState<string>('0');
   const [manifestError, setManifestError] = useState<string | null>(null);
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
   const [scene, setScene] = useState<SceneGraph | null>(null);
@@ -63,7 +64,7 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`${import.meta.env.BASE_URL}examples/index.json`)
+    fetch(`${import.meta.env.BASE_URL}examples/index.json`, { cache: 'no-cache' })
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status} for examples/index.json`);
         return response.json() as Promise<CaseIndex>;
@@ -71,6 +72,7 @@ export default function App() {
       .then((index) => {
         if (cancelled) return;
         const list = Array.isArray(index.cases) ? index.cases : [];
+        if (index.generated_at) setExamplesVersion(String(index.generated_at));
         setCases(list);
         const requested = new URLSearchParams(window.location.search).get('case');
         const initial = requested && list.some((entry) => entry.case_id === requested) ? requested : list[0]?.case_id;
@@ -100,14 +102,15 @@ export default function App() {
 
     (async () => {
       const base = import.meta.env.BASE_URL;
-      const sceneResponse = await fetch(`${base}examples/${entry.scene}`);
+      const q = `?v=${encodeURIComponent(examplesVersion)}`;
+      const sceneResponse = await fetch(`${base}examples/${entry.scene}${q}`, { cache: 'no-cache' });
       if (!sceneResponse.ok) throw new Error(`HTTP ${sceneResponse.status} loading ${entry.scene}`);
       const sceneData = normalizeScene(await sceneResponse.json());
 
       let verifyData: VerifyReport | null = null;
       if (entry.verify) {
         try {
-          const verifyResponse = await fetch(`${base}examples/${entry.verify}`);
+          const verifyResponse = await fetch(`${base}examples/${entry.verify}${q}`, { cache: 'no-cache' });
           if (verifyResponse.ok) verifyData = (await verifyResponse.json()) as VerifyReport;
         } catch {
           verifyData = null;

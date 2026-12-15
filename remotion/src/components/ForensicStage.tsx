@@ -472,8 +472,7 @@ function Iceberg({ x, y, size, u, frame }: { x: number; y: number; size: number;
   const points = radii
     .map((radius, index) => {
       const angle = (index / radii.length) * Math.PI * 2;
-      const wobble = 1 + 0.06 * Math.sin(frame * 0.05 + index);
-      return `${Math.cos(angle) * radius * size * wobble},${Math.sin(angle) * radius * size * 0.72 * wobble}`;
+      return `${Math.cos(angle) * radius * size},${Math.sin(angle) * radius * size * 0.72}`;
     })
     .join(' ');
   const pulse = 0.5 + 0.5 * Math.sin(frame * 0.18);
@@ -492,7 +491,7 @@ function Iceberg({ x, y, size, u, frame }: { x: number; y: number; size: number;
       <polygon points={points} fill="#bfdae8" fillOpacity={0.92} stroke="#e8f7ff" strokeWidth={u * 1.2} />
       <polygon points={points} fill="url(#iceGradient)" opacity={0.85} />
       <path d={`M ${-size * 0.7} 0 L ${size * 0.1} ${-size * 0.5} L ${size * 0.55} ${size * 0.15}`} fill="none" stroke="#ffffff" strokeOpacity={0.4} strokeWidth={u * 0.8} />
-      <text y={size * 1.35} textAnchor="middle" fontSize={u * 12} fill={COLORS.cyan} fontFamily={FONT_MONO} letterSpacing="0.06em">
+      <text y={-size * 1.18} textAnchor="middle" fontSize={u * 12} fill={COLORS.cyan} fontFamily={FONT_MONO} letterSpacing="0.06em">
         ICEBERG
       </text>
     </g>
@@ -706,7 +705,7 @@ function ShipTopDown({
 
       {/* iceberg in the absolute close-up frame */}
       {state.hazard_x_m != null && state.hazard_y_m != null && (
-        <Iceberg x={state.hazard_x_m} y={state.hazard_y_m} size={Math.max(B * 0.82, 24)} u={u} frame={frame} />
+        <Iceberg x={state.hazard_x_m} y={state.hazard_y_m} size={Math.max(B * 0.76, 21)} u={u} frame={frame} />
       )}
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
