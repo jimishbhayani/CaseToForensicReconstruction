@@ -706,7 +706,7 @@ function ShipTopDown({
 
       {/* iceberg in the absolute close-up frame */}
       {state.hazard_x_m != null && state.hazard_y_m != null && (
-        <Iceberg x={state.hazard_x_m} y={state.hazard_y_m} size={Math.max(B * 1.1, 32)} u={u} frame={frame} />
+        <Iceberg x={state.hazard_x_m} y={state.hazard_y_m} size={Math.max(B * 0.82, 24)} u={u} frame={frame} />
       )}
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
