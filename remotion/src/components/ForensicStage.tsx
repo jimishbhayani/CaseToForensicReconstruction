@@ -340,7 +340,7 @@ function CompassRose({ x, y, r }: { x: number; y: number; r: number }) {
         );
       })}
       <path d={`M0 ${-r * 0.6} L${r * 0.14} ${r * 0.14} L0 ${r * 0.02} L${-r * 0.14} ${r * 0.14} Z`} fill={COLORS.red} />
-      <text y={-r * 0.68} textAnchor="middle" fontSize={r * 0.24} fill={COLORS.text} fontFamily={FONT_MONO}>
+      <text y={-r * 0.68} textAnchor="middle" fontSize={r * 0.32} fill={COLORS.text} fontFamily={FONT_MONO}>
         N
       </text>
       <circle r={r * 0.05} fill={COLORS.cyan} />
@@ -355,7 +355,7 @@ function CloseScaleBar({ x, y, view, u }: { x: number; y: number; view: CloseVie
       <line x1={0} y1={0} x2={length} y2={0} stroke={COLORS.textDim} strokeWidth={u * 1.6} />
       <line x1={0} y1={-u * 4} x2={0} y2={u * 4} stroke={COLORS.textDim} strokeWidth={u * 1.6} />
       <line x1={length} y1={-u * 4} x2={length} y2={u * 4} stroke={COLORS.textDim} strokeWidth={u * 1.6} />
-      <text x={length / 2} y={-u * 7} textAnchor="middle" fontSize={u * 10} fill={COLORS.textDim} fontFamily={FONT_MONO}>
+      <text x={length / 2} y={-u * 7} textAnchor="middle" fontSize={u * 12} fill={COLORS.textDim} fontFamily={FONT_MONO}>
         {formatMeters(length)}
       </text>
     </g>
@@ -492,7 +492,7 @@ function Iceberg({ x, y, size, u, frame }: { x: number; y: number; size: number;
       <polygon points={points} fill="#bfdae8" fillOpacity={0.92} stroke="#e8f7ff" strokeWidth={u * 1.2} />
       <polygon points={points} fill="url(#iceGradient)" opacity={0.85} />
       <path d={`M ${-size * 0.7} 0 L ${size * 0.1} ${-size * 0.5} L ${size * 0.55} ${size * 0.15}`} fill="none" stroke="#ffffff" strokeOpacity={0.4} strokeWidth={u * 0.8} />
-      <text y={size * 1.35} textAnchor="middle" fontSize={u * 11} fill={COLORS.cyan} fontFamily={FONT_MONO} letterSpacing="0.12em">
+      <text y={size * 1.35} textAnchor="middle" fontSize={u * 12} fill={COLORS.cyan} fontFamily={FONT_MONO} letterSpacing="0.06em">
         ICEBERG
       </text>
     </g>
@@ -579,7 +579,7 @@ function ShipTopDown({
             />
           ))}
           <path
-            d={`M ${hx(0)} 0 L ${hx(0) - L * 0.1} ${-B * 0.7} M ${hx(0)} 0 L ${hx(0) - L * 0.1} ${B * 0.7}`}
+            d={`M ${hx(0)} 0 Q ${hx(0) + L * 0.04} ${-B * 0.35} ${hx(0) + L * 0.14} ${-B * 0.8} M ${hx(0)} 0 Q ${hx(0) + L * 0.04} ${B * 0.35} ${hx(0) + L * 0.14} ${B * 0.8}`}
             fill="none"
             stroke={COLORS.white}
             strokeOpacity={0.22}
@@ -714,7 +714,7 @@ function ShipTopDown({
       <text
         x={view.minX + u * 18}
         y={-(view.minY + view.h) + u * 22}
-        fontSize={u * 11}
+        fontSize={u * 12}
         fill={COLORS.textDim}
         fontFamily={FONT_MONO}
         letterSpacing="0.14em"
@@ -746,7 +746,15 @@ function AircraftTopDown({
   const B = profile.beam_or_span_m;
   const view = closeView(state, closeBounds, width, height, Math.max(L * 3.2, 80));
   const u = view.u;
-  const glyphScale = L < view.w * 0.18 ? (view.w * 0.3) / L : 1;
+  // Fit the whole aircraft inside the panel at any heading: the old formula
+  // ignored view.h and cropped the nose/tail on wide Stage A panels.
+  const headingRad = (state.heading_deg * Math.PI) / 180;
+  const extentX = Math.abs(L * Math.cos(headingRad)) + Math.abs(B * Math.sin(headingRad));
+  const extentY = Math.abs(L * Math.sin(headingRad)) + Math.abs(B * Math.cos(headingRad));
+  const glyphScale = Math.max(
+    1,
+    Math.min((view.w * 0.34) / Math.max(1, extentX), (view.h * 0.66) / Math.max(1, extentY)),
+  );
   const trailPath = trail.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${-point.y}`).join(' ');
 
   return (
@@ -855,7 +863,7 @@ function AircraftTopDown({
               />
             );
           })}
-          <text y={-Math.max(view.w * 0.055, B * 0.9)} textAnchor="middle" fontSize={u * 11} fill={COLORS.amber} fontFamily={FONT_MONO}>
+          <text y={-Math.max(view.w * 0.055, B * 0.9)} textAnchor="middle" fontSize={u * 12} fill={COLORS.amber} fontFamily={FONT_MONO}>
             BIRD FLOCK
           </text>
         </g>
@@ -863,7 +871,7 @@ function AircraftTopDown({
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
       <CloseScaleBar x={view.minX + u * 18} y={-(view.minY) - u * 22} view={view} u={u} />
-      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 11} fill={COLORS.textDim} fontFamily={FONT_MONO}>
+      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 12} fill={COLORS.textDim} fontFamily={FONT_MONO}>
         HDG {state.heading_deg.toFixed(0)}° · GLYPH ×{glyphScale.toFixed(1)}
       </text>
     </svg>
@@ -990,7 +998,7 @@ function BridgeTopDown({
       <g transform={`translate(${pierX} ${-(pierY)})`}>
         <rect x={-B * 0.12} y={-B * 0.5} width={B * 0.24} height={B} fill="#4a3f31" stroke="#8a7354" strokeWidth={u * 1} />
         <rect x={-B * 0.22} y={-B * 0.55} width={B * 0.44} height={B * 0.12} fill="#6d5b42" stroke="#a89070" strokeWidth={u * 0.8} />
-        <text y={B * 0.72} textAnchor="middle" fontSize={u * 11} fill="#c9a45f" fontFamily={FONT_MONO}>
+        <text y={B * 0.72} textAnchor="middle" fontSize={u * 12} fill="#c9a45f" fontFamily={FONT_MONO}>
           PIER 17
         </text>
       </g>
@@ -1048,7 +1056,7 @@ function BridgeTopDown({
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
       <CloseScaleBar x={view.minX + u * 18} y={-(view.minY) - u * 22} view={view} u={u} />
-      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 11} fill={COLORS.textDim} fontFamily={FONT_MONO}>
+      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 12} fill={COLORS.textDim} fontFamily={FONT_MONO}>
         {lightsOn ? 'DECK LIGHTS ON' : 'DECK LIGHTS OUT'} · {state.bridge_span_collapsed ? 'SPAN COLLAPSED' : 'SPAN STANDING'}
       </text>
     </svg>
@@ -1112,7 +1120,7 @@ function WaterSurface({
       <rect x={minX} y={0} width={width} height={Math.max(0, bottom)} fill="#04151e" opacity={0.72} />
       <path d={path} fill="url(#waterGradient)" opacity={0.9} />
       <line x1={minX} y1={0} x2={minX + width} y2={0} stroke={COLORS.cyan} strokeOpacity={0.45} strokeWidth={u * 1.2} />
-      <text x={minX + width - u * 10} y={-u * 8} textAnchor="end" fontSize={u * 9} fill={COLORS.cyan} fontFamily={FONT_MONO} opacity={0.7}>
+      <text x={minX + width - u * 10} y={-u * 8} textAnchor="end" fontSize={u * 11} fill={COLORS.cyan} fontFamily={FONT_MONO} opacity={0.7}>
         WATERLINE
       </text>
     </g>
@@ -1365,10 +1373,10 @@ function ShipSideProfile({
               strokeDasharray={`${u * 8} ${u * 5}`}
               opacity={0.85}
             />
-            <text x={L * 0.94} y={-deckH - H * 0.62} textAnchor="end" fontSize={u * 10.5} fill={COLORS.cyan} fontFamily={FONT_MONO} letterSpacing="0.1em">
+            <text x={L * 0.94} y={-deckH - H * 0.62} textAnchor="end" fontSize={u * 12} fill={COLORS.cyan} fontFamily={FONT_MONO} letterSpacing="0.04em">
               COMPETING ACCOUNT · {truncate(state.alt_track_label ?? 'ALTERNATE RECONSTRUCTION', 42)}
             </text>
-            <text x={L * 0.94} y={-deckH - H * 0.5} textAnchor="end" fontSize={u * 9} fill={COLORS.cyan} opacity={0.7} fontFamily={FONT_MONO}>
+            <text x={L * 0.94} y={-deckH - H * 0.5} textAnchor="end" fontSize={u * 11} fill={COLORS.cyan} opacity={0.7} fontFamily={FONT_MONO}>
               {state.alt_track_hull_state.toUpperCase()}
             </text>
           </g>
@@ -1378,10 +1386,10 @@ function ShipSideProfile({
       {/* translucent water in front of submerged hull */}
       <rect x={minX} y={0} width={viewW} height={viewH + top} fill="url(#waterGradient)" opacity={0.45} pointerEvents="none" />
 
-      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 11} fill={COLORS.textDim} fontFamily={FONT_MONO} letterSpacing="0.1em">
+      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 12} fill={COLORS.textDim} fontFamily={FONT_MONO} letterSpacing="0.05em">
         PITCH {pitch.toFixed(1)}° {pitch < -0.5 ? '· BOW DOWN' : pitch > 0.5 ? '· BOW UP' : '· LEVEL'}
       </text>
-      <text x={minX + viewW - u * 10} y={top + u * 14} textAnchor="end" fontSize={u * 11} fill={COLORS.textDim} fontFamily={FONT_MONO}>
+      <text x={minX + viewW - u * 10} y={top + u * 14} textAnchor="end" fontSize={u * 12} fill={COLORS.textDim} fontFamily={FONT_MONO}>
         {state.hull_state.toUpperCase()} · {state.flooded_compartments.length} FLOODED
       </text>
     </svg>
@@ -1412,11 +1420,11 @@ function AircraftSideProfile({
   const viewW = viewH * aspect;
   const top = -maxAlt * 1.08;
   const u = viewH / Math.max(1, height);
-  const trackLeft = viewW * 0.05;
-  const trackWidth = viewW * 0.9;
+  const trackLeft = viewW * 0.06;
+  const trackWidth = viewW * 0.88;
   const planeX = trackLeft + state.progress * trackWidth;
   const planeY = -state.altitude_m;
-  const planeScale = Math.max(2.5, (viewW * 0.05) / L);
+  const planeScale = Math.max(2.5, (viewW * 0.07) / L);
   const t0 = keypoints[0]?.t ?? 0;
   const span = Math.max(1e-3, (keypoints[keypoints.length - 1]?.t ?? t0) - t0);
   const past = keypoints
@@ -1440,7 +1448,7 @@ function AircraftSideProfile({
         return (
           <g key={index}>
             <line x1={0} y1={-altitude} x2={viewW} y2={-altitude} stroke={COLORS.gridMinor} strokeWidth={u * 0.8} strokeDasharray={`${u * 3} ${u * 5}`} />
-            <text x={u * 8} y={-altitude - u * 4} fontSize={u * 9} fill={COLORS.textFaint} fontFamily={FONT_MONO}>
+            <text x={u * 8} y={-altitude - u * 4} fontSize={u * 11} fill={COLORS.textFaint} fontFamily={FONT_MONO}>
               {Math.round(altitude)} m
             </text>
           </g>
@@ -1452,20 +1460,37 @@ function AircraftSideProfile({
       <line x1={planeX} y1={planeY} x2={planeX} y2={0} stroke={COLORS.cyan} strokeOpacity={0.35} strokeWidth={u * 1} strokeDasharray={`${u * 3} ${u * 4}`} />
       <circle cx={planeX} cy={0} r={u * 4} fill="none" stroke={COLORS.cyan} strokeOpacity={0.4} strokeWidth={u * 1.2} />
 
+      {/* Aircraft side profile faces +X (nose RIGHT, tail LEFT): the flight
+          path runs left → right, and rotate(-pitch) lifts the nose for
+          positive pitch (climb / flare). */}
       <g transform={`translate(${planeX} ${planeY}) rotate(${-pitch}) scale(${planeScale})`}>
         <path
-          d={`M ${-L * 0.5} 0 C ${-L * 0.4} ${-L * 0.05} ${-L * 0.2} ${-L * 0.06} ${L * 0.1} ${-L * 0.06} L ${L * 0.42} ${-L * 0.08} L ${L * 0.5} 0 L ${L * 0.42} ${L * 0.04} L ${L * 0.1} ${L * 0.05} C ${-L * 0.2} ${L * 0.05} ${-L * 0.4} ${L * 0.04} ${-L * 0.5} 0 Z`}
+          d={`M ${L * 0.5} 0
+              C ${L * 0.45} ${-L * 0.03} ${L * 0.36} ${-L * 0.052} ${L * 0.22} ${-L * 0.058}
+              L ${-L * 0.18} ${-L * 0.06}
+              L ${-L * 0.42} ${-L * 0.075}
+              L ${-L * 0.5} ${-L * 0.02}
+              L ${-L * 0.5} ${L * 0.02}
+              L ${-L * 0.42} ${L * 0.05}
+              L ${-L * 0.16} ${L * 0.05}
+              C ${L * 0.1} ${L * 0.052} ${L * 0.4} ${L * 0.038} ${L * 0.5} 0 Z`}
           fill="#cfe0e8"
           stroke="#f4fbff"
           strokeWidth={(u * 0.8) / planeScale}
         />
-        <path d={`M ${L * 0.06} ${-L * 0.05} L ${L * 0.16} ${-L * 0.3} L ${L * 0.26} ${-L * 0.3} L ${L * 0.22} ${-L * 0.04} Z`} fill="#9fb4bf" />
-        <path d={`M ${L * 0.06} ${L * 0.04} L ${L * 0.16} ${L * 0.24} L ${L * 0.24} ${L * 0.24} L ${L * 0.22} ${L * 0.04} Z`} fill="#8da2ad" />
-        <path d={`M ${L * 0.34} ${-L * 0.06} L ${L * 0.42} ${-L * 0.24} L ${L * 0.48} ${-L * 0.24} L ${L * 0.46} ${-L * 0.06} Z`} fill="#9fb4bf" />
-        <circle cx={-L * 0.4} cy={0} r={L * 0.03} fill="#2a4a5a" />
+        {/* vertical stabiliser swept up on the LEFT (tail) */}
+        <path d={`M ${-L * 0.3} ${-L * 0.05} L ${-L * 0.46} ${-L * 0.3} L ${-L * 0.32} ${-L * 0.3} L ${-L * 0.16} ${-L * 0.05} Z`} fill="#9fb4bf" />
+        {/* horizontal tailplane */}
+        <path d={`M ${-L * 0.38} 0 L ${-L * 0.49} ${L * 0.1} L ${-L * 0.42} ${L * 0.1} L ${-L * 0.3} 0 Z`} fill="#8da2ad" />
+        {/* wing + engine midships */}
+        <path d={`M ${-L * 0.04} ${-L * 0.02} L ${L * 0.02} ${L * 0.18} L ${L * 0.12} ${L * 0.18} L ${L * 0.08} ${-L * 0.02} Z`} fill="#9fb4bf" />
+        <ellipse cx={L * 0.06} cy={L * 0.12} rx={L * 0.055} ry={L * 0.026} fill="#5d707b" stroke="#c9dbe4" strokeWidth={(u * 0.6) / planeScale} />
+        {/* cockpit windshield at the nose */}
+        <path d={`M ${L * 0.36} ${-L * 0.048} L ${L * 0.47} ${-L * 0.012} L ${L * 0.4} ${-L * 0.004} Z`} fill="#2a4a5a" opacity={0.95} />
+        <circle cx={-L * 0.47} cy={0} r={L * 0.018} fill="#2a4a5a" />
       </g>
 
-      <text x={viewW - u * 10} y={top + u * 14} textAnchor="end" fontSize={u * 11} fill={COLORS.textDim} fontFamily={FONT_MONO}>
+      <text x={viewW - u * 10} y={top + u * 14} textAnchor="end" fontSize={u * 12} fill={COLORS.textDim} fontFamily={FONT_MONO}>
         ALT {state.altitude_m.toFixed(0)} m · PITCH {pitch.toFixed(1)}° · {pitch > 2 ? 'FLARE' : pitch < -2 ? 'GLIDE' : 'LEVEL'}
       </text>
     </svg>
@@ -1527,7 +1552,7 @@ function BridgeSideProfile({
       <g>
         <rect x={pierX - H * 0.12} y={waterLine - H * 0.2} width={H * 0.24} height={H * 1.2} fill="#4a3f31" stroke="#8a7354" strokeWidth={u * 1} />
         <rect x={pierX - H * 0.2} y={spanY - H * 0.12} width={H * 0.4} height={H * 0.3} fill="#6d5b42" stroke="#a89070" strokeWidth={u * 0.8} />
-        <text x={pierX} y={waterLine + H * 0.55} textAnchor="middle" fontSize={u * 10} fill="#c9a45f" fontFamily={FONT_MONO}>
+        <text x={pierX} y={waterLine + H * 0.55} textAnchor="middle" fontSize={u * 11.5} fill="#c9a45f" fontFamily={FONT_MONO}>
           PIER 17
         </text>
 
@@ -1616,7 +1641,7 @@ function BridgeSideProfile({
         )}
       </g>
 
-      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 11} fill={COLORS.textDim} fontFamily={FONT_MONO}>
+      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 12} fill={COLORS.textDim} fontFamily={FONT_MONO}>
         BRIDGE ALLISION · {collapsed ? 'SPAN COLLAPSED' : 'SPAN STANDING'} · PITCH {state.pitch_deg.toFixed(1)}°
       </text>
     </svg>

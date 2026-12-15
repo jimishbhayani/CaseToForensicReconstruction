@@ -20,7 +20,7 @@
   --red: #ff5a6a;
   --violet: #b78cff;
   --pink: #ff6ec7;
-  --mono: ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas,
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Code", Menlo, Consolas,
     "Liberation Mono", monospace;
   --sans: Inter, "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
 }
@@ -162,16 +162,16 @@ button {
 
 .brand-name {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
   color: #e7f5fc;
 }
 
 .brand-sub {
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.18em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-faint);
   margin-top: 2px;
@@ -195,8 +195,8 @@ button {
 
 .header-label {
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
@@ -212,7 +212,7 @@ button {
   border-radius: 0;
   color: var(--text);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.01em;
   outline: none;
   text-overflow: ellipsis;
@@ -235,7 +235,7 @@ button {
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-faint);
-  font-size: 9px;
+  font-size: 11.5px;
   pointer-events: none;
 }
 
@@ -256,7 +256,7 @@ button {
   border: 1px solid var(--border-strong);
   background: #0a1117;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   color: var(--text-dim);
   white-space: nowrap;
@@ -297,7 +297,7 @@ button {
 }
 
 .badge-icon {
-  font-size: 11px;
+  font-size: 12.5px;
   opacity: 0.9;
 }
 
@@ -323,7 +323,7 @@ button {
   background: #0b1218;
   color: var(--text-dim);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -399,7 +399,7 @@ button {
 
 .map-title-text {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.04em;
   color: #cfe3ee;
   white-space: nowrap;
@@ -413,7 +413,7 @@ button {
   gap: 10px;
   min-width: 0;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-faint);
@@ -598,13 +598,13 @@ button {
 }
 
 .hud-elapsed {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--cyan);
 }
 
 .hud-entity {
   margin-left: auto;
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-faint);
@@ -627,19 +627,19 @@ button {
 }
 
 .hud-label {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--text-faint);
 }
 
 .hud-value {
-  font-size: 10.5px;
+  font-size: 12.5px;
   color: #c8dde8;
 }
 
 .hud-coords {
   margin-top: 4px;
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: #46606e;
 }
@@ -679,8 +679,8 @@ button {
 
 .panel-label {
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
@@ -690,7 +690,7 @@ button {
   align-items: center;
   gap: 5px;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   color: var(--text-faint);
 }
 
@@ -700,7 +700,7 @@ button {
   padding: 0;
   color: var(--text-dim);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -726,7 +726,7 @@ button {
   background: #0a1016;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12px;
   line-height: 1.3;
   max-width: 100%;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
@@ -751,7 +751,7 @@ button {
 }
 
 .track-type {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.85;
@@ -765,12 +765,12 @@ button {
 }
 
 .track-confidence {
-  font-size: 8.5px;
+  font-size: 11px;
   color: var(--text-faint);
 }
 
 .track-eye {
-  font-size: 9px;
+  font-size: 11.5px;
   opacity: 0.7;
 }
 
@@ -836,7 +836,7 @@ button {
 }
 
 .time-readout span {
-  font-size: 9px;
+  font-size: 11.5px;
   color: var(--text-faint);
 }
 
@@ -956,7 +956,7 @@ button {
   background: transparent;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12px;
   padding: 3px 6px;
 }
 
@@ -1001,7 +1001,7 @@ button {
   background: none;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   line-height: 1.2;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1023,7 +1023,7 @@ button {
 
 .tab-count {
   flex: 0 0 auto;
-  font-size: 7.5px;
+  font-size: 11px;
   padding: 0 3px;
   line-height: 13px;
   border: 1px solid currentColor;
@@ -1048,7 +1048,7 @@ button {
 
 .tab-intro-meta {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   color: var(--text-faint);
   text-align: right;
 }
@@ -1089,8 +1089,8 @@ button {
 
 .event-kind {
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 1px 6px;
   border: 1px solid;
@@ -1099,7 +1099,7 @@ button {
 
 .event-clock {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12.5px;
   color: #cfe3ee;
   letter-spacing: 0.04em;
 }
@@ -1107,13 +1107,13 @@ button {
 .event-elapsed {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   color: var(--text-faint);
 }
 
 .event-desc {
   margin: 0 0 6px;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: #a9bcc9;
 }
@@ -1123,7 +1123,7 @@ button {
   flex-wrap: wrap;
   gap: 3px 10px;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.03em;
   color: #536b7a;
 }
@@ -1147,7 +1147,7 @@ button {
 .quote-anchor {
   display: block;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: #5b7382;
   margin-bottom: 2px;
@@ -1156,7 +1156,7 @@ button {
 
 .quote-text {
   display: block;
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: #9fb4c2;
   font-style: italic;
@@ -1193,7 +1193,7 @@ button {
 .severity-badge {
   flex: 0 0 auto;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 1px 6px;
@@ -1211,7 +1211,7 @@ button {
 
 .contradiction-desc {
   margin: 0 0 7px;
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: #9db0bd;
 }
@@ -1234,14 +1234,14 @@ button {
 
 .metric-label {
   font-family: var(--mono);
-  font-size: 7.5px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.04em;
   color: var(--text-faint);
 }
 
 .metric-value {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12px;
   color: #bdd3df;
 }
 
@@ -1259,14 +1259,14 @@ button {
   border: 1px solid;
   padding: 2px 6px;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   max-width: 100%;
 }
 
 .track-badge em {
   font-style: normal;
-  font-size: 7.5px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   opacity: 0.6;
 }
@@ -1288,8 +1288,8 @@ button {
 .resolution-label {
   display: block;
   font-family: var(--mono);
-  font-size: 7.5px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #4f8e74;
   margin-bottom: 2px;
@@ -1297,7 +1297,7 @@ button {
 
 .resolution p {
   margin: 0;
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: #97b7a9;
 }
@@ -1314,7 +1314,7 @@ button {
   background: #0b1319;
   color: var(--cyan);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   padding: 2px 6px;
 }
 
@@ -1362,7 +1362,7 @@ button {
 
 .verify-rate-label {
   font-family: var(--mono);
-  font-size: 7.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-faint);
@@ -1375,7 +1375,7 @@ button {
   gap: 3px;
   min-width: 0;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   color: var(--text-dim);
 }
 
@@ -1386,7 +1386,7 @@ button {
 
 .verify-corpus {
   color: var(--text-faint);
-  font-size: 8px;
+  font-size: 11px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1407,7 +1407,7 @@ button {
   background: #0a1117;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 3px 6px;
@@ -1504,8 +1504,8 @@ button {
 
 .status-badge {
   font-family: var(--mono);
-  font-size: 7.5px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 1px 5px;
   border: 1px solid;
@@ -1539,26 +1539,26 @@ button {
 
 .citation-doc {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   color: #8ba2b1;
 }
 
 .citation-loc {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   color: var(--text-faint);
 }
 
 .citation-found {
   font-family: var(--mono);
-  font-size: 7.5px;
+  font-size: 11px;
   color: var(--amber);
   margin-left: auto;
 }
 
 .citation-quote {
   margin: 0 0 3px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
   color: #9fb4c2;
   font-style: italic;
@@ -1570,7 +1570,7 @@ button {
   gap: 7px;
   flex-wrap: wrap;
   font-family: var(--mono);
-  font-size: 7.5px;
+  font-size: 11px;
   color: var(--text-faint);
 }
 
@@ -1580,7 +1580,7 @@ button {
 
 .citation-foot code {
   font-family: var(--mono);
-  font-size: 7.5px;
+  font-size: 11px;
   color: #435764;
 }
 
@@ -1604,7 +1604,7 @@ button {
 
 .empty-state.compact {
   padding: 20px 10px;
-  font-size: 11px;
+  font-size: 12.5px;
 }
 
 .empty-glyph {
@@ -1614,7 +1614,7 @@ button {
 
 .empty-state p {
   margin: 0;
-  font-size: 11px;
+  font-size: 12.5px;
 }
 
 /* ================================================================== */
@@ -1659,7 +1659,7 @@ button {
 
 .placeholder-sub {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-faint);
   max-width: 520px;
   line-height: 1.6;
@@ -1695,7 +1695,7 @@ button {
   background: rgba(20, 8, 11, 0.95);
   color: #ffb3ba;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
 }
@@ -1712,6 +1712,12 @@ button {
 /* ================================================================== */
 /* Responsive                                                          */
 /* ================================================================== */
+
+@media (max-width: 1420px) {
+  .header-badges .badge:nth-child(2) {
+    display: none;
+  }
+}
 
 @media (max-width: 1360px) {
   .map-meta-origin {
@@ -1845,7 +1851,7 @@ button {
   background: transparent;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 5px 10px;
@@ -1910,8 +1916,8 @@ button {
 
 .forensic-step-index {
   color: var(--text-faint);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
@@ -1925,7 +1931,7 @@ button {
 
 .forensic-step-label {
   color: var(--text-dim);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   white-space: nowrap;
   overflow: hidden;
@@ -1941,8 +1947,8 @@ button {
 }
 
 .forensic-kind-chip {
-  font-size: 8.5px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  letter-spacing: 0.05em;
   color: var(--amber);
   border: 1px solid rgba(255, 200, 87, 0.35);
   background: rgba(255, 200, 87, 0.06);
@@ -1951,8 +1957,8 @@ button {
 }
 
 .alt-chip {
-  font-size: 8.5px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.03em;
   color: var(--text-faint);
   border: 1px dashed var(--border-strong);
   padding: 2px 7px;
@@ -1977,7 +1983,7 @@ button {
   background: transparent;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 3px 8px;
@@ -1994,9 +2000,9 @@ button {
 
 .forensic-stages {
   flex: 1 1 auto;
-  min-height: 320px;
+  min-height: 460px;
   display: grid;
-  grid-template-rows: minmax(120px, 0.72fr) minmax(200px, 1.28fr);
+  grid-template-rows: minmax(220px, 0.94fr) minmax(230px, 1.06fr);
   gap: 7px;
 }
 
@@ -2013,7 +2019,9 @@ button {
   flex-direction: column;
   border: 1px solid var(--border);
   border-top: 2px solid var(--cyan-dim);
-  background: #060b0f;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(28, 60, 76, 0.16), transparent 62%),
+    #060b0f;
 }
 
 .stage-panel-head {
@@ -2024,7 +2032,7 @@ button {
   gap: 10px;
   padding: 0 9px;
   border-bottom: 1px solid var(--border);
-  background: rgba(7, 16, 21, 0.72);
+  background: linear-gradient(180deg, rgba(10, 22, 29, 0.92), rgba(7, 16, 21, 0.72));
   font-family: var(--mono);
 }
 
@@ -2033,23 +2041,23 @@ button {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  font-size: 9.5px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-dim);
 }
 
 .stage-panel-index {
-  font-size: 9px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: #041014;
   padding: 1px 5px;
 }
 
 .stage-panel-right {
-  font-size: 8.5px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.03em;
   color: var(--text-faint);
   white-space: nowrap;
   overflow: hidden;
@@ -2094,18 +2102,19 @@ button {
   gap: 1px;
   border: 1px solid var(--border);
   border-left: 2px solid var(--amber);
-  background: #070d11;
+  background: linear-gradient(180deg, #081117, #070d11);
   font-family: var(--mono);
-  padding: 5px 7px;
+  padding: 6px 8px;
   overflow-x: auto;
 }
 
 .telemetry-item {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  min-width: 64px;
-  padding: 1px 9px;
+  gap: 2px;
+  min-width: 68px;
+  flex: 0 0 auto;
+  padding: 2px 10px;
   border-right: 1px solid rgba(42, 60, 73, 0.45);
 }
 
@@ -2119,15 +2128,17 @@ button {
 }
 
 .telemetry-label {
-  font-size: 7.5px;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  letter-spacing: 0.05em;
   color: var(--text-faint);
   text-transform: uppercase;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .telemetry-value {
-  font-size: 10.5px;
+  font-size: 12.5px;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
@@ -2152,7 +2163,7 @@ button {
   border: 1px solid rgba(79, 216, 255, 0.3);
   background: rgba(79, 216, 255, 0.05);
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--text-dim);
 }
 
@@ -2215,7 +2226,7 @@ button {
   background: transparent;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 7.5px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -2274,8 +2285,11 @@ button {
 .forensic-step-card {
   border: 1px solid var(--border);
   border-left: 3px solid var(--cyan);
-  background: #0a1117;
-  padding: 8px 9px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(79, 216, 255, 0.08), transparent 70%),
+    #0a1117;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  padding: 9px 10px;
 }
 
 .forensic-step-card-head {
@@ -2293,7 +2307,7 @@ button {
 }
 
 .forensic-status {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   padding: 1px 6px;
   border: 1px solid;
@@ -2326,7 +2340,7 @@ button {
 
 .forensic-step-note {
   margin: 4px 0 0;
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--text-dim);
 }
@@ -2337,7 +2351,7 @@ button {
   gap: 4px 10px;
   margin-top: 6px;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   color: var(--text-faint);
 }
@@ -2347,7 +2361,7 @@ button {
   background: #0b1319;
   color: var(--cyan);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   padding: 0 4px;
 }
 
@@ -2361,7 +2375,7 @@ button {
   display: flex;
   justify-content: space-between;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--cyan);
 }
@@ -2372,7 +2386,7 @@ button {
 
 .forensic-dispute-body {
   margin-top: 4px;
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--text-dim);
 }
@@ -2383,7 +2397,7 @@ button {
 
 .forensic-dispute-source {
   margin-top: 3px;
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--cyan-dim);
   font-style: italic;
 }
@@ -2393,7 +2407,7 @@ button {
   padding-top: 4px;
   border-top: 1px solid rgba(79, 216, 255, 0.18);
   font-family: var(--mono);
-  font-size: 7.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--text-faint);
 }
@@ -2410,8 +2424,8 @@ button {
   justify-content: space-between;
   align-items: center;
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.08em;
+  font-size: 11px;
+  letter-spacing: 0.04em;
   color: var(--red);
 }
 
@@ -2420,28 +2434,28 @@ button {
   background: transparent;
   color: var(--red);
   font-family: var(--mono);
-  font-size: 7.5px;
+  font-size: 11px;
   padding: 0 5px;
 }
 
 .forensic-contradiction-topic {
   margin-top: 4px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
 }
 
 .forensic-contradiction-desc {
   margin: 3px 0 0;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--text-dim);
 }
 
 .forensic-section-label {
   font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.06em;
   color: var(--text-faint);
   text-transform: uppercase;
   margin-bottom: 5px;
@@ -2463,7 +2477,7 @@ button {
   padding: 3px 6px;
   text-align: left;
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   color: var(--text-dim);
 }
 
@@ -2522,7 +2536,7 @@ button {
   background: transparent;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   text-align: left;
   padding: 2px 4px;
 }
@@ -2558,7 +2572,7 @@ button {
 .forensic-keyframe-state {
   text-transform: uppercase;
   text-align: right;
-  font-size: 7.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--amber);
 }

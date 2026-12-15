@@ -376,7 +376,7 @@ function CompassRose({ x, y, r }: { x: number; y: number; r: number }) {
         );
       })}
       <path d={`M0 ${-r * 0.6} L${r * 0.14} ${r * 0.14} L0 ${r * 0.02} L${-r * 0.14} ${r * 0.14} Z`} fill={C.red} />
-      <text y={-r * 0.68} textAnchor="middle" fontSize={r * 0.24} fill={C.text} fontFamily={MONO}>
+      <text y={-r * 0.68} textAnchor="middle" fontSize={r * 0.32} fill={C.text} fontFamily={MONO}>
         N
       </text>
       <circle r={r * 0.05} fill={C.cyan} />
@@ -391,7 +391,7 @@ function CloseScaleBar({ x, y, view, u }: { x: number; y: number; view: CloseVie
       <line x1={0} y1={0} x2={length} y2={0} stroke={C.textDim} strokeWidth={u * 1.6} />
       <line x1={0} y1={-u * 4} x2={0} y2={u * 4} stroke={C.textDim} strokeWidth={u * 1.6} />
       <line x1={length} y1={-u * 4} x2={length} y2={u * 4} stroke={C.textDim} strokeWidth={u * 1.6} />
-      <text x={length / 2} y={-u * 7} textAnchor="middle" fontSize={u * 10} fill={C.textDim} fontFamily={MONO}>
+      <text x={length / 2} y={-u * 7} textAnchor="middle" fontSize={u * 12} fill={C.textDim} fontFamily={MONO}>
         {formatMeters(length)}
       </text>
     </g>
@@ -431,6 +431,26 @@ function SeaBackdrop({ view, u, rings = true, prefix }: { view: CloseView; u: nu
           strokeDasharray={`${u * 2} ${u * 6}`}
         />
       ))}
+      {/* refined ocean caustic sheen */}
+      {Array.from({ length: 5 }, (_, row) => {
+        const yBase = view.minY + view.h * (0.14 + row * 0.18);
+        const amp = view.h * (0.009 + row * 0.002);
+        let sheen = `M ${view.minX} ${-yBase}`;
+        for (let step = 1; step <= 28; step += 1) {
+          const x = view.minX + (view.w * step) / 28;
+          sheen += ` Q ${x - view.w / 56} ${-yBase + Math.sin(step * 1.4 + row) * amp} ${x} ${-yBase}`;
+        }
+        return (
+          <path
+            key={`sheen-${row}`}
+            d={sheen}
+            fill="none"
+            stroke="#3b93aa"
+            strokeOpacity={0.1 - row * 0.012}
+            strokeWidth={u * (1.1 + row * 0.2)}
+          />
+        );
+      })}
     </g>
   );
 }
@@ -539,7 +559,7 @@ function Iceberg({ x, y, size, u, phase }: { x: number; y: number; size: number;
         strokeOpacity={0.4}
         strokeWidth={u * 0.8}
       />
-      <text y={size * 1.35} textAnchor="middle" fontSize={u * 11} fill={C.cyan} fontFamily={MONO} letterSpacing="0.12em">
+      <text y={size * 1.35} textAnchor="middle" fontSize={u * 12} fill={C.cyan} fontFamily={MONO} letterSpacing="0.06em">
         ICEBERG
       </text>
     </g>
@@ -609,7 +629,7 @@ function ShipTopDown({
             />
           ))}
           <path
-            d={`M ${hx(0)} 0 L ${hx(0) - L * 0.1} ${-B * 0.7} M ${hx(0)} 0 L ${hx(0) - L * 0.1} ${B * 0.7}`}
+            d={`M ${hx(0)} 0 Q ${hx(0) + L * 0.04} ${-B * 0.35} ${hx(0) + L * 0.14} ${-B * 0.8} M ${hx(0)} 0 Q ${hx(0) + L * 0.04} ${B * 0.35} ${hx(0) + L * 0.14} ${B * 0.8}`}
             fill="none"
             stroke={C.white}
             strokeOpacity={0.22}
@@ -690,7 +710,7 @@ function ShipTopDown({
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
       <CloseScaleBar x={view.minX + u * 18} y={-view.minY - u * 22} view={view} u={u} />
-      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 11} fill={C.textDim} fontFamily={MONO} letterSpacing="0.14em">
+      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 12} fill={C.textDim} fontFamily={MONO} letterSpacing="0.06em">
         HDG {state.heading_deg.toFixed(0)}° · CLOSE FRAME {state.close_x_m.toFixed(0)}/{state.close_y_m.toFixed(0)} m
       </text>
     </svg>
@@ -716,7 +736,16 @@ function AircraftTopDown({
   const B = profile.beam_or_span_m;
   const view = closeView(state, closeBounds, width, height, Math.max(L * 3.2, 80));
   const u = view.u;
-  const glyphScale = L < view.w * 0.18 ? (view.w * 0.3) / L : 1;
+  // Fit the whole aircraft (nose, wings, engines, tail) inside the panel at any
+  // heading. The old formula only looked at view.w, so on wide Stage A panels
+  // the vertical wingspan/nose-tail extent overflowed and got cropped.
+  const headingRad = (state.heading_deg * Math.PI) / 180;
+  const extentX = Math.abs(L * Math.cos(headingRad)) + Math.abs(B * Math.sin(headingRad));
+  const extentY = Math.abs(L * Math.sin(headingRad)) + Math.abs(B * Math.cos(headingRad));
+  const glyphScale = Math.max(
+    1,
+    Math.min((view.w * 0.34) / Math.max(1, extentX), (view.h * 0.66) / Math.max(1, extentY)),
+  );
   const trailPath = trail.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${-point.y}`).join(' ');
 
   return (
@@ -805,7 +834,7 @@ function AircraftTopDown({
               />
             );
           })}
-          <text y={-Math.max(view.w * 0.055, B * 0.9)} textAnchor="middle" fontSize={u * 11} fill={C.amber} fontFamily={MONO}>
+          <text y={-Math.max(view.w * 0.055, B * 0.9)} textAnchor="middle" fontSize={u * 12} fill={C.amber} fontFamily={MONO}>
             BIRD FLOCK
           </text>
         </g>
@@ -813,7 +842,7 @@ function AircraftTopDown({
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
       <CloseScaleBar x={view.minX + u * 18} y={-view.minY - u * 22} view={view} u={u} />
-      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 11} fill={C.textDim} fontFamily={MONO}>
+      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 12} fill={C.textDim} fontFamily={MONO}>
         HDG {state.heading_deg.toFixed(0)}° · GLYPH ×{glyphScale.toFixed(1)}
       </text>
     </svg>
@@ -924,7 +953,7 @@ function BridgeTopDown({
       <g transform={`translate(${pierX} ${-pierY})`}>
         <rect x={-B * 0.12} y={-B * 0.5} width={B * 0.24} height={B} fill="#4a3f31" stroke="#8a7354" strokeWidth={u} />
         <rect x={-B * 0.22} y={-B * 0.55} width={B * 0.44} height={B * 0.12} fill="#6d5b42" stroke="#a89070" strokeWidth={u * 0.8} />
-        <text y={B * 0.72} textAnchor="middle" fontSize={u * 11} fill="#c9a45f" fontFamily={MONO}>
+        <text y={B * 0.72} textAnchor="middle" fontSize={u * 12} fill="#c9a45f" fontFamily={MONO}>
           PIER 17
         </text>
       </g>
@@ -954,7 +983,7 @@ function BridgeTopDown({
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
       <CloseScaleBar x={view.minX + u * 18} y={-view.minY - u * 22} view={view} u={u} />
-      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 11} fill={C.textDim} fontFamily={MONO}>
+      <text x={view.minX + u * 18} y={-(view.minY + view.h) + u * 22} fontSize={u * 12} fill={C.textDim} fontFamily={MONO}>
         {lightsOn ? 'DECK LIGHTS ON' : 'DECK LIGHTS OUT'} · {state.bridge_span_collapsed ? 'SPAN COLLAPSED' : 'SPAN STANDING'}
       </text>
     </svg>
@@ -1052,7 +1081,7 @@ function WaterSurface({
       <rect x={minX} y={0} width={width} height={Math.max(0, bottom)} fill="#04151e" opacity={0.72} />
       <path d={path} fill={`url(#${prefix}-waterGradient)`} opacity={0.9} />
       <line x1={minX} y1={0} x2={minX + width} y2={0} stroke={C.cyan} strokeOpacity={0.45} strokeWidth={u * 1.2} />
-      <text x={minX + width - u * 10} y={-u * 8} textAnchor="end" fontSize={u * 9} fill={C.cyan} fontFamily={MONO} opacity={0.7}>
+      <text x={minX + width - u * 10} y={-u * 8} textAnchor="end" fontSize={u * 11} fill={C.cyan} fontFamily={MONO} opacity={0.7}>
         WATERLINE
       </text>
     </g>
@@ -1099,7 +1128,7 @@ function AttitudeIndicator({
       <path d={`M ${-r * 0.42} 0 L ${-r * 0.14} ${-r * 0.1} L ${-r * 0.14} ${r * 0.1} Z`} fill={C.amber} />
       <path d={`M ${r * 0.42} 0 L ${r * 0.14} ${-r * 0.1} L ${r * 0.14} ${r * 0.1} Z`} fill={C.amber} />
       <circle r={r * 0.045} fill={C.white} />
-      <text y={r * 1.22} textAnchor="middle" fontSize={r * 0.22} fill={C.textFaint} fontFamily={MONO}>
+      <text y={r * 1.22} textAnchor="middle" fontSize={r * 0.36} fill={C.textFaint} fontFamily={MONO}>
         P {pitch.toFixed(0)}° · R {roll.toFixed(0)}°
       </text>
     </g>
@@ -1292,7 +1321,7 @@ function ShipSideProfile({
               <rect x={x} y={-deckH} width={w} height={draft + deckH} fill={C.cyan} fillOpacity={0.07} stroke={C.cyan} strokeWidth={u * 1.4} strokeDasharray={`${u * 4} ${u * 2}`} />
             )}
             {w > L * 0.045 && (
-              <text x={x + w / 2} y={-deckH + u * 10} textAnchor="middle" fontSize={u * 8} fill={C.cyan} fillOpacity={0.75} fontFamily={MONO} pointerEvents="none">
+              <text x={x + w / 2} y={-deckH + u * 10} textAnchor="middle" fontSize={u * 12} fill={C.cyan} fillOpacity={0.75} fontFamily={MONO} pointerEvents="none">
                 {compartment.id}
               </text>
             )}
@@ -1368,14 +1397,15 @@ function ShipSideProfile({
 
         {showAlt && state.alt_track_hull_state && (
           <g opacity={0.92} aria-label="Competing account ghost overlay">
+            <path d={hull} fill="none" stroke="#021018" strokeWidth={u * 3.6} strokeDasharray={`${u * 8} ${u * 5}`} opacity={0.85} />
             <path d={hull} fill="none" stroke={C.cyan} strokeWidth={u * 1.7} strokeDasharray={`${u * 8} ${u * 5}`} opacity={0.9} />
             {state.alt_track_hull_state !== 'intact' && state.break_frac != null && (
               <line x1={state.break_frac * L} y1={-deckH} x2={state.break_frac * L} y2={draft} stroke={C.cyan} strokeWidth={u * 1.4} strokeDasharray={`${u * 3} ${u * 3}`} opacity={0.8} />
             )}
-            <text x={L * 0.94} y={-deckH - H * 0.62} textAnchor="end" fontSize={u * 10.5} fill={C.cyan} fontFamily={MONO} letterSpacing="0.1em">
+            <text x={L * 0.94} y={-deckH - H * 0.62} textAnchor="end" fontSize={u * 12} fill={C.cyan} fontFamily={MONO} letterSpacing="0.1em">
               COMPETING ACCOUNT · {truncateText(state.alt_track_label ?? 'ALTERNATE RECONSTRUCTION', 42)}
             </text>
-            <text x={L * 0.94} y={-deckH - H * 0.5} textAnchor="end" fontSize={u * 9} fill={C.cyan} opacity={0.7} fontFamily={MONO}>
+            <text x={L * 0.94} y={-deckH - H * 0.5} textAnchor="end" fontSize={u * 11} fill={C.cyan} opacity={0.7} fontFamily={MONO}>
               {state.alt_track_hull_state.toUpperCase()}
             </text>
           </g>
@@ -1384,10 +1414,10 @@ function ShipSideProfile({
 
       <rect x={minX} y={0} width={viewW} height={viewH + top} fill="url(#b-waterGradient)" opacity={0.45} pointerEvents="none" />
 
-      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 11} fill={C.textDim} fontFamily={MONO} letterSpacing="0.1em">
+      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 12} fill={C.textDim} fontFamily={MONO} letterSpacing="0.05em">
         PITCH {pitch.toFixed(1)}° {pitch < -0.5 ? '· BOW DOWN' : pitch > 0.5 ? '· BOW UP' : '· LEVEL'}
       </text>
-      <text x={minX + viewW - u * 10} y={top + u * 14} textAnchor="end" fontSize={u * 11} fill={C.textDim} fontFamily={MONO}>
+      <text x={minX + viewW - u * 10} y={top + u * 14} textAnchor="end" fontSize={u * 12} fill={C.textDim} fontFamily={MONO}>
         {state.hull_state.toUpperCase()} · {state.flooded_compartments.length} FLOODED
       </text>
       <AttitudeIndicator x={minX + viewW - u * 40} y={top + u * 58} r={u * 27} pitch={pitch} roll={state.roll_deg} />
@@ -1423,14 +1453,14 @@ function AircraftSideProfile({
   const viewW = viewH * aspect;
   const top = -maxAlt * 1.08;
   const u = viewH / Math.max(1, height);
-  const trackLeft = viewW * 0.05;
-  const trackWidth = viewW * 0.9;
+  const trackLeft = viewW * 0.06;
+  const trackWidth = viewW * 0.88;
   const t0 = keypoints[0]?.t ?? 0;
   const span = Math.max(1e-3, (keypoints[keypoints.length - 1]?.t ?? t0) - t0);
   const timeFrac = span > 0 ? clamp((state.t - t0) / span, 0, 1) : 0;
   const planeX = trackLeft + timeFrac * trackWidth;
   const planeY = -state.altitude_m;
-  const planeScale = Math.max(2.5, (viewW * 0.05) / L);
+  const planeScale = Math.max(2.5, (viewW * 0.07) / L);
   const past = keypoints
     .filter((point) => point.t <= state.t)
     .map((point) => ({ x: trackLeft + ((point.t - t0) / span) * trackWidth, alt: point.altitude_m ?? 0 }));
@@ -1469,14 +1499,19 @@ function AircraftSideProfile({
           <stop offset="0%" stopColor="#e8f5fb" />
           <stop offset="100%" stopColor="#8fa8b5" />
         </linearGradient>
+        <linearGradient id="b-horizonGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#4fd8ff" stopOpacity={0} />
+          <stop offset="100%" stopColor="#4fd8ff" stopOpacity={0.16} />
+        </linearGradient>
       </defs>
       <rect x={0} y={top} width={viewW} height={viewH} fill="#030a0d" />
+      <rect x={0} y={-maxAlt * 0.24} width={viewW} height={maxAlt * 0.24} fill="url(#b-horizonGlow)" pointerEvents="none" />
       {Array.from({ length: 5 }, (_, index) => {
         const altitude = (maxAlt / 4) * index;
         return (
           <g key={index}>
             <line x1={0} y1={-altitude} x2={viewW} y2={-altitude} stroke="#122029" strokeWidth={u * 0.8} strokeDasharray={`${u * 3} ${u * 5}`} />
-            <text x={u * 8} y={-altitude - u * 4} fontSize={u * 9} fill={C.textFaint} fontFamily={MONO}>
+            <text x={u * 8} y={-altitude - u * 4} fontSize={u * 11} fill={C.textFaint} fontFamily={MONO}>
               {Math.round(altitude)} m
             </text>
           </g>
@@ -1485,38 +1520,95 @@ function AircraftSideProfile({
       <WaterSurface minX={0} width={viewW} bottom={viewH + top} u={u} phase={state.t} prefix="b" />
 
       <path d={trail} fill="none" stroke={C.cyan} strokeWidth={u * 1.6} strokeDasharray={`${u * 6} ${u * 5}`} opacity={0.55} />
+      {/* faint full-trajectory guide so future keyframe nodes sit on a line */}
+      <path
+        d={keypoints
+          .map((point, index) => {
+            const x = trackLeft + ((point.t - t0) / span) * trackWidth;
+            const y = -(point.altitude_m ?? 0);
+            return `${index === 0 ? 'M' : 'L'} ${x} ${y}`;
+          })
+          .join(' ')}
+        fill="none"
+        stroke={C.cyan}
+        strokeWidth={u * 0.8}
+        strokeDasharray={`${u * 2} ${u * 5}`}
+        opacity={0.18}
+      />
+      {/* keyframe nodes along the altitude curve */}
+      {keypoints.map((point, index) => {
+        const x = trackLeft + ((point.t - t0) / span) * trackWidth;
+        const y = -(point.altitude_m ?? 0);
+        const passed = point.t <= state.t + 1e-6;
+        return (
+          <g key={`kp-${index}`}>
+            {passed && <circle cx={x} cy={y} r={u * 5} fill={C.cyan} opacity={0.08} />}
+            <circle
+              cx={x}
+              cy={y}
+              r={u * 2.2}
+              fill={passed ? C.cyan : '#12303d'}
+              stroke={C.cyan}
+              strokeOpacity={passed ? 0.9 : 0.35}
+              strokeWidth={u * 0.7}
+            />
+          </g>
+        );
+      })}
       <line x1={planeX} y1={planeY} x2={planeX} y2={0} stroke={C.cyan} strokeOpacity={0.35} strokeWidth={u} strokeDasharray={`${u * 3} ${u * 4}`} />
       <circle cx={planeX} cy={0} r={u * 4} fill="none" stroke={C.cyan} strokeOpacity={0.4} strokeWidth={u * 1.2} />
 
+      {/* Aircraft side profile drawn facing +X (nose RIGHT, tail LEFT) so the
+          flight path (left → right) reads nose-first and rotate(-pitch) lifts
+          the nose for positive pitch (climb / flare). */}
       <g transform={`translate(${planeX} ${planeY}) rotate(${-pitch}) scale(${planeScale})`}>
         <path
-          d={`M ${-L * 0.5} 0 C ${-L * 0.4} ${-L * 0.05} ${-L * 0.2} ${-L * 0.06} ${L * 0.1} ${-L * 0.06} L ${L * 0.42} ${-L * 0.08} L ${L * 0.5} 0 L ${L * 0.42} ${L * 0.04} L ${L * 0.1} ${L * 0.05} C ${-L * 0.2} ${L * 0.05} ${-L * 0.4} ${L * 0.04} ${-L * 0.5} 0 Z`}
+          d={`M ${L * 0.5} 0
+              C ${L * 0.45} ${-L * 0.03} ${L * 0.36} ${-L * 0.052} ${L * 0.22} ${-L * 0.058}
+              L ${-L * 0.18} ${-L * 0.06}
+              L ${-L * 0.42} ${-L * 0.075}
+              L ${-L * 0.5} ${-L * 0.02}
+              L ${-L * 0.5} ${L * 0.02}
+              L ${-L * 0.42} ${L * 0.05}
+              L ${-L * 0.16} ${L * 0.05}
+              C ${L * 0.1} ${L * 0.052} ${L * 0.4} ${L * 0.038} ${L * 0.5} 0 Z`}
           fill="#cfe0e8"
           stroke="#f4fbff"
           strokeWidth={(u * 0.8) / planeScale}
         />
-        <path d={`M ${L * 0.06} ${-L * 0.05} L ${L * 0.16} ${-L * 0.3} L ${L * 0.26} ${-L * 0.3} L ${L * 0.22} ${-L * 0.04} Z`} fill="#9fb4bf" />
-        <path d={`M ${L * 0.06} ${L * 0.04} L ${L * 0.16} ${L * 0.24} L ${L * 0.24} ${L * 0.24} L ${L * 0.22} ${L * 0.04} Z`} fill="#8da2ad" />
-        <path d={`M ${L * 0.34} ${-L * 0.06} L ${L * 0.42} ${-L * 0.24} L ${L * 0.48} ${-L * 0.24} L ${L * 0.46} ${-L * 0.06} Z`} fill="#9fb4bf" />
-        <circle cx={-L * 0.4} cy={0} r={L * 0.03} fill="#2a4a5a" />
+        {/* vertical stabiliser swept up on the LEFT (tail) */}
+        <path d={`M ${-L * 0.3} ${-L * 0.05} L ${-L * 0.46} ${-L * 0.3} L ${-L * 0.32} ${-L * 0.3} L ${-L * 0.16} ${-L * 0.05} Z`} fill="#9fb4bf" />
+        {/* horizontal tailplane */}
+        <path d={`M ${-L * 0.38} 0 L ${-L * 0.49} ${L * 0.1} L ${-L * 0.42} ${L * 0.1} L ${-L * 0.3} 0 Z`} fill="#8da2ad" />
+        {/* wing + engine midships */}
+        <path d={`M ${-L * 0.04} ${-L * 0.02} L ${L * 0.02} ${L * 0.18} L ${L * 0.12} ${L * 0.18} L ${L * 0.08} ${-L * 0.02} Z`} fill="#9fb4bf" />
+        <ellipse cx={L * 0.06} cy={L * 0.12} rx={L * 0.055} ry={L * 0.026} fill="#5d707b" stroke="#c9dbe4" strokeWidth={(u * 0.6) / planeScale} />
+        {/* cockpit windshield at the nose */}
+        <path d={`M ${L * 0.36} ${-L * 0.048} L ${L * 0.47} ${-L * 0.012} L ${L * 0.4} ${-L * 0.004} Z`} fill="#2a4a5a" opacity={0.95} />
+        <circle cx={-L * 0.47} cy={0} r={L * 0.018} fill="#2a4a5a" />
       </g>
 
       {/* ditching zoom / attitude inset */}
       <g opacity={insetOpacity}>
         <svg x={insetX} y={insetY} width={insetW} height={insetH} viewBox="0 0 200 64" preserveAspectRatio="xMidYMid meet">
           <rect x={0} y={0} width={200} height={64} fill="rgba(4,10,14,0.88)" stroke={C.border} strokeWidth={0.6} />
-          <text x={6} y={9} fontSize={5.4} fill={C.textFaint} fontFamily={MONO} letterSpacing="0.12em">
+          <text x={6} y={9.5} fontSize={6.2} fill={C.textFaint} fontFamily={MONO} letterSpacing="0.06em">
             DITCHING ATTITUDE · ZOOM
           </text>
           <rect x={0} y={46} width={200} height={18} fill="#062330" opacity={0.9} />
           <line x1={0} y1={46} x2={200} y2={46} stroke={C.cyan} strokeWidth={0.7} opacity={0.6} />
+          {/* Nose is on the RIGHT (+78), tail on the LEFT (-78). rotate(-pitch)
+              lifts the nose and dips the aft cabin / tail into the water first
+              during a positive-pitch flare. */}
           <g transform={`translate(100 38) rotate(${-pitch})`}>
-            <path d="M -78 0 C -78 -4 -70 -5 -58 -5 L 58 -5 C 70 -5 78 -3 78 0 C 78 3 70 5 58 5 L -58 5 C -70 5 -78 4 -78 0 Z" fill="url(#b-fuselageGradient)" stroke="#eef8fc" strokeWidth={0.6} pointerEvents="none" />
-            <path d="M -62 -5 L -52 -18 L -44 -18 L -48 -5 Z" fill="#9fb4bf" pointerEvents="none" />
-            <path d="M 40 -5 L 52 -14 L 58 -14 L 52 -5 Z" fill="#9fb4bf" pointerEvents="none" />
+            <path d="M 78 0 C 72 -3.6 64 -5 56 -5 L -52 -5 L -72 -7.5 L -78 -2 L -78 2 L -72 7.5 L -52 5 L 56 5 C 64 5 72 3.6 78 0 Z" fill="url(#b-fuselageGradient)" stroke="#eef8fc" strokeWidth={0.6} pointerEvents="none" />
+            {/* one crisp vertical tail fin on the LEFT */}
+            <path d="M -62 -5 L -72 -20 L -58 -20 L -48 -5 Z" fill="#9fb4bf" pointerEvents="none" />
+            {/* cockpit windshield on the RIGHT */}
+            <path d="M 56 -5 L 63 -9 L 69 -9 L 65 -5 Z" fill="#9fb4bf" pointerEvents="none" />
             <g>
               {profile.compartments.map((compartment) => {
-                const x = -78 + compartment.x_start_frac * 156;
+                const x = 78 - compartment.x_end_frac * 156;
                 const w = (compartment.x_end_frac - compartment.x_start_frac) * 156;
                 const fill = state.compartment_fill[compartment.id] ?? 0;
                 const waterTop = 5 - fill * 10;
@@ -1541,18 +1633,18 @@ function AircraftSideProfile({
             </g>
             {showAlt && state.alt_track_hull_state && (
               <path
-                d="M -78 0 C -78 -4 -70 -5 -58 -5 L 58 -5 C 70 -5 78 -3 78 0 C 78 3 70 5 58 5 L -58 5 C -70 5 -78 4 -78 0 Z"
+                d="M 78 0 C 72 -3.6 64 -5 56 -5 L -52 -5 L -72 -7.5 L -78 -2 L -78 2 L -72 7.5 L -52 5 L 56 5 C 64 5 72 3.6 78 0 Z"
                 fill="none"
                 stroke={C.cyan}
                 strokeWidth={1.1}
-                strokeDasharray="3 2"
+                strokeDasharray="4 2.4"
                 opacity={0.95}
                 pointerEvents="none"
               />
             )}
-            <circle cx={-58} cy={2} r={2.4} fill="#2a4a5a" pointerEvents="none" />
+            <circle cx={-70} cy={2} r={2.4} fill="#2a4a5a" pointerEvents="none" />
           </g>
-          <text x={194} y={61} textAnchor="end" fontSize={5} fill={C.textDim} fontFamily={MONO}>
+          <text x={194} y={61} textAnchor="end" fontSize={6} fill={C.textDim} fontFamily={MONO}>
             ALT {state.altitude_m.toFixed(0)} m · PITCH {pitch.toFixed(1)}°
           </text>
         </svg>
@@ -1561,13 +1653,13 @@ function AircraftSideProfile({
       {showAlt && state.alt_track_hull_state && (
         <g opacity={0.9}>
           <circle cx={planeX} cy={planeY} r={u * 10} fill="none" stroke={C.cyan} strokeWidth={u * 1.3} strokeDasharray={`${u * 4} ${u * 3}`} />
-          <text x={viewW - u * 10} y={top + u * 28} textAnchor="end" fontSize={u * 10} fill={C.cyan} fontFamily={MONO}>
+          <text x={viewW - u * 10} y={top + u * 28} textAnchor="end" fontSize={u * 11.5} fill={C.cyan} fontFamily={MONO}>
             COMPETING · {state.alt_track_hull_state.toUpperCase()} · {truncateText(state.alt_track_label ?? '', 34)}
           </text>
         </g>
       )}
 
-      <text x={viewW - u * 10} y={top + u * 14} textAnchor="end" fontSize={u * 11} fill={C.textDim} fontFamily={MONO}>
+      <text x={viewW - u * 10} y={top + u * 14} textAnchor="end" fontSize={u * 12} fill={C.textDim} fontFamily={MONO}>
         ALT {state.altitude_m.toFixed(0)} m · PITCH {pitch.toFixed(1)}° · {pitch > 2 ? 'FLARE' : pitch < -2 ? 'GLIDE' : 'LEVEL'}
       </text>
       <AttitudeIndicator x={u * 40} y={top + u * 58} r={u * 27} pitch={pitch} roll={state.roll_deg} />
@@ -1646,7 +1738,7 @@ function BridgeSideProfile({
       <g>
         <rect x={pierX - H * 0.12} y={waterLine - H * 0.2} width={H * 0.24} height={H * 1.2} fill="#4a3f31" stroke="#8a7354" strokeWidth={u} />
         <rect x={pierX - H * 0.2} y={spanY - H * 0.12} width={H * 0.4} height={H * 0.3} fill="#6d5b42" stroke="#a89070" strokeWidth={u * 0.8} />
-        <text x={pierX} y={waterLine + H * 0.55} textAnchor="middle" fontSize={u * 10} fill="#c9a45f" fontFamily={MONO}>
+        <text x={pierX} y={waterLine + H * 0.55} textAnchor="middle" fontSize={u * 11.5} fill="#c9a45f" fontFamily={MONO}>
           PIER 17
         </text>
 
@@ -1705,7 +1797,7 @@ function BridgeSideProfile({
       <g>
         <svg x={minX + u * 10} y={top + u * 34} width={viewW * 0.34} height={viewH * 0.2} viewBox="0 0 220 48" preserveAspectRatio="xMidYMid meet">
           <rect x={0} y={0} width={220} height={48} fill="rgba(4,10,14,0.82)" stroke={C.border} strokeWidth={0.6} />
-          <text x={5} y={8} fontSize={5.2} fill={C.textFaint} fontFamily={MONO} letterSpacing="0.1em">
+          <text x={5} y={8} fontSize={6.2} fill={C.textFaint} fontFamily={MONO} letterSpacing="0.04em">
             DALI HULL · COMPARTMENTS
           </text>
           <path d="M 8 26 L 14 20 L 200 20 Q 212 20 212 26 L 212 32 Q 212 38 200 38 L 14 38 Z" fill="#101c22" stroke="#415a66" strokeWidth={0.7} />
@@ -1720,7 +1812,7 @@ function BridgeSideProfile({
                 {fill > 0.01 && <rect x={x} y={waterTop} width={Math.max(0, w - 0.5)} height={38 - waterTop} fill="#3da9cf" opacity={0.72} />}
                 <rect x={x} y={20} width={Math.max(0, w - 0.5)} height={18} fill={selected ? C.cyan : 'transparent'} fillOpacity={selected ? 0.14 : 0} stroke={C.cyan} strokeOpacity={selected ? 1 : 0.22} strokeWidth={0.35} />
                 {w > 26 && (
-                  <text x={x + w / 2} y={17} textAnchor="middle" fontSize={4.6} fill={C.cyan} fillOpacity={0.75} fontFamily={MONO}>
+                  <text x={x + w / 2} y={17} textAnchor="middle" fontSize={6} fill={C.cyan} fillOpacity={0.75} fontFamily={MONO}>
                     {compartment.id}
                   </text>
                 )}
@@ -1733,7 +1825,7 @@ function BridgeSideProfile({
         </svg>
       </g>
 
-      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 11} fill={C.textDim} fontFamily={MONO}>
+      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 12} fill={C.textDim} fontFamily={MONO}>
         BRIDGE ALLISION · {collapsed ? 'SPAN COLLAPSED' : 'SPAN STANDING'} · PITCH {state.pitch_deg.toFixed(1)}°
       </text>
       <AttitudeIndicator x={minX + viewW - u * 40} y={top + u * 58} r={u * 27} pitch={state.pitch_deg} roll={state.roll_deg} />
