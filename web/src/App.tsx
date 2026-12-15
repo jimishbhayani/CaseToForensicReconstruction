@@ -2,12 +2,16 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CaseIndex, CaseIndexEntry, SceneGraph, VerifyReport } from './types';
 import { Header } from './components/Header';
 import { MapCanvas } from './components/MapCanvas';
+import { ForensicStageView } from './components/ForensicStageView';
 import { TrackSelector } from './components/TrackSelector';
 import { PlaybackBar } from './components/PlaybackBar';
 import { Inspector } from './components/Inspector';
 import { usePlayback } from './hooks/usePlayback';
+import { forensicKeyPoints, forensicStateAt } from './lib/forensicInterp';
 import { activeEventAt, sceneDuration, timedEvents } from './lib/timeline';
 import { normalizeScene } from './lib/load';
+
+type ViewMode = 'forensic' | 'tactical';
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -23,6 +27,7 @@ export default function App() {
   const [loadingScene, setLoadingScene] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [visibleTrackIds, setVisibleTrackIds] = useState<Set<string>>(new Set());
+  const [viewMode, setViewMode] = useState<ViewMode>('tactical');
 
   const duration = useMemo(() => (scene ? sceneDuration(scene) : 1), [scene]);
   const { time, playing, speed, setSpeed, seek, reset, toggle, step, setPlaying } = usePlayback(duration);
@@ -33,6 +38,28 @@ export default function App() {
     [events],
   );
   const active = useMemo(() => activeEventAt(events, time), [events, time]);
+
+  const hasForensic = Boolean(scene?.forensic_replay && (scene.forensic_replay.keyframes?.length ?? 0) > 0);
+  const forensicState = useMemo(
+    () => (scene?.forensic_replay && hasForensic ? forensicStateAt(scene.forensic_replay, time) : null),
+    [scene, hasForensic, time],
+  );
+  const forensicTicks = useMemo(
+    () =>
+      scene?.forensic_replay && hasForensic
+        ? forensicKeyPoints(scene.forensic_replay).map((point, index) => ({
+            id: `forensic-${index}`,
+            t: point.t,
+            label: `${point.time} · ${point.label}`,
+            eventId: point.event_id ?? undefined,
+          }))
+        : [],
+    [scene, hasForensic],
+  );
+
+  useEffect(() => {
+    setViewMode(hasForensic ? 'forensic' : 'tactical');
+  }, [hasForensic, scene]);
 
   useEffect(() => {
     let cancelled = false;
@@ -221,22 +248,48 @@ export default function App() {
                       ORIGIN: {scene.map_bounds.origin_description}
                     </span>
                   </div>
+                  {hasForensic && (
+                    <div className="view-toggle" role="group" aria-label="Stage view">
+                      <button
+                        type="button"
+                        className={viewMode === 'forensic' ? 'on' : ''}
+                        onClick={() => setViewMode('forensic')}
+                        aria-pressed={viewMode === 'forensic'}
+                      >
+                        Forensic Cutaway
+                      </button>
+                      <button
+                        type="button"
+                        className={viewMode === 'tactical' ? 'on' : ''}
+                        onClick={() => setViewMode('tactical')}
+                        aria-pressed={viewMode === 'tactical'}
+                      >
+                        Tactical Radar Map
+                      </button>
+                    </div>
+                  )}
                 </div>
-                <MapCanvas
-                  scene={scene}
-                  time={time}
-                  visibleTrackIds={visibleTrackIds}
-                  onSeek={handleSeek}
-                  onDropFile={handleLocalFile}
-                />
+                {viewMode === 'forensic' && scene.forensic_replay ? (
+                  <ForensicStageView scene={scene} time={time} onSeek={handleSeek} onDropFile={handleLocalFile} />
+                ) : (
+                  <MapCanvas
+                    scene={scene}
+                    time={time}
+                    visibleTrackIds={visibleTrackIds}
+                    onSeek={handleSeek}
+                    onDropFile={handleLocalFile}
+                  />
+                )}
               </div>
 
-              <TrackSelector
-                tracks={scene.narrative_tracks}
-                visibleTrackIds={visibleTrackIds}
-                onToggle={toggleTrack}
-                onSetAll={setAllTracks}
-              />
+              {viewMode === 'tactical' && (
+                <TrackSelector
+                  tracks={scene.narrative_tracks}
+                  visibleTrackIds={visibleTrackIds}
+                  onToggle={toggleTrack}
+                  onSetAll={setAllTracks}
+                />
+              )}
 
               <PlaybackBar
                 time={time}
@@ -246,6 +299,7 @@ export default function App() {
                 events={events}
                 contradictions={scene.contradictions}
                 eventTimes={eventTimes}
+                forensicTicks={viewMode === 'forensic' ? forensicTicks : []}
                 onToggle={toggle}
                 onReset={reset}
                 onSpeed={setSpeed}
@@ -280,6 +334,7 @@ export default function App() {
             activeEventId={active?.event.id ?? null}
             verify={verify}
             eventTimes={eventTimes}
+            forensicState={forensicState}
             onSeek={handleSeek}
           />
         )}

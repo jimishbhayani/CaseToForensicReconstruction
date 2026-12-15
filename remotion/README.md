@@ -105,12 +105,15 @@ remotion/
     theme.ts                  # palette, fonts, event/track colours
     components/
       TitleCard.tsx           # scene 1
-      Reconstruction.tsx      # scene 2 (HUD, sidebar, ticker, callouts)
+      Reconstruction.tsx      # scene 2 router: ForensicStage when forensic_replay exists, else the tactical map
+      ForensicStage.tsx       # dual-stage close-up replay: top-down encounter + side-elevation cross-section,
+                              # regional radar, live telemetry, competing-accounts card, cinema ticker
       MapPanel.tsx            # tactical map (grid, camera, landmarks, entities, tracks, sightlines)
       AuditSummary.tsx        # scene 3
       ui.tsx                  # shared panel / chip / backdrop primitives
     lib/
-      types.ts                # SceneGraph + verify.json types
+      types.ts                # SceneGraph + ForensicReplay + verify.json types
+      forensicInterp.ts       # smooth sampling of ForensicKeyframe values (continuous + discrete)
       interpolate.ts          # ported from web/src/lib/interpolate.ts
       map.ts                  # ported from web/src/lib/map.ts
       timeline.ts             # event/track time normalisation + pose sampling

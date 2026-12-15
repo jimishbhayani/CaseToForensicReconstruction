@@ -2,173 +2,123 @@
   "schema_version": "1.0",
   "case_meta": {
     "case_id": "titanic",
-    "title": "Loss of the SS Titanic, 14-15 April 1912",
+    "title": "SS Titanic ice collision and foundering, North Atlantic, 14-15 April 1912",
     "source_corpus": "data/blinded/titanic.txt",
     "case_type": "marine",
     "accident_date": "1912-04-14",
-    "location": "North Atlantic Ocean, 41 deg 46 min N, 50 deg 14 min W (reported position)",
-    "jurisdiction": "United Kingdom - Board of Trade / Wreck Commissioner's Court",
+    "location": "North Atlantic Ocean, reported 41\u00b046' N, 50\u00b014' W",
+    "jurisdiction": "British Wreck Commissioner's Inquiry and United States Senate Inquiry",
     "compiled_by": "SubQ Savant",
     "model": null,
     "generated_at": null,
     "source_documents": [
       "BOT-D01-Order",
-      "BOT-D02",
-      "BOT-D02-Jewell01",
-      "BOT-D02-Scarrott01",
+      "BOT-D03-Barrett01",
       "BOT-D03-Hichens01",
-      "BOT-D05-Cavell01",
-      "BOT-D06-Rule01",
+      "BOT-D04-Poingdestre01",
+      "BOT-D05-Dillon01",
       "BOT-D07-Lord01",
       "BOT-D07-Stone01",
-      "BOT-D09-Mackay01",
-      "BOT-D10-Barr01",
+      "BOT-D08-Groves01",
+      "BOT-D09-Bright01",
+      "BOT-D09-Hart01",
+      "BOT-D10-Duff-Gordon01",
+      "BOT-D10-Symons01",
       "BOT-D12-Lightoller01",
       "BOT-D13-Boxhall01",
       "BOT-D13-Lowe01",
       "BOT-D13-Pitman01",
-      "BOT-D15-Hendrickson01",
-      "BOT-D21-Hayes01",
-      "BOT-D30-Arguments01",
-      "BOT-D36-Arguments03",
+      "BOT-D14-Boxhall01",
+      "BOT-D14-Turnbull01",
+      "BOT-D14-Turnbull04",
+      "BOT-D15-Fleet01",
+      "BOT-D15-Rowe01",
+      "BOT-D19-Wilding01",
+      "BOT-D28-Rostron01",
+      "BOT-D34-Arguments02",
+      "BOT-D35-Arguments03",
+      "BOT-D35-Arguments04",
+      "BOT-D36-Arguments02",
+      "US-D01-Ismay01",
       "US-D01-Rostron01",
-      "US-D02-Bride01",
-      "US-D05-Rowe01",
+      "US-D03-Boxhall01",
+      "US-D05-Fleet01",
       "US-D07-Buley01",
+      "US-D07-Crowe01",
+      "US-D08-EvansCF01",
+      "US-D08-EvansF01",
       "US-D08-Lord01",
-      "US-D09-Moore01",
       "US-D10-PVMT01",
-      "US-D17-KnappMemo01",
-      "US-D17-KnappMemo03"
+      "US-D17-KnappMemo02"
     ],
-    "notes": "Local planar frame with the origin at the reported collision position. Positions are reconstructed from the Corpus: the Titanic's 09:00 position (43.50 W, 43.35 N) and the 17:50 corner are plotted from evidence, the Californian from her log position, and the Carpathia from her reported 58-mile run. The ice barrier and wreckage are approximate."
+    "notes": "Reconstruction uses only the blinded corpus. map_bounds is a local planar frame in meters about the reported collision point; forensic_replay is a separate bow-to-stern close-up frame."
   },
   "map_bounds": {
-    "min_x": -30050.0,
-    "max_x": 650000.0,
-    "min_y": -90000.0,
-    "max_y": 200000.0,
+    "min_x": -20000.0,
+    "max_x": 40000.0,
+    "min_y": -40000.0,
+    "max_y": 40000.0,
     "units": "meters",
-    "origin_description": "Titanic's reported collision position (41 deg 46 min N, 50 deg 14 min W); x is meters east, y meters north.",
+    "origin_description": "Reported collision point 41\u00b046' N, 50\u00b014' W; x east, y north, meters.",
     "north_axis_deg": 0.0
   },
   "landmarks": [
     {
-      "id": "L.impact",
-      "name": "Titanic collision position (map origin)",
+      "id": "collision_site",
+      "name": "Reported collision point 41\u00b046' N, 50\u00b014' W",
       "kind": "other",
       "x": 0.0,
       "y": 0.0,
       "z": null,
       "uncertainty_m": 1000.0,
-      "description": "The position transmitted by the Titanic and used throughout the Enquiry.",
+      "description": "Position transmitted by the Titanic and used in the inquiries.",
       "evidence": [
         {
           "doc_id": "BOT-D01-Order",
           "loc": "L1-L35",
-          "verbatim_quote": "in or near latitude 41° 46' N., longitude 50° 14' W.",
+          "verbatim_quote": "latitude 41\u00b0 46' N., longitude 50\u00b0 14' W.",
           "source_kind": "official_report",
           "witness": null,
-          "note": "Order for Formal Investigation."
-        }
-      ]
-    },
-    {
-      "id": "L.iceberg",
-      "name": "Iceberg struck",
-      "kind": "other",
-      "x": -300.0,
-      "y": 80.0,
-      "z": null,
-      "uncertainty_m": 300.0,
-      "description": "Iceberg passed close along the starboard side; ice came on the fore-well deck.",
-      "evidence": [
-        {
-          "doc_id": "BOT-D02-Scarrott01",
-          "loc": "L1-L169",
-          "verbatim_quote": "I saw an iceberg that I took it we had struck.",
-          "source_kind": "witness_testimony",
-          "witness": "Joseph Scarrott, A.B.",
           "note": null
         }
       ]
     },
     {
-      "id": "L.ice-edge",
-      "name": "Edge of field ice / ice barrier",
+      "id": "ice_barrier",
+      "name": "Reported North Atlantic ice barrier",
       "kind": "other",
       "x": 0.0,
-      "y": 8000.0,
+      "y": 5000.0,
+      "z": null,
+      "uncertainty_m": 8000.0,
+      "description": "Generalized ice barrier reconstructed from ice reports; shown north of the collision position for schematic purposes only.",
+      "evidence": [
+        {
+          "doc_id": "US-D17-KnappMemo02",
+          "loc": "L1-L24",
+          "verbatim_quote": "ice barrier into which the Titanic undoubtedly steamed",
+          "source_kind": "official_report",
+          "witness": "Hydrographic Office",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "californian_stopped",
+      "name": "Californian stopped in ice, reported position",
+      "kind": "other",
+      "x": 8660.0,
+      "y": 30170.0,
       "z": null,
       "uncertainty_m": 5000.0,
-      "description": "Heavy packed field ice extending north and south, reported by the Californian and other vessels.",
+      "description": "Position derived from Captain Lord's reported 19 1/2 to 20 miles, bearing south 16 west from the Titanic position.",
       "evidence": [
         {
-          "doc_id": "US-D17-KnappMemo01",
-          "loc": "L1-L43",
-          "verbatim_quote": "encountered heavy packed field ice, extending north and south as far as the eye could see and about 5 miles wide",
-          "source_kind": "telemetry",
-          "witness": "Hydrographic Office compilation from the Californian",
-          "note": "Report of the Californian, 14 April, 10.20 p.m."
-        }
-      ]
-    },
-    {
-      "id": "L.californian",
-      "name": "Californian stopped in the ice",
-      "kind": "other",
-      "x": 9600.0,
-      "y": 35200.0,
-      "z": null,
-      "uncertainty_m": 2000.0,
-      "description": "Position from the Californian's log: 42 deg 5 min N, 50 deg 7 min W.",
-      "evidence": [
-        {
-          "doc_id": "US-D17-KnappMemo03",
-          "loc": "L1-L128",
-          "verbatim_quote": "10.30 p. m. (N. Y., 8.40), 42º 5' N., 50º 7' W.",
-          "source_kind": "telemetry",
-          "witness": "Hydrographic Office, from the Californian's log",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "L.carpathia-arrival",
-      "name": "Carpathia's first boat position",
-      "kind": "other",
-      "x": -1000.0,
-      "y": -1500.0,
-      "z": null,
-      "uncertainty_m": 500.0,
-      "description": "Approximate position where the Carpathia stopped and took the first boat alongside.",
-      "evidence": [
-        {
-          "doc_id": "US-D01-Rostron01",
-          "loc": "L289-L417",
-          "verbatim_quote": "I stopped my engines at 4 o'clock, and I was then close to the first boat.",
+          "doc_id": "US-D08-Lord01",
+          "loc": "L568-L808",
+          "verbatim_quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
           "source_kind": "witness_testimony",
-          "witness": "Arthur H. Rostron, Master, Carpathia",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "L.wreckage",
-      "name": "Wreckage area",
-      "kind": "other",
-      "x": 500.0,
-      "y": -300.0,
-      "z": null,
-      "uncertainty_m": 500.0,
-      "description": "Small wreckage and one body seen by the Carpathia.",
-      "evidence": [
-        {
-          "doc_id": "US-D01-Rostron01",
-          "loc": "L1-L176",
-          "verbatim_quote": "We saw nothing except one body.",
-          "source_kind": "witness_testimony",
-          "witness": "Arthur H. Rostron, Master, Carpathia",
+          "witness": "Stanley Lord",
           "note": null
         }
       ]
@@ -179,22 +129,22 @@
       "id": "titanic",
       "name": "SS Titanic",
       "kind": "vessel",
-      "role": "British passenger liner, White Star Line",
-      "description": "Triple-screw steamer of 46,328 tons gross, on her maiden voyage from Southampton to New York.",
-      "length_m": 259.7,
-      "width_m": 28.0,
-      "height_m": 19.8,
-      "initial_x": 559000.0,
-      "initial_y": 165600.0,
+      "role": "passenger liner",
+      "description": "White Star passenger steamer, 882 1/2 feet long, 92 feet beam, on her maiden voyage.",
+      "length_m": 269.1,
+      "width_m": 28.2,
+      "height_m": null,
+      "initial_x": -1000.0,
+      "initial_y": 0.0,
       "color": null,
       "evidence": [
         {
-          "doc_id": "BOT-D02",
-          "loc": "L1-L116",
-          "verbatim_quote": "She was a triple-screw steamer, a British steamship built by Harland and Wolff, Limited, at Belfast, for service in the White Star Line between Southampton and New York.",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": "Opening statement."
+          "doc_id": "US-D01-Ismay01",
+          "loc": "L1-L209",
+          "verbatim_quote": "She was the latest thing in the art of shipbuilding; absolutely no money was spared in her construction.",
+          "source_kind": "witness_testimony",
+          "witness": "J. Bruce Ismay",
+          "note": null
         }
       ]
     },
@@ -202,21 +152,21 @@
       "id": "iceberg",
       "name": "Iceberg",
       "kind": "other",
-      "role": "obstacle",
-      "description": "Iceberg with a dark, low-lying face encountered on the starboard bow.",
+      "role": "hazard",
+      "description": "Ice mass struck on the starboard side; described by lookouts as a black object.",
       "length_m": null,
       "width_m": null,
-      "height_m": 24.0,
-      "initial_x": -300.0,
-      "initial_y": 80.0,
+      "height_m": null,
+      "initial_x": 0.0,
+      "initial_y": 20.0,
       "color": null,
       "evidence": [
         {
-          "doc_id": "BOT-D02-Scarrott01",
-          "loc": "L1-L169",
-          "verbatim_quote": "I saw an iceberg that I took it we had struck.",
+          "doc_id": "BOT-D15-Fleet01",
+          "loc": "L1-L188",
+          "verbatim_quote": "Well a black object.",
           "source_kind": "witness_testimony",
-          "witness": "Joseph Scarrott, A.B.",
+          "witness": "Frederick Fleet",
           "note": null
         }
       ]
@@ -225,44 +175,21 @@
       "id": "californian",
       "name": "SS Californian",
       "kind": "vessel",
-      "role": "Leyland Line steamer",
-      "description": "Cargo/passenger steamer stopped in field ice to the north of the Titanic.",
+      "role": "nearby steamer",
+      "description": "Leyland Line steamer stopped in field ice; her officers observed lights and rockets.",
       "length_m": null,
       "width_m": null,
       "height_m": null,
-      "initial_x": 9600.0,
-      "initial_y": 35200.0,
+      "initial_x": 8660.0,
+      "initial_y": 30170.0,
       "color": null,
       "evidence": [
         {
           "doc_id": "US-D08-Lord01",
-          "loc": "L1-L305",
-          "verbatim_quote": "The Leyland Line.",
+          "loc": "L568-L808",
+          "verbatim_quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
           "source_kind": "witness_testimony",
-          "witness": "Stanley Lord, Master, Californian",
-          "note": "Answer identifying the line owning the Californian."
-        }
-      ]
-    },
-    {
-      "id": "carpathia",
-      "name": "SS Carpathia",
-      "kind": "vessel",
-      "role": "Cunard Line steamer, rescue vessel",
-      "description": "East-bound Cunard steamer which turned round on the distress call and rescued the survivors.",
-      "length_m": 165.0,
-      "width_m": 19.0,
-      "height_m": null,
-      "initial_x": 84300.0,
-      "initial_y": -65900.0,
-      "color": null,
-      "evidence": [
-        {
-          "doc_id": "US-D01-Rostron01",
-          "loc": "L1-L176",
-          "verbatim_quote": "I am now captain of the Carpathia, Cunard Line.",
-          "source_kind": "witness_testimony",
-          "witness": "Arthur H. Rostron",
+          "witness": "Stanley Lord",
           "note": null
         }
       ]
@@ -270,516 +197,655 @@
   ],
   "timeline_events": [
     {
-      "id": "E01.ice-warning",
-      "time": "1912-04-14 09:00",
+      "id": "ev.approach",
+      "time": "23:39",
       "time_seconds": 0.0,
-      "kind": "other",
+      "kind": "level_flight",
       "entity_id": "titanic",
       "landmark_id": null,
-      "x": 559000.0,
-      "y": 165600.0,
-      "z": null,
-      "heading_deg": 244.0,
+      "x": -1000.0,
+      "y": 0.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
       "tilt_deg": 0.0,
       "speed_mps": 11.3,
-      "description": "Caronia ice warning received: bergs, growlers and field ice in 42 N from 49 to 51 W. Position at this hour is the one put in argument (43.50 W, 43.35 N).",
-      "sightlines": [],
-      "evidence": [
-        {
-          "doc_id": "BOT-D10-Barr01",
-          "loc": "L1-L68",
-          "verbatim_quote": "West-bound steamers report bergs, growlers and field ice in 42 N. from 49 to 51 W.",
-          "source_kind": "witness_testimony",
-          "witness": "Capt. James C. Barr, Caronia",
-          "note": "Sent at 9 a.m. ship's time."
-        },
-        {
-          "doc_id": "BOT-D30-Arguments01",
-          "loc": "L1-L111",
-          "verbatim_quote": "When the \"Titanic\" got that message, that is to say, at 9 in the morning of Sunday, the 14th April, she was in longitude 43.50 W. and 43.35 N.",
-          "source_kind": "other",
-          "witness": null,
-          "note": "Position at 9 a.m. as put in argument."
-        }
-      ]
-    },
-    {
-      "id": "E02.course-alteration",
-      "time": "1912-04-14 17:50",
-      "time_seconds": 31800.0,
-      "kind": "turn",
-      "entity_id": "titanic",
-      "landmark_id": null,
-      "x": 272000.0,
-      "y": 26000.0,
-      "z": null,
-      "heading_deg": 265.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 11.3,
-      "description": "The corner turned at 5.50 p.m.; course thereafter about S 86 W true. Speed not reduced.",
+      "description": "Titanic approaching the ice region at about 22 knots.",
       "sightlines": [],
       "evidence": [
         {
           "doc_id": "BOT-D13-Boxhall01",
           "loc": "L1-L156",
-          "verbatim_quote": "The course was altered at 5.50.",
+          "verbatim_quote": "I allowed 22 knots, and I thought that was about correct.",
           "source_kind": "witness_testimony",
-          "witness": "Joseph G. Boxhall, Fourth Officer",
+          "witness": "Joseph G. Boxhall",
           "note": null
         }
       ]
     },
     {
-      "id": "E03.collision",
-      "time": "1912-04-14 23:40",
-      "time_seconds": 52800.0,
-      "kind": "impact",
-      "entity_id": "titanic",
-      "landmark_id": "L.impact",
-      "x": 0.0,
-      "y": 0.0,
-      "z": null,
-      "heading_deg": 265.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 11.3,
-      "description": "Collision with the iceberg on the starboard side at about 11.40 p.m.",
-      "sightlines": [],
-      "evidence": [
-        {
-          "doc_id": "BOT-D02",
-          "loc": "L139-L200",
-          "verbatim_quote": "it must have been about 11.40 that the casualty happened, at night.",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": "Opening statement."
-        }
-      ]
-    },
-    {
-      "id": "E04.bells-helm",
-      "time": "1912-04-14 23:40",
-      "time_seconds": 52800.0,
+      "id": "ev.lookout",
+      "time": "23:40",
+      "time_seconds": 60.0,
       "kind": "other",
       "entity_id": "titanic",
-      "landmark_id": "L.iceberg",
-      "x": -100.0,
+      "landmark_id": null,
+      "x": -200.0,
       "y": 0.0,
-      "z": null,
-      "heading_deg": 265.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
       "tilt_deg": 0.0,
       "speed_mps": 11.3,
-      "description": "Three gongs from the crow's-nest, telephone report 'Iceberg right ahead', and the order hard-a-starboard.",
+      "description": "Lookout strikes three bells for an object right ahead.",
       "sightlines": [
         {
-          "id": null,
+          "id": "sl.lookout.iceberg",
           "target_entity_id": "iceberg",
           "target_landmark_id": null,
           "target_x": null,
           "target_y": null,
           "bearing_deg": 270.0,
           "elevation_deg": 0.0,
-          "range_m": 400.0,
+          "range_m": 500.0,
           "blocked": false,
           "blocked_by": null,
-          "description": "Object reported right ahead from the crow's-nest.",
-          "evidence": []
+          "description": "Lookout's line of sight to the reported iceberg.",
+          "evidence": [
+            {
+              "doc_id": "BOT-D15-Fleet01",
+              "loc": "L1-L188",
+              "verbatim_quote": "Right ahead.",
+              "source_kind": "witness_testimony",
+              "witness": "Frederick Fleet",
+              "note": null
+            }
+          ]
         }
       ],
       "evidence": [
         {
-          "doc_id": "BOT-D03-Hichens01",
-          "loc": "L1-L211",
-          "verbatim_quote": "Three gongs from the crow's-nest, Sir.",
+          "doc_id": "BOT-D15-Fleet01",
+          "loc": "L1-L188",
+          "verbatim_quote": "I struck three bells.",
           "source_kind": "witness_testimony",
-          "witness": "Robert Hichens, Quartermaster",
+          "witness": "Frederick Fleet",
           "note": null
-        },
-        {
-          "doc_id": "BOT-D03-Hichens01",
-          "loc": "L1-L211",
-          "verbatim_quote": "Iceberg right ahead.",
-          "source_kind": "witness_testimony",
-          "witness": "Robert Hichens, Quartermaster",
-          "note": "Repeated by the Sixth Officer from the telephone message."
         }
       ]
     },
     {
-      "id": "E05.watertight-doors",
-      "time": "1912-04-14 23:42",
-      "time_seconds": 52920.0,
-      "kind": "other",
+      "id": "ev.helm",
+      "time": "23:40",
+      "time_seconds": 62.0,
+      "kind": "turn",
       "entity_id": "titanic",
       "landmark_id": null,
-      "x": -300.0,
+      "x": -50.0,
       "y": 0.0,
-      "z": null,
-      "heading_deg": 265.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
       "tilt_deg": 0.0,
       "speed_mps": 11.3,
-      "description": "Watertight doors closed from the bridge immediately after the impact.",
+      "description": "Order hard-a-starboard is carried out; ship begins to swing to port.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "BOT-D03-Hichens01",
+          "loc": "L1-L211",
+          "verbatim_quote": "Just as she struck I had the order \"Hard-a-starboard\" when she struck.",
+          "source_kind": "witness_testimony",
+          "witness": "Robert Hichens",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.impact",
+      "time": "23:40",
+      "time_seconds": 64.0,
+      "kind": "impact",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 11.3,
+      "description": "Ice strikes the starboard bow and opens the side; water enters the forward compartments.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "BOT-D03-Barrett01",
+          "loc": "L1-L182",
+          "verbatim_quote": "Water came pouring in two feet above the stokehold plate; the ship's side was torn from the third stokehold to the foreward end.",
+          "source_kind": "witness_testimony",
+          "witness": "Frederick Barrett",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.engines_reversed",
+      "time": "23:41",
+      "time_seconds": 70.0,
+      "kind": "engine_failure",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": 0.0,
+      "speed_mps": 8.0,
+      "description": "Engines are reversed after the impact.",
       "sightlines": [],
       "evidence": [
         {
           "doc_id": "BOT-D13-Boxhall01",
-          "loc": "L1-L156",
-          "verbatim_quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
+          "loc": "L157-L270",
+          "verbatim_quote": "I hard-a-starboarded and reversed the engines",
           "source_kind": "witness_testimony",
-          "witness": "Joseph G. Boxhall, Fourth Officer",
+          "witness": "Joseph G. Boxhall",
           "note": null
         }
       ]
     },
     {
-      "id": "E06.cqd",
-      "time": "1912-04-15 00:15",
-      "time_seconds": 54900.0,
-      "kind": "mayday",
-      "entity_id": "titanic",
-      "landmark_id": null,
-      "x": -500.0,
-      "y": 100.0,
-      "z": null,
-      "heading_deg": 265.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 0.0,
-      "description": "C.Q.D. distress call sent by the Titanic's Marconi operators; later S.O.S. also used.",
-      "sightlines": [],
-      "evidence": [
-        {
-          "doc_id": "US-D02-Bride01",
-          "loc": "L1-L336",
-          "verbatim_quote": "C.Q.D. about half a dozen times; M.G.Y. half a dozen times.",
-          "source_kind": "witness_testimony",
-          "witness": "Harold S. Bride, Marconi operator",
-          "note": null
-        },
-        {
-          "doc_id": "US-D10-PVMT01",
-          "loc": "L1-L208",
-          "verbatim_quote": "Titanic sending C.Q.D.",
-          "source_kind": "telemetry",
-          "witness": "Marconi log, SS Mount Temple",
-          "note": "Entry timed 10.25 p.m. New York time."
-        }
-      ]
-    },
-    {
-      "id": "E07.rockets",
-      "time": "1912-04-15 00:45",
-      "time_seconds": 56700.0,
+      "id": "ev.doors_closed",
+      "time": "23:45",
+      "time_seconds": 310.0,
       "kind": "other",
       "entity_id": "titanic",
       "landmark_id": null,
-      "x": -1000.0,
-      "y": 200.0,
-      "z": null,
-      "heading_deg": 265.0,
-      "tilt_deg": 0.0,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -1.0,
       "speed_mps": 0.0,
-      "description": "Distress rockets fired from the Titanic at intervals.",
+      "description": "Captain on bridge; watertight doors are closed from the bridge.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "BOT-D03-Hichens01",
+          "loc": "L1-L211",
+          "verbatim_quote": "Close the emergency doors.",
+          "source_kind": "witness_testimony",
+          "witness": "Robert Hichens",
+          "note": null
+        },
+        {
+          "doc_id": "BOT-D13-Boxhall01",
+          "loc": "L157-L270",
+          "verbatim_quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
+          "source_kind": "witness_testimony",
+          "witness": "Joseph G. Boxhall",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.carpenter_water",
+      "time": "00:00",
+      "time_seconds": 1250.0,
+      "kind": "other",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 20.0,
+      "y": 0.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -3.0,
+      "speed_mps": 0.0,
+      "description": "Carpenter reports about seven feet of water; crew ordered to boats.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "BOT-D04-Poingdestre01",
+          "loc": "L216-L407",
+          "verbatim_quote": "He said about 7 feet, Sir.",
+          "source_kind": "witness_testimony",
+          "witness": "John Poingdestre",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.doors_reopened",
+      "time": "00:05",
+      "time_seconds": 1550.0,
+      "kind": "other",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 100.0,
+      "y": 0.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -5.0,
+      "speed_mps": 0.0,
+      "description": "Engineers open watertight doors below to pass a suction pipe; flooding progresses aft.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "BOT-D05-Dillon01",
+          "loc": "L217-L411",
+          "verbatim_quote": "We lifted up the watertight doors and opened them again.",
+          "source_kind": "witness_testimony",
+          "witness": "Thomas P. Dillon",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.cqd",
+      "time": "00:15",
+      "time_seconds": 2150.0,
+      "kind": "mayday",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 0.0,
+      "y": -100.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -6.0,
+      "speed_mps": 0.0,
+      "description": "First C.Q.D. distress call is transmitted.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "US-D10-PVMT01",
+          "loc": "L1-L208",
+          "verbatim_quote": "Titanic sending C.Q.D. Answer him",
+          "source_kind": "telemetry",
+          "witness": "Mount Temple wireless log",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.rockets",
+      "time": "00:45",
+      "time_seconds": 3950.0,
+      "kind": "other",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 0.0,
+      "y": -150.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -8.0,
+      "speed_mps": 0.0,
+      "description": "Distress rockets are fired and watched from the bridge.",
       "sightlines": [
         {
-          "id": null,
+          "id": "sl.titanic.californian",
           "target_entity_id": "californian",
           "target_landmark_id": null,
           "target_x": null,
           "target_y": null,
-          "bearing_deg": 242.0,
+          "bearing_deg": 20.0,
           "elevation_deg": 0.0,
           "range_m": 8000.0,
           "blocked": false,
           "blocked_by": null,
-          "description": "Steamer's light reported two points on the port bow; the Californian's logged position lay nearly due north, which is the central inconsistency.",
-          "evidence": []
+          "description": "Titanic bridge line of sight toward the steamer showing lights.",
+          "evidence": [
+            {
+              "doc_id": "US-D03-Boxhall01",
+              "loc": "L295-L555",
+              "verbatim_quote": "I saw his masthead lights and I saw his side light.",
+              "source_kind": "witness_testimony",
+              "witness": "Joseph G. Boxhall",
+              "note": null
+            }
+          ]
         }
       ],
       "evidence": [
         {
-          "doc_id": "US-D05-Rowe01",
-          "loc": "L1-L221",
-          "verbatim_quote": "I assisted the officer to fire them, and was firing the distress signals until about five and twenty minutes after 1.",
+          "doc_id": "BOT-D15-Rowe01",
+          "loc": "L1-L175",
+          "verbatim_quote": "firing the distress signals until about five and twenty minutes after 1.",
           "source_kind": "witness_testimony",
-          "witness": "George T. Rowe, Quartermaster",
+          "witness": "George T. Rowe",
           "note": null
         }
       ]
     },
     {
-      "id": "E08.californian-rocket",
-      "time": "1912-04-15 01:15",
-      "time_seconds": 58500.0,
-      "kind": "other",
-      "entity_id": "californian",
-      "landmark_id": "L.californian",
-      "x": 9600.0,
-      "y": 35200.0,
-      "z": null,
-      "heading_deg": 60.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 0.0,
-      "description": "Second Officer reports a white rocket to the Master, who remains in the chart room.",
-      "sightlines": [
-        {
-          "id": null,
-          "target_entity_id": "titanic",
-          "target_landmark_id": null,
-          "target_x": null,
-          "target_y": null,
-          "bearing_deg": 196.0,
-          "elevation_deg": 0.0,
-          "range_m": 36000.0,
-          "blocked": false,
-          "blocked_by": null,
-          "description": "Rockets seen to the southward from the Californian.",
-          "evidence": []
-        }
-      ],
-      "evidence": [
-        {
-          "doc_id": "BOT-D07-Lord01",
-          "loc": "L195-L395",
-          "verbatim_quote": "He said he saw a white rocket.",
-          "source_kind": "witness_testimony",
-          "witness": "Stanley Lord, Master, Californian",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "E09.boat7",
-      "time": "1912-04-15 00:45",
-      "time_seconds": 56700.0,
+      "id": "ev.boat7",
+      "time": "01:00",
+      "time_seconds": 4850.0,
       "kind": "evacuation",
       "entity_id": "titanic",
       "landmark_id": null,
-      "x": -800.0,
-      "y": 150.0,
-      "z": null,
-      "heading_deg": 200.0,
-      "tilt_deg": 0.0,
+      "x": 0.0,
+      "y": -200.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -10.0,
       "speed_mps": 0.0,
-      "description": "No. 7, the first boat launched on the starboard side according to Pitman.",
-      "sightlines": [],
+      "description": "First starboard lifeboat, No. 7, is lowered.",
+      "sightlines": [
+        {
+          "id": "sl.boat6.light",
+          "target_entity_id": null,
+          "target_landmark_id": null,
+          "target_x": -9000.0,
+          "target_y": 0.0,
+          "bearing_deg": 270.0,
+          "elevation_deg": 0.0,
+          "range_m": 9000.0,
+          "blocked": false,
+          "blocked_by": null,
+          "description": "Lifeboat line of sight toward the reported white light.",
+          "evidence": [
+            {
+              "doc_id": "US-D05-Fleet01",
+              "loc": "L1-L290",
+              "verbatim_quote": "A bright light on the port bow, sir.",
+              "source_kind": "witness_testimony",
+              "witness": "Frederick Fleet",
+              "note": null
+            }
+          ]
+        }
+      ],
       "evidence": [
         {
           "doc_id": "BOT-D13-Pitman01",
           "loc": "L1-L163",
           "verbatim_quote": "No. 7 was before; it was the first boat launched on the starboard side.",
           "source_kind": "witness_testimony",
-          "witness": "Herbert J. Pitman, Third Officer",
+          "witness": "Herbert J. Pitman",
           "note": null
         }
       ]
     },
     {
-      "id": "E10.boat1",
-      "time": "1912-04-15 01:10",
-      "time_seconds": 58200.0,
+      "id": "ev.boat1",
+      "time": "01:15",
+      "time_seconds": 5750.0,
       "kind": "evacuation",
       "entity_id": "titanic",
       "landmark_id": null,
-      "x": -900.0,
-      "y": 180.0,
-      "z": null,
-      "heading_deg": 200.0,
-      "tilt_deg": 0.0,
+      "x": 0.0,
+      "y": -250.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -12.0,
       "speed_mps": 0.0,
-      "description": "Emergency boat No. 1 lowered with only 12 persons, 5 passengers and 7 of the crew.",
+      "description": "Emergency boat No. 1 is lowered with about 12 persons.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "BOT-D15-Hendrickson01",
-          "loc": "L1-L180",
-          "verbatim_quote": "About 12 or 13, I think.",
-          "source_kind": "witness_testimony",
-          "witness": "Charles Hendrickson, leading fireman",
-          "note": "Number of people in No. 1."
+          "doc_id": "BOT-D35-Arguments04",
+          "loc": "L1-L56",
+          "verbatim_quote": "boat was lowered with 12 persons in it instead of 40",
+          "source_kind": "official_report",
+          "witness": "Counsel's submission",
+          "note": null
         }
       ]
     },
     {
-      "id": "E12.stern-up",
-      "time": "1912-04-15 02:15",
-      "time_seconds": 62100.0,
-      "kind": "ditching",
+      "id": "ev.engine_room_flooded",
+      "time": "01:27",
+      "time_seconds": 6470.0,
+      "kind": "other",
       "entity_id": "titanic",
-      "landmark_id": "L.impact",
+      "landmark_id": null,
       "x": 0.0,
-      "y": 0.0,
-      "z": null,
-      "heading_deg": 265.0,
-      "tilt_deg": -30.0,
+      "y": -300.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -15.0,
       "speed_mps": 0.0,
-      "description": "Officers' account: the ship went down by the head with the stern up-ended; no break.",
+      "description": "Wireless message reports engine room flooded.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "US-D10-PVMT01",
+          "loc": "L1-L208",
+          "verbatim_quote": "M.G.Y. says C.Q.D. engine room flooded.",
+          "source_kind": "telemetry",
+          "witness": "Mount Temple wireless log",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.last_message",
+      "time": "01:45",
+      "time_seconds": 7550.0,
+      "kind": "other",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 0.0,
+      "y": -350.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -18.0,
+      "speed_mps": 0.0,
+      "description": "Last signals received by Carpathia: engine room full up to boilers.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "BOT-D28-Rostron01",
+          "loc": "L144-L288",
+          "verbatim_quote": "Engine room full up to boilers.",
+          "source_kind": "witness_testimony",
+          "witness": "Arthur H. Rostron",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.lights_out_forward",
+      "time": "02:05",
+      "time_seconds": 8750.0,
+      "kind": "power_loss",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 0.0,
+      "y": -400.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -25.0,
+      "speed_mps": 0.0,
+      "description": "Forward lights go out; afterpart lights remain for a time.",
+      "sightlines": [
+        {
+          "id": "sl.boat.titanic",
+          "target_entity_id": "titanic",
+          "target_landmark_id": null,
+          "target_x": null,
+          "target_y": null,
+          "bearing_deg": 0.0,
+          "elevation_deg": 0.0,
+          "range_m": 500.0,
+          "blocked": false,
+          "blocked_by": null,
+          "description": "From a lifeboat, line of sight to the still-lit afterpart.",
+          "evidence": [
+            {
+              "doc_id": "BOT-D09-Bright01",
+              "loc": "L993-L1118",
+              "verbatim_quote": "The lights were burning in the afterpart of the ship.",
+              "source_kind": "witness_testimony",
+              "witness": "Arthur J. Bright",
+              "note": null
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "doc_id": "BOT-D09-Bright01",
+          "loc": "L993-L1118",
+          "verbatim_quote": "The lights went out after we got away.",
+          "source_kind": "witness_testimony",
+          "witness": "Arthur J. Bright",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev.funnel_fall",
+      "time": "02:15",
+      "time_seconds": 9350.0,
+      "kind": "other",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 0.0,
+      "y": -450.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -35.0,
+      "speed_mps": 0.0,
+      "description": "Forward funnel falls; witnesses describe the afterpart rising and the hull either parting or remaining stiff.",
       "sightlines": [],
       "evidence": [
         {
           "doc_id": "BOT-D12-Lightoller01",
-          "loc": "L852-L983",
-          "verbatim_quote": "The ship did not and could not have broken in two.",
+          "loc": "L4054-L4213",
+          "verbatim_quote": "the forward funnel fell down.",
           "source_kind": "witness_testimony",
-          "witness": "Charles H. Lightoller, Second Officer",
+          "witness": "Charles H. Lightoller",
           "note": null
-        }
-      ]
-    },
-    {
-      "id": "E13.breakup",
-      "time": "1912-04-15 02:15",
-      "time_seconds": 62100.0,
-      "kind": "other",
-      "entity_id": "titanic",
-      "landmark_id": "L.impact",
-      "x": 0.0,
-      "y": 0.0,
-      "z": null,
-      "heading_deg": 270.0,
-      "tilt_deg": -45.0,
-      "speed_mps": 0.0,
-      "description": "Survivors' account: the ship parted, the stern righted itself and then rose before the final plunge.",
-      "sightlines": [
-        {
-          "id": null,
-          "target_entity_id": "titanic",
-          "target_landmark_id": null,
-          "target_x": null,
-          "target_y": null,
-          "bearing_deg": 90.0,
-          "elevation_deg": -5.0,
-          "range_m": 400.0,
-          "blocked": false,
-          "blocked_by": null,
-          "description": "Stern observed from a lifeboat off the starboard quarter.",
-          "evidence": []
-        }
-      ],
-      "evidence": [
+        },
         {
           "doc_id": "US-D07-Buley01",
-          "loc": "L646-L859",
-          "verbatim_quote": "She parted in two.",
+          "loc": "L647-L859",
+          "verbatim_quote": "she parted in two",
           "source_kind": "witness_testimony",
-          "witness": "Edward J. Buley, A.B.",
+          "witness": "Edward J. Buley",
           "note": null
-        }
-      ]
-    },
-    {
-      "id": "E11.foundering",
-      "time": "1912-04-15 02:20",
-      "time_seconds": 62400.0,
-      "kind": "ditching",
-      "entity_id": "titanic",
-      "landmark_id": "L.impact",
-      "x": 0.0,
-      "y": 0.0,
-      "z": null,
-      "heading_deg": 265.0,
-      "tilt_deg": -90.0,
-      "speed_mps": 0.0,
-      "description": "Titanic foundered about 2.20 a.m.",
-      "sightlines": [],
-      "evidence": [
+        },
         {
-          "doc_id": "BOT-D01-Order",
-          "loc": "L1-L35",
-          "verbatim_quote": "and at about 2 a.m. on the following day foundered in about the same locality, and loss of life thereby ensued or occurred.",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "BOT-D12-Lightoller01",
+          "loc": "L984-L1112",
+          "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+          "source_kind": "witness_testimony",
+          "witness": "Charles H. Lightoller",
           "note": null
         }
       ]
     },
     {
-      "id": "E14.boats-standby",
-      "time": "1912-04-15 02:30",
-      "time_seconds": 63000.0,
+      "id": "ev.stern_up",
+      "time": "02:18",
+      "time_seconds": 9530.0,
       "kind": "other",
       "entity_id": "titanic",
       "landmark_id": null,
-      "x": -2000.0,
-      "y": 500.0,
-      "z": null,
-      "heading_deg": 90.0,
-      "tilt_deg": 0.0,
+      "x": 0.0,
+      "y": -500.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -60.0,
       "speed_mps": 0.0,
-      "description": "Boats stand off; few return while the cries continue.",
+      "description": "Stern rises; some witnesses describe a break, while surviving officers deny it.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "BOT-D13-Lowe01",
-          "loc": "L653-L813",
-          "verbatim_quote": "Because it would have been suicide to go back there until the people had thinned out.",
+          "doc_id": "US-D07-Crowe01",
+          "loc": "L558-L728",
+          "verbatim_quote": "broke clean in two, probably two-thirds of the length of the ship.",
           "source_kind": "witness_testimony",
-          "witness": "Harold G. Lowe, Fifth Officer",
+          "witness": "George F. Crowe",
+          "note": null
+        },
+        {
+          "doc_id": "BOT-D12-Lightoller01",
+          "loc": "L984-L1112",
+          "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+          "source_kind": "witness_testimony",
+          "witness": "Charles H. Lightoller",
           "note": null
         }
       ]
     },
     {
-      "id": "E15.carpathia-arrival",
-      "time": "1912-04-15 04:00",
-      "time_seconds": 68400.0,
-      "kind": "other",
-      "entity_id": "carpathia",
-      "landmark_id": "L.carpathia-arrival",
-      "x": -1000.0,
-      "y": -1500.0,
-      "z": null,
-      "heading_deg": 308.0,
-      "tilt_deg": 0.0,
+      "id": "ev.foundering",
+      "time": "02:20",
+      "time_seconds": 9650.0,
+      "kind": "ditching",
+      "entity_id": "titanic",
+      "landmark_id": null,
+      "x": 0.0,
+      "y": -550.0,
+      "z": 0.0,
+      "heading_deg": 270.0,
+      "tilt_deg": -80.0,
       "speed_mps": 0.0,
-      "description": "Carpathia stops at the scene and begins picking up the boats.",
-      "sightlines": [
-        {
-          "id": null,
-          "target_entity_id": "titanic",
-          "target_landmark_id": null,
-          "target_x": null,
-          "target_y": null,
-          "bearing_deg": 30.0,
-          "elevation_deg": 0.0,
-          "range_m": 800.0,
-          "blocked": false,
-          "blocked_by": null,
-          "description": "Approach to the first boat.",
-          "evidence": []
-        }
-      ],
+      "description": "Titanic founders; stern disappears.",
+      "sightlines": [],
       "evidence": [
         {
-          "doc_id": "US-D01-Rostron01",
-          "loc": "L289-L417",
-          "verbatim_quote": "At 4 o'clock I stopped. At 4:10 I got the first boat alongside.",
+          "doc_id": "US-D01-Ismay01",
+          "loc": "L1-L209",
+          "verbatim_quote": "The ship sank, I am told, at 2:20.",
           "source_kind": "witness_testimony",
-          "witness": "Arthur H. Rostron, Master, Carpathia",
+          "witness": "J. Bruce Ismay",
+          "note": null
+        },
+        {
+          "doc_id": "BOT-D13-Lowe01",
+          "loc": "L814-L839",
+          "verbatim_quote": "She went down head first and inclined at an angle.",
+          "source_kind": "witness_testimony",
+          "witness": "Harold G. Lowe",
           "note": null
         }
       ]
     },
     {
-      "id": "E16.californian-arrival",
-      "time": "1912-04-15 08:30",
-      "time_seconds": 84600.0,
+      "id": "ev.californian_rockets",
+      "time": "01:10",
+      "time_seconds": 5450.0,
       "kind": "other",
       "entity_id": "californian",
       "landmark_id": null,
-      "x": 3000.0,
-      "y": 2000.0,
-      "z": null,
-      "heading_deg": 196.0,
+      "x": 8660.0,
+      "y": 30170.0,
+      "z": 0.0,
+      "heading_deg": 70.0,
       "tilt_deg": 0.0,
       "speed_mps": 0.0,
-      "description": "Californian arrives near the Carpathia after forcing through the ice.",
-      "sightlines": [],
+      "description": "Californian's watch sees white rockets from a stopped steamer and reports them to the Master.",
+      "sightlines": [
+        {
+          "id": "sl.californian.titanic",
+          "target_entity_id": "titanic",
+          "target_landmark_id": null,
+          "target_x": null,
+          "target_y": null,
+          "bearing_deg": 196.0,
+          "elevation_deg": 0.0,
+          "range_m": 30000.0,
+          "blocked": false,
+          "blocked_by": null,
+          "description": "Californian's line of sight toward the steamer showing a green light.",
+          "evidence": [
+            {
+              "doc_id": "US-D08-Lord01",
+              "loc": "L568-L808",
+              "verbatim_quote": "I could see her green light then.",
+              "source_kind": "witness_testimony",
+              "witness": "Stanley Lord",
+              "note": null
+            }
+          ]
+        }
+      ],
       "evidence": [
         {
-          "doc_id": "US-D08-Lord01",
-          "loc": "L1-L305",
-          "verbatim_quote": "8.30, stopped close to steamship Carpathia.",
-          "source_kind": "telemetry",
-          "witness": "Log of the Californian",
+          "doc_id": "BOT-D07-Stone01",
+          "loc": "L205-L363",
+          "verbatim_quote": "They had the appearance of white rockets bursting in the sky.",
+          "source_kind": "witness_testimony",
+          "witness": "Herbert Stone",
           "note": null
         }
       ]
@@ -787,529 +853,448 @@
   ],
   "narrative_tracks": [
     {
-      "id": "track.titanic.reconstructed",
-      "label": "Reconstructed track of the Titanic, 09:00 to foundering",
+      "id": "track.reconstructed",
+      "label": "Reconstructed approach, collision and foundering",
       "account_type": "reconstructed",
-      "source_name": "Officers' evidence and the reported wireless position",
+      "source_name": "Court reconstruction from Boxhall, Hichens, Lightoller and Wilding",
       "entity_id": "titanic",
-      "confidence": 0.85,
+      "confidence": 0.82,
       "waypoints": [
         {
-          "time": "1912-04-14 09:00",
+          "time": "23:39",
           "time_seconds": 0.0,
-          "x": 559000.0,
-          "y": 165600.0,
-          "heading_deg": 244.0,
-          "tilt_deg": null,
+          "x": -1000.0,
+          "y": 0.0,
+          "heading_deg": 270.0,
+          "tilt_deg": 0.0,
           "speed_mps": 11.3,
-          "note": "Position 43.50 W, 43.35 N as put in argument."
+          "note": "Approach at about 22 knots."
         },
         {
-          "time": "1912-04-14 17:50",
-          "time_seconds": 31800.0,
-          "x": 272000.0,
-          "y": 26000.0,
-          "heading_deg": 265.0,
-          "tilt_deg": null,
-          "speed_mps": 11.3,
-          "note": "Corner turned."
-        },
-        {
-          "time": "1912-04-14 23:40",
-          "time_seconds": 52800.0,
+          "time": "23:40",
+          "time_seconds": 60.0,
           "x": 0.0,
           "y": 0.0,
-          "heading_deg": 265.0,
-          "tilt_deg": null,
+          "heading_deg": 270.0,
+          "tilt_deg": 0.0,
           "speed_mps": 11.3,
-          "note": "Collision."
+          "note": "Impact on starboard bow."
         },
         {
-          "time": "1912-04-15 02:20",
-          "time_seconds": 62400.0,
+          "time": "00:15",
+          "time_seconds": 2150.0,
           "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 265.0,
-          "tilt_deg": null,
+          "y": -100.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -6.0,
           "speed_mps": 0.0,
-          "note": "Foundered."
+          "note": "C.Q.D. transmitted."
+        },
+        {
+          "time": "01:27",
+          "time_seconds": 6470.0,
+          "x": 0.0,
+          "y": -300.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -15.0,
+          "speed_mps": 0.0,
+          "note": "Engine room reported flooded."
+        },
+        {
+          "time": "02:18",
+          "time_seconds": 9530.0,
+          "x": 0.0,
+          "y": -500.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -60.0,
+          "speed_mps": 0.0,
+          "note": "Stern rising."
+        },
+        {
+          "time": "02:20",
+          "time_seconds": 9650.0,
+          "x": 0.0,
+          "y": -550.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -80.0,
+          "speed_mps": 0.0,
+          "note": "Foundering."
         }
       ],
-      "summary": "The ship steams at about 22 knots from the ice warnings through the collision, turning the corner at 5.50 p.m.",
+      "summary": "Titanic keeps high speed in a reported ice region, strikes a glancing blow on the starboard bow, floods forward compartments and founders about two hours and forty minutes later.",
       "evidence": [
         {
           "doc_id": "BOT-D13-Boxhall01",
           "loc": "L1-L156",
-          "verbatim_quote": "The course was altered at 5.50.",
+          "verbatim_quote": "I allowed 22 knots, and I thought that was about correct.",
           "source_kind": "witness_testimony",
           "witness": "Joseph G. Boxhall",
           "note": null
         },
         {
-          "doc_id": "BOT-D02",
-          "loc": "L139-L200",
-          "verbatim_quote": "it must have been about 11.40 that the casualty happened, at night.",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "US-D10-PVMT01",
+          "loc": "L1-L208",
+          "verbatim_quote": "Titanic sending C.Q.D. Answer him",
+          "source_kind": "telemetry",
+          "witness": "Mount Temple wireless log",
           "note": null
         }
       ]
     },
     {
-      "id": "track.breakup.witness",
-      "label": "Survivors who described the ship breaking in two",
+      "id": "track.witness_breakup",
+      "label": "Crew witnesses who described parting or righting of the afterpart",
       "account_type": "witness",
-      "source_name": "Lifeboat witnesses",
+      "source_name": "Surviving crew witnesses including Buley and Crowe",
       "entity_id": "titanic",
-      "confidence": 0.5,
+      "confidence": 0.45,
       "waypoints": [
         {
-          "time": "1912-04-15 02:15",
-          "time_seconds": 62100.0,
+          "time": "02:15",
+          "time_seconds": 9350.0,
           "x": 0.0,
-          "y": 0.0,
+          "y": -450.0,
           "heading_deg": 270.0,
-          "tilt_deg": -45.0,
+          "tilt_deg": -35.0,
           "speed_mps": 0.0,
-          "note": "Forward part down, stern up."
+          "note": "Afterpart seen rising; some describe a break."
         },
         {
-          "time": "1912-04-15 02:20",
-          "time_seconds": 62400.0,
+          "time": "02:18",
+          "time_seconds": 9530.0,
           "x": 0.0,
-          "y": 0.0,
+          "y": -500.0,
           "heading_deg": 270.0,
-          "tilt_deg": -90.0,
+          "tilt_deg": -60.0,
           "speed_mps": 0.0,
-          "note": "Stern disappears."
-        }
-      ],
-      "summary": "Several survivors in the boats described the vessel parting, the stern righting itself, and then rising before the final plunge.",
-      "evidence": [
-        {
-          "doc_id": "US-D07-Buley01",
-          "loc": "L646-L859",
-          "verbatim_quote": "She parted in two.",
-          "source_kind": "witness_testimony",
-          "witness": "Edward J. Buley, A.B.",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "track.intact.officers",
-      "label": "Officers' account: no break, stern up-ended",
-      "account_type": "witness",
-      "source_name": "Surviving Officers",
-      "entity_id": "titanic",
-      "confidence": 0.6,
-      "waypoints": [
-        {
-          "time": "1912-04-15 02:15",
-          "time_seconds": 62100.0,
-          "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 265.0,
-          "tilt_deg": -30.0,
-          "speed_mps": 0.0,
-          "note": "Stern rising."
+          "note": "Stern up; afterpart said to right itself briefly."
         },
         {
-          "time": "1912-04-15 02:20",
-          "time_seconds": 62400.0,
+          "time": "02:20",
+          "time_seconds": 9650.0,
           "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 265.0,
-          "tilt_deg": -90.0,
+          "y": -550.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -80.0,
           "speed_mps": 0.0,
           "note": "Final plunge."
         }
       ],
-      "summary": "The surviving Officers said the ship did not break and that she attained an almost perpendicular attitude before going down.",
+      "summary": "Several survivors in lifeboats described the ship as breaking or the afterpart as briefly righting itself before the final plunge.",
+      "evidence": [
+        {
+          "doc_id": "US-D07-Buley01",
+          "loc": "L647-L859",
+          "verbatim_quote": "she parted in two",
+          "source_kind": "witness_testimony",
+          "witness": "Edward J. Buley",
+          "note": null
+        },
+        {
+          "doc_id": "US-D07-Crowe01",
+          "loc": "L558-L728",
+          "verbatim_quote": "broke clean in two, probably two-thirds of the length of the ship.",
+          "source_kind": "witness_testimony",
+          "witness": "George F. Crowe",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "track.lightoller_intact",
+      "label": "Surviving officer account: hull remained intact",
+      "account_type": "witness",
+      "source_name": "Charles H. Lightoller",
+      "entity_id": "titanic",
+      "confidence": 0.7,
+      "waypoints": [
+        {
+          "time": "02:15",
+          "time_seconds": 9350.0,
+          "x": 0.0,
+          "y": -450.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -35.0,
+          "speed_mps": 0.0,
+          "note": "Forward funnel fell."
+        },
+        {
+          "time": "02:18",
+          "time_seconds": 9530.0,
+          "x": 0.0,
+          "y": -500.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -60.0,
+          "speed_mps": 0.0,
+          "note": "Hull remained stiff; no break."
+        },
+        {
+          "time": "02:20",
+          "time_seconds": 9650.0,
+          "x": 0.0,
+          "y": -550.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -80.0,
+          "speed_mps": 0.0,
+          "note": "Went down slowly at the end."
+        }
+      ],
+      "summary": "Lightoller stated the ship did not break in two and that the afterpart did not right itself as described by other witnesses.",
       "evidence": [
         {
           "doc_id": "BOT-D12-Lightoller01",
-          "loc": "L852-L983",
-          "verbatim_quote": "The ship did not and could not have broken in two.",
+          "loc": "L984-L1112",
+          "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
           "source_kind": "witness_testimony",
-          "witness": "Charles H. Lightoller, Second Officer",
+          "witness": "Charles H. Lightoller",
           "note": null
         }
       ]
     },
     {
-      "id": "track.californian.master",
-      "label": "Captain Lord's account of the Californian",
-      "account_type": "witness",
-      "source_name": "Stanley Lord, Master",
-      "entity_id": "californian",
-      "confidence": 0.55,
+      "id": "track.telemetry_wireless",
+      "label": "Wireless log account of distress traffic",
+      "account_type": "telemetry",
+      "source_name": "Marconi records and Mount Temple proc\u00e8s-verbal",
+      "entity_id": "titanic",
+      "confidence": 0.85,
       "waypoints": [
         {
-          "time": "1912-04-14 22:21",
-          "time_seconds": 48060.0,
-          "x": 9600.0,
-          "y": 35200.0,
-          "heading_deg": 60.0,
-          "tilt_deg": null,
+          "time": "00:15",
+          "time_seconds": 2150.0,
+          "x": 0.0,
+          "y": -100.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -6.0,
           "speed_mps": 0.0,
-          "note": "Stopped in the ice."
+          "note": "C.Q.D. first heard."
         },
         {
-          "time": "1912-04-15 01:15",
-          "time_seconds": 58500.0,
-          "x": 9600.0,
-          "y": 35200.0,
-          "heading_deg": 60.0,
-          "tilt_deg": null,
+          "time": "01:27",
+          "time_seconds": 6470.0,
+          "x": 0.0,
+          "y": -300.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -15.0,
           "speed_mps": 0.0,
-          "note": "Rocket reported."
+          "note": "Engine room flooded."
         },
         {
-          "time": "1912-04-15 04:30",
-          "time_seconds": 70200.0,
-          "x": 9600.0,
-          "y": 35200.0,
-          "heading_deg": 60.0,
-          "tilt_deg": null,
+          "time": "01:45",
+          "time_seconds": 7550.0,
+          "x": 0.0,
+          "y": -350.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -18.0,
           "speed_mps": 0.0,
-          "note": "Daybreak, still stopped."
+          "note": "Engine room full up to boilers."
+        },
+        {
+          "time": "02:18",
+          "time_seconds": 9530.0,
+          "x": 0.0,
+          "y": -500.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -60.0,
+          "speed_mps": 0.0,
+          "note": "No further Titanic signal after 11.47 New York time."
         }
       ],
-      "summary": "Captain Lord said the steamer he saw was not the Titanic and the rockets were not distress signals; he was in ice and could not safely move.",
+      "summary": "Wireless records place the distress calls in sequence: C.Q.D., position, engine-room flooding, then silence.",
+      "evidence": [
+        {
+          "doc_id": "US-D10-PVMT01",
+          "loc": "L1-L208",
+          "verbatim_quote": "M.G.Y. says C.Q.D. engine room flooded.",
+          "source_kind": "telemetry",
+          "witness": "Mount Temple wireless log",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "track.board_of_trade_submission",
+      "label": "Board of Trade / Attorney-General submission on speed",
+      "account_type": "official",
+      "source_name": "Board of Trade submissions in the British Inquiry",
+      "entity_id": "titanic",
+      "confidence": 0.75,
+      "waypoints": [
+        {
+          "time": "23:39",
+          "time_seconds": 0.0,
+          "x": -1000.0,
+          "y": 0.0,
+          "heading_deg": 270.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 11.3,
+          "note": "Full speed in ice region."
+        },
+        {
+          "time": "23:40",
+          "time_seconds": 60.0,
+          "x": 0.0,
+          "y": 0.0,
+          "heading_deg": 270.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 11.3,
+          "note": "Collision."
+        },
+        {
+          "time": "02:20",
+          "time_seconds": 9650.0,
+          "x": 0.0,
+          "y": -550.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -80.0,
+          "speed_mps": 0.0,
+          "note": "Foundering."
+        }
+      ],
+      "summary": "The Board of Trade submission argued that the speed should have been reduced and that a reduction would probably have averted the catastrophe.",
+      "evidence": [
+        {
+          "doc_id": "BOT-D34-Arguments02",
+          "loc": "L1-L27",
+          "verbatim_quote": "If the speed had been one-half or less than one-half the probability is that this catastrophe would have been averted.",
+          "source_kind": "official_report",
+          "witness": "Attorney-General",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "track.californian",
+      "label": "Californian's account of the nearby steamer and rockets",
+      "account_type": "witness",
+      "source_name": "Captain Stanley Lord and officers of SS Californian",
+      "entity_id": "californian",
+      "confidence": 0.4,
+      "waypoints": [
+        {
+          "time": "23:00",
+          "time_seconds": 0.0,
+          "x": 8660.0,
+          "y": 30170.0,
+          "heading_deg": 70.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 0.0,
+          "note": "Steamer's lights seen from stopped Californian."
+        },
+        {
+          "time": "00:10",
+          "time_seconds": 4200.0,
+          "x": 8660.0,
+          "y": 30170.0,
+          "heading_deg": 70.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 0.0,
+          "note": "Second Officer sees white rockets."
+        },
+        {
+          "time": "01:10",
+          "time_seconds": 7800.0,
+          "x": 8660.0,
+          "y": 30170.0,
+          "heading_deg": 70.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 0.0,
+          "note": "Rocket reported to Master."
+        },
+        {
+          "time": "02:05",
+          "time_seconds": 11100.0,
+          "x": 8660.0,
+          "y": 30170.0,
+          "heading_deg": 70.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 0.0,
+          "note": "Gibson reports eight rockets and steamer disappearing."
+        },
+        {
+          "time": "03:30",
+          "time_seconds": 16200.0,
+          "x": 8660.0,
+          "y": 30170.0,
+          "heading_deg": 70.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 0.0,
+          "note": "Wireless operator roused."
+        },
+        {
+          "time": "06:00",
+          "time_seconds": 25200.0,
+          "x": 8660.0,
+          "y": 30170.0,
+          "heading_deg": 70.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 0.0,
+          "note": "Proceeds toward Titanic position."
+        }
+      ],
+      "summary": "Californian's officers reported a stopped steamer showing one masthead light and a red sidelight, and white rockets which they did not interpret as distress signals from that steamer.",
       "evidence": [
         {
           "doc_id": "US-D08-Lord01",
-          "loc": "L1-L305",
-          "verbatim_quote": "The officer on watch saw some signals, but he said they were not distress signals.",
+          "loc": "L568-L808",
+          "verbatim_quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
           "source_kind": "witness_testimony",
-          "witness": "Stanley Lord, Master",
+          "witness": "Stanley Lord",
+          "note": null
+        },
+        {
+          "doc_id": "US-D08-EvansCF01",
+          "loc": "L1-L218",
+          "verbatim_quote": "Shut up, shut up, I am busy; I am working Cape Race.",
+          "source_kind": "witness_testimony",
+          "witness": "Cyril F. Evans",
+          "note": null
+        },
+        {
+          "doc_id": "BOT-D08-Groves01",
+          "loc": "L1-L190",
+          "verbatim_quote": "she is evidently a passenger steamer coming up on us.",
+          "source_kind": "witness_testimony",
+          "witness": "Charles V. Groves",
           "note": null
         }
       ]
     },
     {
-      "id": "track.californian.reconstructed",
-      "label": "Reconstruction: the vessel seen by the Californian was the Titanic",
-      "account_type": "reconstructed",
-      "source_name": "Board of Trade case and the Court's provisional view",
-      "entity_id": "californian",
-      "confidence": 0.7,
-      "waypoints": [
-        {
-          "time": "1912-04-14 23:00",
-          "time_seconds": 50400.0,
-          "x": 9600.0,
-          "y": 35200.0,
-          "heading_deg": 60.0,
-          "tilt_deg": null,
-          "speed_mps": 0.0,
-          "note": "Steamer first seen."
-        },
-        {
-          "time": "1912-04-15 01:15",
-          "time_seconds": 58500.0,
-          "x": 9600.0,
-          "y": 35200.0,
-          "heading_deg": 60.0,
-          "tilt_deg": null,
-          "speed_mps": 0.0,
-          "note": "Rockets seen."
-        },
-        {
-          "time": "1912-04-15 04:00",
-          "time_seconds": 68400.0,
-          "x": 7000.0,
-          "y": 20000.0,
-          "heading_deg": 196.0,
-          "tilt_deg": null,
-          "speed_mps": 5.1,
-          "note": "Could have been steaming down."
-        },
-        {
-          "time": "1912-04-15 08:30",
-          "time_seconds": 84600.0,
-          "x": 3000.0,
-          "y": 2000.0,
-          "heading_deg": 196.0,
-          "tilt_deg": null,
-          "speed_mps": 6.7,
-          "note": "Actual arrival after daybreak."
-        }
-      ],
-      "summary": "On this account the Titanic was only a few miles from the Californian, her distress rockets were seen, and the Californian could have reached her before the Carpathia.",
-      "evidence": [
-        {
-          "doc_id": "BOT-D36-Arguments03",
-          "loc": "L105-L166",
-          "verbatim_quote": "I think we are all of opinion that the distress rockets that were seen from the \"Californian\" were the distress signals of the \"Titanic.\"",
-          "source_kind": "other",
-          "witness": null,
-          "note": "The Commissioner's provisional expression of opinion."
-        }
-      ]
-    },
-    {
-      "id": "track.captains.practice",
-      "label": "Masters' practice: full speed in clear weather",
+      "id": "track.witness_no1",
+      "label": "Witness accounts of No. 1 emergency boat",
       "account_type": "witness",
-      "source_name": "Captains of the Atlantic trade",
-      "entity_id": null,
-      "confidence": 0.7,
-      "waypoints": [
-        {
-          "time": "1912-04-14 23:00",
-          "time_seconds": 50400.0,
-          "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 265.0,
-          "tilt_deg": null,
-          "speed_mps": 11.3,
-          "note": "Full speed maintained."
-        },
-        {
-          "time": "1912-04-14 23:40",
-          "time_seconds": 52800.0,
-          "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 265.0,
-          "tilt_deg": null,
-          "speed_mps": 11.3,
-          "note": "No reduction for reported ice."
-        }
-      ],
-      "summary": "Many experienced Masters said they keep full speed when ice is reported, provided the weather is clear, because they trust to sighting and avoiding the ice.",
-      "evidence": [
-        {
-          "doc_id": "BOT-D21-Hayes01",
-          "loc": "L1-L152",
-          "verbatim_quote": "We go full speed whether there is ice reported or not.",
-          "source_kind": "witness_testimony",
-          "witness": "Bertram F. Hayes, Captain",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "track.speed.critique",
-      "label": "Critique: speed should have been reduced in reported ice",
-      "account_type": "reconstructed",
-      "source_name": "Consolidated criticism of navigation",
+      "source_name": "Symons and Sir Cosmo Duff-Gordon",
       "entity_id": "titanic",
-      "confidence": 0.6,
-      "waypoints": [
-        {
-          "time": "1912-04-14 23:00",
-          "time_seconds": 50400.0,
-          "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 265.0,
-          "tilt_deg": null,
-          "speed_mps": 6.2,
-          "note": "Moderate speed assumed."
-        },
-        {
-          "time": "1912-04-14 23:40",
-          "time_seconds": 52800.0,
-          "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 265.0,
-          "tilt_deg": null,
-          "speed_mps": 6.2,
-          "note": "Would have doubled the time to the berg."
-        }
-      ],
-      "summary": "The submission that 22 knots at night in a reported ice region was excessive; a moderate speed would have given time to clear the ice or to reduce the damage.",
-      "evidence": [
-        {
-          "doc_id": "US-D09-Moore01",
-          "loc": "L1-L169",
-          "verbatim_quote": "It would be most unwise to go that speed at nighttime.",
-          "source_kind": "witness_testimony",
-          "witness": "James H. Moore, Master, Mount Temple",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "track.boat15.cavell",
-      "label": "Cavell's account of No. 15",
-      "account_type": "witness",
-      "source_name": "George Cavell, trimmer",
-      "entity_id": null,
       "confidence": 0.5,
       "waypoints": [
         {
-          "time": "1912-04-15 01:20",
-          "time_seconds": 58320.0,
+          "time": "01:15",
+          "time_seconds": 5750.0,
           "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 180.0,
-          "tilt_deg": null,
+          "y": -250.0,
+          "heading_deg": 270.0,
+          "tilt_deg": -12.0,
           "speed_mps": 0.0,
-          "note": "No. 15 loaded from A deck."
+          "note": "No. 1 lowered; accounts differ on numbers and conduct."
         }
       ],
-      "summary": "Cavell said No. 15 took about 60 women and children before men were allowed in.",
+      "summary": "The No. 1 boat went away with far fewer people than its capacity; witnesses differed as to the number of passengers and as to what was said about returning.",
       "evidence": [
         {
-          "doc_id": "BOT-D05-Cavell01",
-          "loc": "L625-L840",
-          "verbatim_quote": "We took in about sixty, Sir.",
+          "doc_id": "BOT-D10-Symons01",
+          "loc": "L1-L174",
+          "verbatim_quote": "From 14 to 20.",
           "source_kind": "witness_testimony",
-          "witness": "George Cavell, trimmer",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "track.boat15.rule",
-      "label": "Rule's account of No. 15",
-      "account_type": "witness",
-      "source_name": "Samuel Rule, bathroom steward",
-      "entity_id": null,
-      "confidence": 0.55,
-      "waypoints": [
-        {
-          "time": "1912-04-15 01:20",
-          "time_seconds": 58320.0,
-          "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 180.0,
-          "tilt_deg": null,
-          "speed_mps": 0.0,
-          "note": "No. 15 lowered."
-        }
-      ],
-      "summary": "Rule said No. 15 had only four or five women and three children, the rest being men, about 68 persons in all.",
-      "evidence": [
-        {
-          "doc_id": "BOT-D06-Rule01",
-          "loc": "L546-L710",
-          "verbatim_quote": "Four or five women and three children.",
-          "source_kind": "witness_testimony",
-          "witness": "Samuel Rule, bathroom steward",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "track.starboard.jewell",
-      "label": "Jewell: No. 7 first on the starboard side",
-      "account_type": "witness",
-      "source_name": "Archie Jewell, lookout",
-      "entity_id": null,
-      "confidence": 0.5,
-      "waypoints": [
-        {
-          "time": "1912-04-15 00:45",
-          "time_seconds": 56700.0,
-          "x": -800.0,
-          "y": 150.0,
-          "heading_deg": 200.0,
-          "tilt_deg": null,
-          "speed_mps": 0.0,
-          "note": "No. 7 in the water."
-        }
-      ],
-      "summary": "Jewell said his boat, No. 7, was the first lowered on the starboard side.",
-      "evidence": [
-        {
-          "doc_id": "BOT-D02-Jewell01",
-          "loc": "L376-L545",
-          "verbatim_quote": "I know we were the first on our side.",
-          "source_kind": "witness_testimony",
-          "witness": "Archie Jewell, lookout",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "track.starboard.mackay",
-      "label": "Mackay: a different starboard order",
-      "account_type": "witness",
-      "source_name": "Charles D. Mackay, bathroom steward",
-      "entity_id": null,
-      "confidence": 0.45,
-      "waypoints": [
-        {
-          "time": "1912-04-15 00:45",
-          "time_seconds": 56700.0,
-          "x": -800.0,
-          "y": 150.0,
-          "heading_deg": 200.0,
-          "tilt_deg": null,
-          "speed_mps": 0.0,
-          "note": "Order of lowering disputed."
-        }
-      ],
-      "summary": "Mackay disputed the order given by Jewell and said Nos. 5 and 3 were in the water before No. 1.",
-      "evidence": [
-        {
-          "doc_id": "BOT-D09-Mackay01",
-          "loc": "L370-L557",
-          "verbatim_quote": "I beg to differ.",
-          "source_kind": "witness_testimony",
-          "witness": "Charles D. Mackay, bathroom steward",
-          "note": "Answer to the suggestion that No. 7 was first in the water on the starboard side."
-        }
-      ]
-    },
-    {
-      "id": "track.carpathia.rescue",
-      "label": "Carpathia: immediate turn and 58-mile run",
-      "account_type": "telemetry",
-      "source_name": "Carpathia's Marconi log and Captain Rostron's evidence",
-      "entity_id": "carpathia",
-      "confidence": 0.95,
-      "waypoints": [
-        {
-          "time": "1912-04-15 00:25",
-          "time_seconds": 55500.0,
-          "x": 84300.0,
-          "y": -65900.0,
-          "heading_deg": 308.0,
-          "tilt_deg": null,
-          "speed_mps": 8.7,
-          "note": "Distress call received."
-        },
-        {
-          "time": "1912-04-15 02:00",
-          "time_seconds": 61200.0,
-          "x": 50000.0,
-          "y": -35000.0,
-          "heading_deg": 308.0,
-          "tilt_deg": null,
-          "speed_mps": 8.7,
-          "note": "Full speed for the position."
-        },
-        {
-          "time": "1912-04-15 04:00",
-          "time_seconds": 68400.0,
-          "x": -1000.0,
-          "y": -1500.0,
-          "heading_deg": 308.0,
-          "tilt_deg": null,
-          "speed_mps": 0.0,
-          "note": "Stopped at the first boat."
-        }
-      ],
-      "summary": "The Carpathia was 58 miles away, turned round at once, and arrived among the boats about 4 a.m.",
-      "evidence": [
-        {
-          "doc_id": "US-D01-Rostron01",
-          "loc": "L1-L176",
-          "verbatim_quote": "Immediately on getting the message, I gave the order to turn the ship around",
-          "source_kind": "witness_testimony",
-          "witness": "Arthur H. Rostron",
+          "witness": "George Symons",
           "note": null
         },
         {
-          "doc_id": "US-D01-Rostron01",
-          "loc": "L1-L176",
-          "verbatim_quote": "No, it was 58 miles, and it took us three and a half hours.",
+          "doc_id": "BOT-D10-Duff-Gordon01",
+          "loc": "L428-L439",
+          "verbatim_quote": "I will give you a fiver each to start a new kit.",
           "source_kind": "witness_testimony",
-          "witness": "Arthur H. Rostron",
+          "witness": "Sir Cosmo Duff-Gordon",
           "note": null
         }
       ]
@@ -1317,219 +1302,1185 @@
   ],
   "contradictions": [
     {
-      "id": "C1.breakup",
+      "id": "con.breakup",
       "topic": "Whether the Titanic broke in two before foundering",
-      "description": "Survivors in the boats described the ship parting and the stern righting itself; the surviving Officers said the ship did not break and that she went down with the stern up-ended. The enquiry left the point unresolved on the evidence.",
+      "description": "Lightoller denied any break and described a stiff hull. Buley, Crowe and other survivors described a break or a brief righting of the afterpart. The competing accounts cannot be merged into a single hull-state sequence.",
       "track_ids": [
-        "track.breakup.witness",
-        "track.intact.officers"
+        "track.reconstructed",
+        "track.witness_breakup",
+        "track.lightoller_intact"
       ],
       "event_ids": [
-        "E12.stern-up",
-        "E13.breakup"
+        "ev.funnel_fall",
+        "ev.stern_up"
       ],
       "discrepancy_time_s": null,
       "discrepancy_distance_m": null,
       "severity": "high",
-      "resolution": "Not resolved: Mr. Wilding's calculations suggested the ship could not have broken under the stress of the foundering, while several witnesses said she did.",
+      "resolution": "The Court can find the final foundering while recording the competing hull-state descriptions; the exact structural mode remains disputed.",
       "evidence": [
         {
           "doc_id": "BOT-D12-Lightoller01",
-          "loc": "L852-L983",
-          "verbatim_quote": "The ship did not and could not have broken in two.",
+          "loc": "L984-L1112",
+          "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
           "source_kind": "witness_testimony",
           "witness": "Charles H. Lightoller",
           "note": null
         },
         {
           "doc_id": "US-D07-Buley01",
-          "loc": "L646-L859",
-          "verbatim_quote": "She parted in two.",
+          "loc": "L647-L859",
+          "verbatim_quote": "she parted in two",
           "source_kind": "witness_testimony",
           "witness": "Edward J. Buley",
+          "note": null
+        },
+        {
+          "doc_id": "US-D07-Crowe01",
+          "loc": "L558-L728",
+          "verbatim_quote": "broke clean in two, probably two-thirds of the length of the ship.",
+          "source_kind": "witness_testimony",
+          "witness": "George F. Crowe",
           "note": null
         }
       ]
     },
     {
-      "id": "C2.californian-distance",
-      "topic": "Distance between the Californian and the Titanic",
-      "description": "Captain Lord put the distance at about 19.5 to 20 miles; the case for the Board of Trade put it at roughly 5 to 7 miles. The difference is about 20 km.",
+      "id": "con.californian_signals",
+      "topic": "Californian's distance and interpretation of the rockets",
+      "description": "Captain Lord's log-based account placed the Titanic 19 1/2 to 20 miles away and treated the rocket as possibly a company signal. Titanic witnesses placed the nearby steamer at roughly five to seven miles and were firing distress rockets.",
       "track_ids": [
-        "track.californian.master",
-        "track.californian.reconstructed"
+        "track.californian",
+        "track.telemetry_wireless",
+        "track.reconstructed"
       ],
       "event_ids": [
-        "E08.californian-rocket"
+        "ev.rockets",
+        "ev.californian_rockets"
       ],
       "discrepancy_time_s": null,
-      "discrepancy_distance_m": 22000.0,
-      "severity": "high",
-      "resolution": "The Court was provisionally of the opinion that the vessel seen was the Titanic and was only a few miles off; Captain Lord's log position was not accepted.",
+      "discrepancy_distance_m": 20000.0,
+      "severity": "critical",
+      "resolution": "The Court may find the rockets seen from Californian were Titanic distress signals while noting the distance and interpretation conflict.",
       "evidence": [
         {
           "doc_id": "US-D08-Lord01",
-          "loc": "L1-L305",
+          "loc": "L568-L808",
           "verbatim_quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
           "source_kind": "witness_testimony",
           "witness": "Stanley Lord",
           "note": null
         },
         {
-          "doc_id": "BOT-D36-Arguments03",
-          "loc": "L105-L166",
+          "doc_id": "BOT-D36-Arguments02",
+          "loc": "L1-L125",
           "verbatim_quote": "I should put it at something like seven or eight.",
-          "source_kind": "other",
-          "witness": null,
-          "note": "The Attorney-General's estimate."
-        }
-      ]
-    },
-    {
-      "id": "C3.rocket-meaning",
-      "topic": "Whether the white rockets seen from the Californian were distress signals",
-      "description": "The Californian's Master and Second Officer treated the rockets as company or answering signals; the Court's provisional view was that they were the Titanic's distress signals.",
-      "track_ids": [
-        "track.californian.master",
-        "track.californian.reconstructed"
-      ],
-      "event_ids": [
-        "E08.californian-rocket"
-      ],
-      "discrepancy_time_s": null,
-      "discrepancy_distance_m": null,
-      "severity": "high",
-      "resolution": "Provisionally decided in favour of the distress-signal interpretation; the Californian's witnesses were to be weighed against the Titanic's.",
-      "evidence": [
+          "source_kind": "official_report",
+          "witness": "Attorney-General",
+          "note": null
+        },
         {
           "doc_id": "BOT-D07-Stone01",
-          "loc": "L1-L204",
-          "verbatim_quote": "I knew they were signals of some sort.",
+          "loc": "L205-L363",
+          "verbatim_quote": "They had the appearance of white rockets bursting in the sky.",
           "source_kind": "witness_testimony",
-          "witness": "Herbert Stone, Second Officer, Californian",
-          "note": null
-        },
-        {
-          "doc_id": "BOT-D36-Arguments03",
-          "loc": "L105-L166",
-          "verbatim_quote": "I think we are all of opinion that the distress rockets that were seen from the \"Californian\" were the distress signals of the \"Titanic.\"",
-          "source_kind": "other",
-          "witness": null,
+          "witness": "Herbert Stone",
           "note": null
         }
       ]
     },
     {
-      "id": "C4.speed-in-ice",
-      "topic": "Whether the Titanic's speed should have been reduced after the ice warnings",
-      "description": "Many Masters said they keep full speed in clear weather even when ice is reported; other experienced mariners said 21 knots in the neighbourhood of ice at night would be most unwise. The Titanic was making about 22 knots.",
+      "id": "con.speed_ice",
+      "topic": "Whether full speed should have been maintained in the reported ice region",
+      "description": "Experienced masters testified that they maintained speed in clear weather on ice reports. The Board of Trade submission argued that a material reduction of speed would probably have averted the catastrophe.",
       "track_ids": [
-        "track.captains.practice",
-        "track.speed.critique"
+        "track.reconstructed",
+        "track.board_of_trade_submission",
+        "track.californian"
       ],
       "event_ids": [
-        "E02.course-alteration",
-        "E03.collision"
+        "ev.approach",
+        "ev.impact"
       ],
       "discrepancy_time_s": null,
       "discrepancy_distance_m": null,
       "severity": "high",
-      "resolution": "The Court accepted that the practice of not reducing speed was general, but regarded the speed as excessive in the circumstances and as the effective cause of the disaster.",
+      "resolution": "A finding of excessive speed can stand separately from a finding of negligence; the conflict is over the inference to be drawn from the practice.",
       "evidence": [
         {
-          "doc_id": "BOT-D21-Hayes01",
-          "loc": "L1-L152",
-          "verbatim_quote": "We go full speed whether there is ice reported or not.",
+          "doc_id": "BOT-D12-Lightoller01",
+          "loc": "L1-L129",
+          "verbatim_quote": "I have never known speed to be reduced in any ship I have ever been in in the North Atlantic in clear weather, not on account of ice.",
           "source_kind": "witness_testimony",
-          "witness": "Bertram F. Hayes",
+          "witness": "Charles H. Lightoller",
           "note": null
         },
         {
-          "doc_id": "US-D09-Moore01",
-          "loc": "L1-L169",
-          "verbatim_quote": "It would be most unwise to go that speed at nighttime.",
-          "source_kind": "witness_testimony",
-          "witness": "James H. Moore",
+          "doc_id": "BOT-D34-Arguments02",
+          "loc": "L1-L27",
+          "verbatim_quote": "If the speed had been one-half or less than one-half the probability is that this catastrophe would have been averted.",
+          "source_kind": "official_report",
+          "witness": "Attorney-General",
           "note": null
         }
       ]
     },
     {
-      "id": "C5.boat15-fill",
-      "topic": "How many and what sort of people were in lifeboat No. 15",
-      "description": "Cavell said the boat was filled with about 60 women and children before men were allowed in; Rule said it took in four or five women, three children and many men, about 68 persons in all.",
+      "id": "con.boat1_numbers",
+      "topic": "No. 1 boat: number aboard and conduct",
+      "description": "Symons put the number of passengers at 14 to 20, while the official review puts the whole boat at 12 persons, seven of them crew. Duff-Gordon's promise of a fiver to each man was given in the boat after the ship sank.",
       "track_ids": [
-        "track.boat15.cavell",
-        "track.boat15.rule"
+        "track.witness_no1",
+        "track.reconstructed"
       ],
-      "event_ids": [],
+      "event_ids": [
+        "ev.boat1"
+      ],
       "discrepancy_time_s": null,
       "discrepancy_distance_m": null,
       "severity": "medium",
-      "resolution": "Rule's account was supported by the later questioning; the exact composition remained uncertain.",
+      "resolution": "Use the counted/official figure for total occupancy and record the witness estimate as competing testimony.",
       "evidence": [
         {
-          "doc_id": "BOT-D05-Cavell01",
-          "loc": "L625-L840",
-          "verbatim_quote": "We took in about sixty, Sir.",
+          "doc_id": "BOT-D10-Symons01",
+          "loc": "L1-L174",
+          "verbatim_quote": "From 14 to 20.",
           "source_kind": "witness_testimony",
-          "witness": "George Cavell",
+          "witness": "George Symons",
           "note": null
         },
         {
-          "doc_id": "BOT-D06-Rule01",
-          "loc": "L546-L710",
-          "verbatim_quote": "Four or five women and three children.",
+          "doc_id": "BOT-D35-Arguments04",
+          "loc": "L1-L56",
+          "verbatim_quote": "boat was lowered with 12 persons in it instead of 40",
+          "source_kind": "official_report",
+          "witness": "Counsel's submission",
+          "note": null
+        },
+        {
+          "doc_id": "BOT-D10-Duff-Gordon01",
+          "loc": "L428-L439",
+          "verbatim_quote": "I will give you a fiver each to start a new kit.",
           "source_kind": "witness_testimony",
-          "witness": "Samuel Rule",
+          "witness": "Sir Cosmo Duff-Gordon",
           "note": null
         }
       ]
     },
     {
-      "id": "C6.starboard-order",
-      "topic": "Order in which the forward starboard lifeboats were lowered",
-      "description": "Jewell said No. 7 was the first boat in the water on the starboard side; Mackay disputed this and gave a different order.",
+      "id": "con.mesaba_delivery",
+      "topic": "Delivery of the Mesaba ice warning to the bridge",
+      "description": "The Marconi record shows the Mesaba message sent to the Titanic and acknowledged at the wireless office. Surviving officers said they never heard of it; the bridge account is therefore in conflict with the wireless account.",
       "track_ids": [
-        "track.starboard.jewell",
-        "track.starboard.mackay"
+        "track.telemetry_wireless",
+        "track.reconstructed"
       ],
       "event_ids": [
-        "E09.boat7"
+        "ev.cqd"
+      ],
+      "discrepancy_time_s": null,
+      "discrepancy_distance_m": null,
+      "severity": "high",
+      "resolution": "Distinguish receipt by the Marconi room from delivery to the navigating staff.",
+      "evidence": [
+        {
+          "doc_id": "BOT-D14-Turnbull04",
+          "loc": "L1-L159",
+          "verbatim_quote": "Office sent to, M.G.Y.",
+          "source_kind": "telemetry",
+          "witness": "George E. Turnbull",
+          "note": null
+        },
+        {
+          "doc_id": "BOT-D14-Turnbull01",
+          "loc": "L427-L587",
+          "verbatim_quote": "Reply received, thanks.",
+          "source_kind": "telemetry",
+          "witness": "George E. Turnbull",
+          "note": null
+        },
+        {
+          "doc_id": "BOT-D14-Boxhall01",
+          "loc": "L1-L145",
+          "verbatim_quote": "I never heard anything of the \"Mesaba's\" message until the night we arrived in New York on the \"Carpathia\"",
+          "source_kind": "witness_testimony",
+          "witness": "Joseph G. Boxhall",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "con.saved_total",
+      "topic": "Number of survivors",
+      "description": "Early accounts used 703 saved; later analysis used 711. Witness totals for individual boats also exceeded the verified total.",
+      "track_ids": [
+        "track.telemetry_wireless",
+        "track.reconstructed"
+      ],
+      "event_ids": [
+        "ev.foundering"
       ],
       "discrepancy_time_s": null,
       "discrepancy_distance_m": null,
       "severity": "low",
-      "resolution": "Not finally settled; the boat list analysis was used by the Court.",
+      "resolution": "Prefer the verified survivor list over sums of individual boat estimates.",
       "evidence": [
         {
-          "doc_id": "BOT-D02-Jewell01",
-          "loc": "L376-L545",
-          "verbatim_quote": "I know we were the first on our side.",
-          "source_kind": "witness_testimony",
-          "witness": "Archie Jewell",
+          "doc_id": "BOT-D35-Arguments03",
+          "loc": "L1-L61",
+          "verbatim_quote": "there were 711 persons saved in the boats",
+          "source_kind": "official_report",
+          "witness": "Attorney-General",
           "note": null
         },
         {
-          "doc_id": "BOT-D09-Mackay01",
-          "loc": "L370-L557",
-          "verbatim_quote": "I beg to differ.",
+          "doc_id": "US-D01-Rostron01",
+          "loc": "L1-L176",
+          "verbatim_quote": "705 was the number of survivors",
           "source_kind": "witness_testimony",
-          "witness": "Charles D. Mackay",
+          "witness": "Arthur H. Rostron",
           "note": null
         }
       ]
     }
   ],
+  "forensic_replay": {
+    "profile": {
+      "kind": "ship",
+      "length_m": 269.1,
+      "beam_or_span_m": 28.2,
+      "height_m": 53.3,
+      "funnel_or_engine_count": 4,
+      "compartments": [
+        {
+          "id": "forepeak",
+          "name": "Forepeak",
+          "x_start_frac": 0.0,
+          "x_end_frac": 0.08,
+          "label": "Forepeak and forward collision region"
+        },
+        {
+          "id": "hold_1",
+          "name": "No. 1 hold",
+          "x_start_frac": 0.08,
+          "x_end_frac": 0.18,
+          "label": "No. 1 cargo hold"
+        },
+        {
+          "id": "hold_2",
+          "name": "No. 2 hold",
+          "x_start_frac": 0.18,
+          "x_end_frac": 0.28,
+          "label": "No. 2 cargo hold"
+        },
+        {
+          "id": "hold_3",
+          "name": "No. 3 hold",
+          "x_start_frac": 0.28,
+          "x_end_frac": 0.37,
+          "label": "No. 3 cargo hold and mail space"
+        },
+        {
+          "id": "boiler_6",
+          "name": "No. 6 boiler section",
+          "x_start_frac": 0.37,
+          "x_end_frac": 0.46,
+          "label": "Foremost boiler section"
+        },
+        {
+          "id": "boiler_5",
+          "name": "No. 5 boiler section",
+          "x_start_frac": 0.46,
+          "x_end_frac": 0.55,
+          "label": "Second boiler section"
+        },
+        {
+          "id": "boiler_4_to_1",
+          "name": "No. 4 to No. 1 boiler sections",
+          "x_start_frac": 0.55,
+          "x_end_frac": 0.74,
+          "label": "Remaining boiler sections"
+        },
+        {
+          "id": "engine_room",
+          "name": "Engine rooms",
+          "x_start_frac": 0.74,
+          "x_end_frac": 0.88,
+          "label": "Reciprocating and turbine engine rooms"
+        },
+        {
+          "id": "stern",
+          "name": "Stern",
+          "x_start_frac": 0.88,
+          "x_end_frac": 1.0,
+          "label": "Afterpart and stern"
+        }
+      ]
+    },
+    "close_bounds_m": 500.0,
+    "keyframes": [
+      {
+        "event_id": "ev.approach",
+        "time": "23:39",
+        "time_seconds": 0.0,
+        "label": "Approach at about 22 knots",
+        "close_x_m": -250.0,
+        "close_y_m": 0.0,
+        "heading_deg": 270.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Speed estimate from Boxhall.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D13-Boxhall01",
+            "loc": "L1-L156",
+            "verbatim_quote": "I allowed 22 knots, and I thought that was about correct.",
+            "source_kind": "witness_testimony",
+            "witness": "Joseph G. Boxhall",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.lookout",
+        "time": "23:40",
+        "time_seconds": 60.0,
+        "label": "Lookout warning and hard-a-starboard helm",
+        "close_x_m": -10.0,
+        "close_y_m": 14.0,
+        "heading_deg": 270.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": -30.0,
+        "hazard_y_m": 20.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Helm order follows the lookout report.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D15-Fleet01",
+            "loc": "L1-L188",
+            "verbatim_quote": "I struck three bells.",
+            "source_kind": "witness_testimony",
+            "witness": "Frederick Fleet",
+            "note": null
+          },
+          {
+            "doc_id": "BOT-D03-Hichens01",
+            "loc": "L1-L211",
+            "verbatim_quote": "Just as she struck I had the order \"Hard-a-starboard\" when she struck.",
+            "source_kind": "witness_testimony",
+            "witness": "Robert Hichens",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.impact",
+        "time": "23:40",
+        "time_seconds": 64.0,
+        "label": "Starboard bow scrapes the iceberg; breach opens",
+        "close_x_m": 0.0,
+        "close_y_m": 14.0,
+        "heading_deg": 270.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 5.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 20.0,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.38,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6"
+        ],
+        "flood_level_frac": 0.1,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Breach fractions are reconstructed from the flooded-compartment sequence; witness evidence speaks of a tear along the starboard side.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D03-Barrett01",
+            "loc": "L1-L182",
+            "verbatim_quote": "Water came pouring in two feet above the stokehold plate; the ship's side was torn from the third stokehold to the foreward end.",
+            "source_kind": "witness_testimony",
+            "witness": "Frederick Barrett",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.engines_reversed",
+        "time": "23:41",
+        "time_seconds": 70.0,
+        "label": "Engines reversed; helm kept over",
+        "close_x_m": 0.0,
+        "close_y_m": 14.0,
+        "heading_deg": 270.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 5.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 10.0,
+        "hazard_y_m": 20.0,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.38,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6"
+        ],
+        "flood_level_frac": 0.12,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "BOT-D13-Boxhall01",
+            "loc": "L157-L270",
+            "verbatim_quote": "I hard-a-starboarded and reversed the engines",
+            "source_kind": "witness_testimony",
+            "witness": "Joseph G. Boxhall",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.doors_closed",
+        "time": "23:45",
+        "time_seconds": 310.0,
+        "label": "Watertight doors closed from the bridge",
+        "close_x_m": 0.0,
+        "close_y_m": 10.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -1.0,
+        "roll_deg": 5.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 140.0,
+        "hazard_y_m": 55.0,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.38,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6"
+        ],
+        "flood_level_frac": 0.15,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Captain Smith is on the bridge; Murdoch operates the lever.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D03-Hichens01",
+            "loc": "L1-L211",
+            "verbatim_quote": "Close the emergency doors.",
+            "source_kind": "witness_testimony",
+            "witness": "Robert Hichens",
+            "note": null
+          },
+          {
+            "doc_id": "BOT-D13-Boxhall01",
+            "loc": "L157-L270",
+            "verbatim_quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
+            "source_kind": "witness_testimony",
+            "witness": "Joseph G. Boxhall",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.impact",
+        "time": "23:50",
+        "time_seconds": 600.0,
+        "label": "Water enters No. 6 boiler section two feet above the plates",
+        "close_x_m": 60.0,
+        "close_y_m": 10.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -2.0,
+        "roll_deg": 4.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 140.0,
+        "hazard_y_m": 55.0,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.38,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6"
+        ],
+        "flood_level_frac": 0.25,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "BOT-D03-Barrett01",
+            "loc": "L1-L182",
+            "verbatim_quote": "Water came pouring in two feet above the stokehold plate; the ship's side was torn from the third stokehold to the foreward end.",
+            "source_kind": "witness_testimony",
+            "witness": "Frederick Barrett",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.carpenter_water",
+        "time": "00:00",
+        "time_seconds": 1250.0,
+        "label": "Carpenter reports about seven feet of water",
+        "close_x_m": 40.0,
+        "close_y_m": 0.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -3.0,
+        "roll_deg": 4.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.38,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6"
+        ],
+        "flood_level_frac": 0.3,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "BOT-D04-Poingdestre01",
+            "loc": "L216-L407",
+            "verbatim_quote": "He said about 7 feet, Sir.",
+            "source_kind": "witness_testimony",
+            "witness": "John Poingdestre",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.doors_reopened",
+        "time": "00:05",
+        "time_seconds": 1550.0,
+        "label": "Watertight doors reopened below to pass suction pipe",
+        "close_x_m": 110.0,
+        "close_y_m": 5.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -5.0,
+        "roll_deg": 3.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.55,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5"
+        ],
+        "flood_level_frac": 0.35,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Doors were lifted to allow engineers and a suction pipe to pass aft.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D05-Dillon01",
+            "loc": "L217-L411",
+            "verbatim_quote": "We lifted up the watertight doors and opened them again.",
+            "source_kind": "witness_testimony",
+            "witness": "Thomas P. Dillon",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.cqd",
+        "time": "00:15",
+        "time_seconds": 2150.0,
+        "label": "First C.Q.D. distress call",
+        "close_x_m": 150.0,
+        "close_y_m": 0.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -6.0,
+        "roll_deg": 2.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.55,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5"
+        ],
+        "flood_level_frac": 0.38,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "US-D10-PVMT01",
+            "loc": "L1-L208",
+            "verbatim_quote": "Titanic sending C.Q.D. Answer him",
+            "source_kind": "telemetry",
+            "witness": "Mount Temple wireless log",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.rockets",
+        "time": "00:45",
+        "time_seconds": 3950.0,
+        "label": "Distress rockets fired",
+        "close_x_m": 170.0,
+        "close_y_m": 0.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -8.0,
+        "roll_deg": 2.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.55,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5"
+        ],
+        "flood_level_frac": 0.45,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "BOT-D15-Rowe01",
+            "loc": "L1-L175",
+            "verbatim_quote": "firing the distress signals until about five and twenty minutes after 1.",
+            "source_kind": "witness_testimony",
+            "witness": "George T. Rowe",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.boat7",
+        "time": "01:00",
+        "time_seconds": 4850.0,
+        "label": "First starboard lifeboat, No. 7, lowered",
+        "close_x_m": 180.0,
+        "close_y_m": 8.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -10.0,
+        "roll_deg": 3.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.55,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5"
+        ],
+        "flood_level_frac": 0.5,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 1,
+        "bridge_span_collapsed": false,
+        "note": "Boat-launch counts are reconstructed and uncertain.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D13-Pitman01",
+            "loc": "L1-L163",
+            "verbatim_quote": "No. 7 was before; it was the first boat launched on the starboard side.",
+            "source_kind": "witness_testimony",
+            "witness": "Herbert J. Pitman",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.boat1",
+        "time": "01:15",
+        "time_seconds": 5750.0,
+        "label": "Emergency boat No. 1 lowered with about 12 persons",
+        "close_x_m": 200.0,
+        "close_y_m": 10.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -12.0,
+        "roll_deg": 4.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.55,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5"
+        ],
+        "flood_level_frac": 0.55,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 4,
+        "bridge_span_collapsed": false,
+        "note": "Count from the official review; Symons estimated 14 to 20 passengers.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D35-Arguments04",
+            "loc": "L1-L56",
+            "verbatim_quote": "boat was lowered with 12 persons in it instead of 40",
+            "source_kind": "official_report",
+            "witness": "Counsel's submission",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.engine_room_flooded",
+        "time": "01:27",
+        "time_seconds": 6470.0,
+        "label": "Wireless reports engine room flooded",
+        "close_x_m": 220.0,
+        "close_y_m": 0.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -15.0,
+        "roll_deg": 5.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.74,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5",
+          "boiler_4_to_1"
+        ],
+        "flood_level_frac": 0.65,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 8,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "US-D10-PVMT01",
+            "loc": "L1-L208",
+            "verbatim_quote": "M.G.Y. says C.Q.D. engine room flooded.",
+            "source_kind": "telemetry",
+            "witness": "Mount Temple wireless log",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.last_message",
+        "time": "01:45",
+        "time_seconds": 7550.0,
+        "label": "Last audible message: engine room full up to boilers",
+        "close_x_m": 230.0,
+        "close_y_m": 0.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -18.0,
+        "roll_deg": 6.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.74,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5",
+          "boiler_4_to_1"
+        ],
+        "flood_level_frac": 0.7,
+        "lights_on": true,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 10,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "BOT-D28-Rostron01",
+            "loc": "L144-L288",
+            "verbatim_quote": "Engine room full up to boilers.",
+            "source_kind": "witness_testimony",
+            "witness": "Arthur H. Rostron",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.lights_out_forward",
+        "time": "02:05",
+        "time_seconds": 8750.0,
+        "label": "Forward lights out; afterpart still lit for a time",
+        "close_x_m": 240.0,
+        "close_y_m": -10.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -25.0,
+        "roll_deg": -10.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.88,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5",
+          "boiler_4_to_1",
+          "engine_room"
+        ],
+        "flood_level_frac": 0.8,
+        "lights_on": false,
+        "funnels_standing": 4,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 14,
+        "bridge_span_collapsed": false,
+        "note": "Electrical supply is failing; afterpart lights are reported to persist briefly.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D09-Bright01",
+            "loc": "L993-L1118",
+            "verbatim_quote": "The lights went out after we got away.",
+            "source_kind": "witness_testimony",
+            "witness": "Arthur J. Bright",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.funnel_fall",
+        "time": "02:15",
+        "time_seconds": 9350.0,
+        "label": "Forward funnel falls; stern rises; hull state contested",
+        "close_x_m": 250.0,
+        "close_y_m": -20.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -35.0,
+        "roll_deg": -12.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.88,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5",
+          "boiler_4_to_1",
+          "engine_room"
+        ],
+        "flood_level_frac": 0.86,
+        "lights_on": false,
+        "funnels_standing": 3,
+        "hull_state": "splitting",
+        "break_frac": 0.6,
+        "stern_angle_deg": 45.0,
+        "alt_track_hull_state": "intact",
+        "alt_track_label": "Surviving Officers (Lightoller/Boxhall)",
+        "lifeboats_launched": 15,
+        "bridge_span_collapsed": false,
+        "note": "Break fraction is a reconstructed midpoint; officers denied any break.",
+        "evidence": [
+          {
+            "doc_id": "BOT-D12-Lightoller01",
+            "loc": "L4054-L4213",
+            "verbatim_quote": "the forward funnel fell down.",
+            "source_kind": "witness_testimony",
+            "witness": "Charles H. Lightoller",
+            "note": null
+          },
+          {
+            "doc_id": "US-D07-Buley01",
+            "loc": "L647-L859",
+            "verbatim_quote": "she parted in two",
+            "source_kind": "witness_testimony",
+            "witness": "Edward J. Buley",
+            "note": null
+          },
+          {
+            "doc_id": "BOT-D12-Lightoller01",
+            "loc": "L984-L1112",
+            "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+            "source_kind": "witness_testimony",
+            "witness": "Charles H. Lightoller",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.stern_up",
+        "time": "02:18",
+        "time_seconds": 9530.0,
+        "label": "Stern up; competing descriptions of a break",
+        "close_x_m": 260.0,
+        "close_y_m": -30.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -60.0,
+        "roll_deg": -15.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.88,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5",
+          "boiler_4_to_1",
+          "engine_room",
+          "stern"
+        ],
+        "flood_level_frac": 0.93,
+        "lights_on": false,
+        "funnels_standing": null,
+        "hull_state": "broken",
+        "break_frac": 0.6,
+        "stern_angle_deg": 75.0,
+        "alt_track_hull_state": "intact",
+        "alt_track_label": "Surviving Officers (Lightoller/Boxhall)",
+        "lifeboats_launched": 16,
+        "bridge_span_collapsed": false,
+        "note": "Some witnesses described the afterpart briefly righting itself; officers denied it.",
+        "evidence": [
+          {
+            "doc_id": "US-D07-Crowe01",
+            "loc": "L558-L728",
+            "verbatim_quote": "broke clean in two, probably two-thirds of the length of the ship.",
+            "source_kind": "witness_testimony",
+            "witness": "George F. Crowe",
+            "note": null
+          },
+          {
+            "doc_id": "BOT-D12-Lightoller01",
+            "loc": "L984-L1112",
+            "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+            "source_kind": "witness_testimony",
+            "witness": "Charles H. Lightoller",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev.foundering",
+        "time": "02:20",
+        "time_seconds": 9650.0,
+        "label": "Foundering",
+        "close_x_m": 269.0,
+        "close_y_m": -20.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -80.0,
+        "roll_deg": -10.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.02,
+        "breach_end_frac": 0.88,
+        "flooded_compartments": [
+          "forepeak",
+          "hold_1",
+          "hold_2",
+          "hold_3",
+          "boiler_6",
+          "boiler_5",
+          "boiler_4_to_1",
+          "engine_room",
+          "stern"
+        ],
+        "flood_level_frac": 1.0,
+        "lights_on": false,
+        "funnels_standing": null,
+        "hull_state": "broken",
+        "break_frac": 0.6,
+        "stern_angle_deg": 90.0,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 16,
+        "bridge_span_collapsed": false,
+        "note": "Final disappearance; time from Ismay's second-hand account.",
+        "evidence": [
+          {
+            "doc_id": "US-D01-Ismay01",
+            "loc": "L1-L209",
+            "verbatim_quote": "The ship sank, I am told, at 2:20.",
+            "source_kind": "witness_testimony",
+            "witness": "J. Bruce Ismay",
+            "note": null
+          },
+          {
+            "doc_id": "BOT-D13-Lowe01",
+            "loc": "L814-L839",
+            "verbatim_quote": "She went down head first and inclined at an angle.",
+            "source_kind": "witness_testimony",
+            "witness": "Harold G. Lowe",
+            "note": null
+          }
+        ]
+      }
+    ]
+  },
   "stats": {
-    "landmark_count": 6,
-    "entity_count": 4,
-    "timeline_event_count": 16,
+    "landmark_count": 3,
+    "entity_count": 3,
+    "timeline_event_count": 19,
     "sightline_count": 5,
-    "narrative_track_count": 12,
+    "narrative_track_count": 7,
     "contradiction_count": 6,
-    "citation_count": 55,
-    "source_documents": 28,
+    "citation_count": 87,
+    "source_documents": 34,
     "source_tokens": 3089852
   }
 }

@@ -5,12 +5,19 @@
 CaseToForensicReconstruction turns a complete accident or inquiry record into a
 courtroom-ready `SceneGraph`: the people, vessels and structures involved; where
 they were and when; what each witness could see; which accounts contradict each
-other and by how much; and a verbatim citation behind every factual claim.
+other and by how much; and a verbatim citation behind every factual claim. Each
+graph can also carry a `forensic_replay` - a bow-to-stern close-up of the
+structure with compartments, flooding, pitch and roll, lights, hull breakup,
+ditching or bridge-span collapse - which both the web viewer and the Remotion
+exhibit stage as a Dual-Stage Forensic Cutaway.
 
-The record is read by **SubQ Savant in a single pass** - no chunking, no
-embedding index, no retrieval - and every citation is then audited by a
-deterministic verifier and judged by **SubQ Snap 1.3**. Three cases ship with
-the repo: **Titanic (3.09M tokens)**, **Flight 1549** and **Key Bridge**.
+The record is read by **SubQ Savant in a single pass** (0 RAG, 0 chunking) -
+no embedding index, no retrieval - and every citation is then audited by a
+deterministic verifier and judged by **SubQ Snap 1.3**. Three full-docket cases
+ship with the repo: **Titanic (3.05M content tokens from 353 inquiry
+documents)**, **Flight 1549 (1.01M tokens from 110 NTSB docket `DCA09MA026`
+PDFs)** and **Key Bridge (1.38M tokens from 119 NTSB docket `DCA24MM031`
+files)**.
 
 ---
 
@@ -23,8 +30,8 @@ that matter are relations *between* passages:
   the bridge was?" needs one witness's position, another's heading, a third's
   estimate of the berg's bearing, and the ship's geometry - all at once. Top-k
   retrieval returns fragments; it cannot assemble a sightline.
-- **Non-local contradictions.** The Titanic record is 353 testimonies. One
-  officer says the ship "did not and could not have broken in two" while a
+- **Non-local contradictions.** The Titanic record is 353 inquiry documents.
+  One officer says the ship "did not and could not have broken in two" while a
   seaman in another document says "she parted in two." A retriever that returns
   one chunk returns one side of the contradiction. Resolving it requires both,
   plus the surrounding accounts, in the same context.
@@ -43,12 +50,14 @@ that matter are relations *between* passages:
 repository implements it end to end:
 
 1. **SubQ Savant** (`subq-savant-latest`) does the reconstruction. It accepts
-   **up to 3.11M prompt tokens in one pass**. The complete anchored corpus -
-   all 353 Titanic documents, every witness page, every appendix - is sent in
-   a single chat completion. **0 chunks are retrieved; 1 request does the work.**
+   **up to 4M prompt tokens in one pass**. The complete anchored corpus - all
+   353 Titanic inquiry documents, and the full factual dockets retained by
+   the NTSB ingester - is sent in a single chat completion. **0 chunks are
+   retrieved; 1 request does the work.** The Titanic flagship compile used
+   3,116,525 input tokens and produced 42,899 completion tokens.
 2. **SubQ Snap** (`subq-snap-1.3`, `POST /v1/systemone`) judges the result with
    a fixed question set: `citations_grounded`, `competing_accounts_separated`
-   and `reconstruction_quality` (Incomplete → Basic → Solid → Courtroom-grade).
+   and `reconstruction_quality` (Incomplete -> Basic -> Solid -> Courtroom-grade).
 3. **`engine/verify_citations.py`** audits every quote deterministically - no
    model involved. It checks exact and normalised quote occurrence, document
    id, and line/page location overlap against the same blinded corpus. The
@@ -61,18 +70,33 @@ attorney. None can replace the others.
 
 | Case | Blinded corpus | Docs / chunks | SceneGraph | Citation verification | Snap quality |
 | --- | ---: | ---: | --- | ---: | ---: |
-| **Titanic** (flagship) | **3,089,852 tokens** (3,051,146 manifest) | 353 / 2,085 | 16 events · 12 tracks · 6 contradictions · 55 citations | 34/55 (61.82%) | 2.2015 / 3 |
-| Flight 1549 | 63,279 tokens (60,562 manifest) | 1 / 143 | 13 events · 4 tracks · 3 contradictions · 45 citations | 44/45 (97.78%) | 2.0982 / 3 |
-| Key Bridge | 67,553 tokens (64,533 manifest) | 1 / 159 | 13 events · 3 tracks · 2 contradictions · 40 citations | 36/40 (90.00%) | 2.1303 / 3 |
+| **Titanic** (flagship) | **3,051,146 content tokens** (3,089,852 anchored) | 353 / 2,085 | 3 entities · 19 events · 7 tracks · 6 contradictions · 87 citations · 18 keyframes | 27/87 (31.0%) | 2.234 / 3 |
+| Flight 1549 | 1,007,983 content tokens (1,087,203 anchored) | 110 / 2,403 | 4 entities · 17 events · 4 tracks · 3 contradictions · 74 citations · 18 keyframes | 61/74 (82.4%) | 2.404 / 3 |
+| Key Bridge | 1,382,981 content tokens (1,505,530 anchored) | 119 / 3,584 | 2 entities · 16 events · 3 tracks · 2 contradictions · 54 citations · 16 keyframes | 36/54 (66.7%) | 2.014 / 3 |
 
-**Titanic is the flagship: 3.09M tokens across 353 documents in one pass** -
-47× the Key Bridge corpus and 50× Flight 1549's - producing 12 competing tracks
-and 6 contradictions from a 680 km × 290 km reconstruction frame. The full
-ground-truth comparison is in
+Across all three cases Snap 1.3's `citations_grounded` is 0.9994-0.9999 and
+`competing_accounts_separated` is 0.9999; the benchmark scorecard carries the
+exact per-case values.
+
+**Titanic is the flagship: 3.05M content tokens across 353 documents in one
+pass** - 3.03x Flight 1549's corpus and 2.21x Key Bridge's - producing 7
+competing tracks and 6 contradictions from a 60 km x 80 km reconstruction
+frame. Its forensic replay runs a 269.1 m hull through 9 watertight
+compartments, from -1° to -80° bow-down pitch, with lights out at 02:05 and the
+02:15-02:18 breakup disputed by a competing `alt_track_hull_state = "intact"`
+account. The other two replays are equally complete: Flight 1549's
+37.57 m Airbus A320 climbs from bird ingestion at 838 m to a 933 m peak and a
++9.5° Hudson ditching flare with aft/tail flooding and evacuation; Key Bridge's
+300.0 m close-up profile of M/V Dali runs through the 01:24:59 and 01:27:04
+blackouts to the 01:29:09 Pier 17 impact and `bridge_span_collapsed: true`. The
+full ground-truth comparison is in
 [`benchmarks/GROUND_TRUTH_COMPARISON.md`](benchmarks/GROUND_TRUTH_COMPARISON.md).
-We publish the misses as well as the matches: Titanic's 61.82% citation rate is
-the honest cost of reconstructing from hundreds of narrative testimonies,
-while the NTSB cases reach 97.78% and 90.00% against parametric records.
+
+We publish the misses as well as the matches: Titanic's 27/87 (31.0%) strict
+citation rate is the honest cost of citing exact line ranges across 353
+multi-thousand-line inquiry pages - 70/87 (80.5%) of quotes and 84/87 (96.6%)
+of documents still match. The NTSB docket cases reach 82.4% (Flight 1549) and
+66.7% (Key Bridge) strict verification against PDF page locations.
 
 ---
 
@@ -99,7 +123,21 @@ exact line range or PDF page.
 # Titanic: British + US inquiry witness-day records (cached HTML under data/raw/titanic)
 .venv/bin/python -m ingest.titanic
 
-# NTSB reports: keeps only Factual Information + Appendixes
+# Full NTSB dockets: docket index -> concurrent ntsb.box.com downloads
+# (final and preliminary Board conclusion reports are skipped for blinding)
+# indexes: web.ntsb.gov/Docket/?ntsbnumber=DCA09MA026 (Flight 1549)
+#          web.ntsb.gov/Docket/?ntsbnumber=DCA24MM031 (Key Bridge)
+.venv/bin/python -m ingest.ntsb_docket --case all
+.venv/bin/python -m ingest.ntsb_docket --case flight1549
+.venv/bin/python -m ingest.ntsb_docket --case keybridge
+
+# Anchor and blind the downloaded docket folders
+.venv/bin/python -m ingest.folder data/raw/flight1549_docket \
+  --case-id flight1549_full --out-dir data/blinded
+.venv/bin/python -m ingest.folder data/raw/keybridge_docket \
+  --case-id keybridge_full --out-dir data/blinded
+
+# Single NTSB report (Factual Information + Appendixes only), if needed
 .venv/bin/python -m ingest.ntsb --report all          # flight1549 + keybridge
 .venv/bin/python -m ingest.ntsb --report flight1549   # one report
 
@@ -113,7 +151,13 @@ exact line range or PDF page.
 Output: `data/blinded/<case>.txt` plus `data/blinded/<case>_manifest.json`
 (document/chunk/char/token totals, source hashes and the blinding policy).
 Use `--ext .txt,.pdf` to restrict file types, `--no-recursive` for a flat
-folder, or `--max-tokens` to change the chunk size.
+folder, or `--max-tokens` to change the chunk size. `ingest/ntsb_docket.py`
+scrapes the embedded `ssrDocketData` JSON from
+`web.ntsb.gov/Docket/?ntsbnumber=...`, then downloads eligible PDFs/CSVs
+concurrently from `ntsb.box.com` (skipping Board conclusion reports). For the
+Key Bridge docket, `summarize_vdr_csv()` distils a VDR CSV into the 536-line
+1-second summary (`151_VDR_0122_0131_summary.txt`, 01:22:00-01:31:00) that is
+ingested with the PDFs.
 
 ## 2 · Engine - reconstruct, verify, judge
 
@@ -138,6 +182,17 @@ folder, or `--max-tokens` to change the chunk size.
   --out examples/mycase.snap.json
 ```
 
+Reproduce a shipped case end to end (Titanic shown):
+
+```bash
+.venv/bin/python -m engine.compile_scene data/blinded/titanic.txt \
+  --case-id titanic --out examples/titanic.scene.json
+.venv/bin/python engine/verify_citations.py examples/titanic.scene.json \
+  --corpus data/blinded/titanic.txt --json-out examples/titanic.verify.json
+.venv/bin/python -m engine.snap_score examples/titanic.scene.json \
+  --verify examples/titanic.verify.json --out examples/titanic.snap.json
+```
+
 `compile_scene` refuses oversized inputs only when you pass
 `--max-input-tokens` / `--max-input-chars`; otherwise the whole record goes in
 one message. `verify_citations` exits non-zero with `--min-rate 0.9` or
@@ -153,8 +208,22 @@ npm run build    # typecheck + production build
 ```
 
 The viewer auto-discovers every `examples/*.scene.json` and pairs it with its
-`*.verify.json`. Use **Load Local .scene.json** (or drag a file onto the map)
+`*.verify.json`. Use **Load Local .scene.json** (or drag a file onto the stage)
 for a case that is not in `examples/`.
+
+Two views:
+
+- **Forensic Cutaway** - the default when a scene carries `forensic_replay`
+  (`web/src/components/ForensicStageView.tsx`, with `ForensicTab.tsx` for the
+  inspector). Dual-stage: a top-down close-up encounter view over a
+  longitudinal side-elevation cross-section, with compartment flooding (click a
+  compartment to inspect it), lights-out states, hull breakup and stern
+  rotation, funnel falls, bridge-span collapse and the A320 glide/ditching
+  profile. A **Primary / Compare** switch overlays a competing account as a
+  dashed cyan hull.
+- **Tactical Radar Map** - the plan-view map scaled to `map_bounds`, with
+  landmarks, entities, narrative tracks, sightlines, contradictions and
+  per-citation verification.
 
 ## 4 · Remotion - render an MP4 exhibit
 
@@ -171,6 +240,14 @@ node scripts/render_case.mjs \
 # Preview compositions in Remotion Studio
 npm run dev
 ```
+
+When the scene carries `forensic_replay`, the reconstruction act renders the
+same Dual-Stage Forensic Cutaway as the web viewer
+(`remotion/src/components/ForensicStage.tsx`: top-down encounter,
+side-elevation cross-section, regional radar, live telemetry, competing-accounts
+card and cinema ticker); otherwise it falls back to the tactical map. The three
+shipped exhibits - `out/titanic.mp4`, `out/flight1549.mp4` and
+`out/keybridge.mp4` - are 1920x1080, 30 fps, 38 seconds.
 
 Useful flags: `--still 620` for a single PNG, `--frames 0-119` for the title
 card only, `--scale 0.5` for a quick draft, `--browser <path>` on hosts without
@@ -192,21 +269,23 @@ cd web && npm run dev
 ## What is in the box
 
 ```
-ingest/      source documents -> anchored blinded corpus + manifest
-engine/      SceneGraph schema · single-pass compiler · citation verifier · Snap judge
+ingest/      source documents -> anchored blinded corpus + manifest; ntsb_docket.py for full NTSB dockets
+engine/      SceneGraph schema (incl. forensic_replay) · single-pass compiler · citation verifier · Snap judge
 examples/    SceneGraphs, verify reports and Snap scores for the three cases
 benchmarks/  GROUND_TRUTH_COMPARISON.md - blinded reconstructions vs. published ground truth
-web/         interactive React/Vite viewer (map, timeline, contradictions, citations)
-remotion/    Remotion MP4 exhibit renderer
-data/raw/    source PDFs and cached inquiry HTML (git-ignored)
+web/         interactive React/Vite viewer: Dual-Stage Forensic Cutaway + Tactical Radar Map
+remotion/    Remotion 1080p MP4 exhibit renderer (ForensicStage)
+out/         rendered 1080p MP4 exhibits and still frames
+data/raw/    source dockets, PDFs and cached inquiry HTML (git-ignored)
 data/blinded/ anchored corpora + manifests (git-ignored; regenerate with ingest/)
 ```
 
 ## Blinding
 
-The reconstruction never sees the answer. NTSB inputs keep only
-**Factual Information** and **Appendixes** - the Analysis, Conclusions,
-probable cause, recommendations and Board Member Statement are stripped by PDF
-outline. Titanic inputs keep only contemporaneous witness-day testimony - the
-final reports and rulings are excluded. The model reconstructs from raw
-evidence; the published ground truth is used only to evaluate it afterwards.
+The reconstruction never sees the answer. Full NTSB dockets keep every factual
+group report, exhibit and telemetry file, but final and preliminary Board
+conclusion reports, probable-cause statements and investigative updates are
+skipped at download time by `ingest/ntsb_docket.py`. Titanic inputs keep only
+the contemporaneous witness-day record - the final reports and rulings are
+excluded. The model reconstructs from raw evidence; the published ground truth
+is used only to evaluate it afterwards.

@@ -2,164 +2,57 @@
   "schema_version": "1.0",
   "case_meta": {
     "case_id": "flight1549",
-    "title": "US Airways flight 1549 bird strike and Hudson River ditching",
-    "source_corpus": "data/blinded/flight1549.txt",
+    "title": "US Airways Flight 1549 (Airbus A320-214, N106US) - bird ingestion into both engines and emergency water landing, Hudson River, New York",
+    "source_corpus": "data/blinded/flight1549_full.txt",
     "case_type": "aviation",
     "accident_date": "2009-01-15",
-    "location": "Hudson River near Weehawken, New Jersey",
-    "jurisdiction": "National Transportation Safety Board",
+    "location": "Hudson River, Weehawken, New Jersey",
+    "jurisdiction": "United States - National Transportation Safety Board (DCA09MA026)",
     "compiled_by": "SubQ Savant",
     "model": null,
     "generated_at": null,
     "source_documents": [
-      "NTSB-AAR-1003"
+      "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "007_Operations_Human_Performance_2B_-_Attachment_1_Interviews_with_Flight_Crew.pdf",
+      "011_Operations_Human_Performance_2F_-_Attachment_5_Interviews_in_New_York.pdf",
+      "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+      "052_Survival_Factors_6G_-_Attachment_6_-_Airbus_Document_Getting_to_Grips_with_Cabin_Safet.pdf",
+      "068_Survival_Factors_6_-_Emergency_Response_Factual_Report_of_Group_Chairman_1_photo_inclu.pdf",
+      "082_Structres_7H_-_A320_Ditchimg_Requirements_Airbus_Substantiation_and_a_Comparative_Asse.pdf",
+      "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+      "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "102_Wildlife_Factors_16A_-_Factual_Report_of_Group_Chairman.pdf",
+      "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+      "111_Transcript_-_Public_Hearing_Day_2_06_10_09.pdf"
     ],
-    "notes": "Local coordinates are a schematic reconstruction in meters from the supplied corpus only; origin is the runway 4 departure area at LGA, +x east and +y north."
+    "notes": "Reconstruction of the 15 January 2009 event: takeoff from LGA runway 4, bird ingestion at about 2,750 ft during initial climb, near-simultaneous thrust loss on both CFM56-5B engines, left turn down the Hudson, and a water landing at about 125 kt with roughly 13 ft/s sink rate. Positions are a local planar approximation (meters) anchored on the LGA runway 4 threshold; they are derived from the published radar/correlation data and the geographic coordinates in the corpus, not from a surveyed geodetic fit."
   },
   "map_bounds": {
-    "min_x": -25000.0,
-    "max_x": 7200.0,
-    "min_y": -10000.0,
-    "max_y": 15000.0,
+    "min_x": -18000.0,
+    "max_x": 2000.0,
+    "min_y": -3000.0,
+    "max_y": 10000.0,
     "units": "meters",
-    "origin_description": "Runway 4 departure end at LaGuardia Airport; +x east, +y north, local schematic meters.",
+    "origin_description": "LaGuardia Airport runway 4 threshold; x is east, y is north (meters). The bird-strike point is about 4.3-5 miles north of the origin and the touchdown point about 6.5 miles west-southwest.",
     "north_axis_deg": 0.0
   },
   "landmarks": [
     {
-      "id": "lga_airport",
-      "name": "LaGuardia Airport (LGA)",
+      "id": "lm_lga",
+      "name": "LaGuardia Airport (LGA), New York",
       "kind": "airport",
       "x": 0.0,
       "y": 0.0,
-      "z": null,
-      "uncertainty_m": 500.0,
-      "description": "Departure airport and local origin.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.42",
-          "verbatim_quote": "8 miles from midtown Manhattan and is at sea level.",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "lga_runway_4",
-      "name": "LGA runway 4",
-      "kind": "runway",
-      "x": 0.0,
-      "y": 0.0,
-      "z": null,
+      "z": 6.0,
       "uncertainty_m": 200.0,
-      "description": "Takeoff runway used by flight 1549.",
+      "description": "Departure airport; runway 4 was in use. Airport elevation about 21 ft.",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.18",
-          "verbatim_quote": "cleared the flight for takeoff from runway 4",
-          "source_kind": "cvr",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "lga_runway_22_approach_end",
-      "name": "Approach end of LGA runway 22",
-      "kind": "runway",
-      "x": -2000.0,
-      "y": -1000.0,
-      "z": null,
-      "uncertainty_m": 1000.0,
-      "description": "Reference point used by the FDR data for the bird-encounter distance.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.19",
-          "verbatim_quote": "approach end of runway 22 at LGA",
-          "source_kind": "telemetry",
-          "witness": "FDR",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "lga_runway_31",
-      "name": "LGA runway 31",
-      "kind": "runway",
-      "x": 1000.0,
-      "y": -1500.0,
-      "z": null,
-      "uncertainty_m": 1000.0,
-      "description": "Runway offered to the flight during the return attempt.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.20",
-          "verbatim_quote": "runway three one",
-          "source_kind": "atc",
-          "witness": "LGA departure controller",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "teb_airport",
-      "name": "Teterboro Airport (TEB)",
-      "kind": "airport",
-      "x": -16000.0,
-      "y": 8000.0,
-      "z": null,
-      "uncertainty_m": 2000.0,
-      "description": "Alternate airport considered after the dual engine loss.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.20",
-          "verbatim_quote": "off your right side is Teterboro Airport [TEB]",
-          "source_kind": "atc",
-          "witness": "LGA departure controller",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "ewr_airport",
-      "name": "Newark Liberty International Airport (EWR)",
-      "kind": "airport",
-      "x": -18000.0,
-      "y": -2000.0,
-      "z": null,
-      "uncertainty_m": 2000.0,
-      "description": "Airport mentioned by ATC as another landing option.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.201",
-          "verbatim_quote": "runway uh two nine available at Newark",
-          "source_kind": "atc",
-          "witness": "LGA departure controller",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "hudson_river",
-      "name": "Hudson River",
-      "kind": "channel",
-      "x": -13000.0,
-      "y": 4000.0,
-      "z": null,
-      "uncertainty_m": 3000.0,
-      "description": "Water area used for the ditching.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.18",
-          "verbatim_quote": "ditched on the Hudson River",
+          "doc_id": "102_Wildlife_Factors_16A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.4",
+          "verbatim_quote": "LaGuardia Airport (Figure 1) is located on approximately 680 acres in Flushing, NY, on the East River, adjacent to both Flushing Bay and Bowery Bay.",
           "source_kind": "official_report",
           "witness": null,
           "note": null
@@ -167,19 +60,79 @@
       ]
     },
     {
-      "id": "port_imperial_terminal",
-      "name": "NY WW Port Imperial Ferry Terminal",
+      "id": "lm_teb",
+      "name": "Teterboro Airport (TEB), New Jersey",
+      "kind": "airport",
+      "x": -15900.0,
+      "y": 8100.0,
+      "z": 3.0,
+      "uncertainty_m": 800.0,
+      "description": "Considered diversion airport to the right of the flight path; rejected by the crew as unreachable.",
+      "evidence": [
+        {
+          "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.5",
+          "verbatim_quote": "Teterboro Airport was off to their right side",
+          "source_kind": "atc",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "lm_gw_bridge",
+      "name": "George Washington Bridge",
+      "kind": "bridge",
+      "x": -6800.0,
+      "y": 8300.0,
+      "z": 65.0,
+      "uncertainty_m": 500.0,
+      "description": "Visual landmark crossed during the descent; the airplane passed over it at roughly 800-900 ft.",
+      "evidence": [
+        {
+          "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.14",
+          "verbatim_quote": "passing the George Washington (GW) Bridge",
+          "source_kind": "atc",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "lm_intrepid",
+      "name": "USS Intrepid / Pier 86 area",
       "kind": "pier",
-      "x": -13500.0,
-      "y": 3500.0,
-      "z": null,
-      "uncertainty_m": 1500.0,
-      "description": "Central triage site and ferry terminal near the ditching location.",
+      "x": -10800.0,
+      "y": -1400.0,
+      "z": 3.0,
+      "uncertainty_m": 500.0,
+      "description": "Mooring area of the aircraft after the landing; a reference for the touchdown zone on the Hudson.",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.62",
-          "verbatim_quote": "Port Imperial Ferry",
+          "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.49",
+          "verbatim_quote": "He looked outside and saw the USS Intrepid and then knew exactly where they were.",
+          "source_kind": "witness_testimony",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "lm_hudson_touchdown",
+      "name": "Hudson River - touchdown area",
+      "kind": "channel",
+      "x": -10400.0,
+      "y": -650.0,
+      "z": 0.0,
+      "uncertainty_m": 300.0,
+      "description": "Water landing area off Weehawken / Manhattan west side.",
+      "evidence": [
+        {
+          "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "Location: Hudson River, New York, New York",
           "source_kind": "official_report",
           "witness": null,
           "note": null
@@ -187,19 +140,19 @@
       ]
     },
     {
-      "id": "central_park_asos",
-      "name": "Central Park ASOS",
-      "kind": "other",
-      "x": -10425.0,
-      "y": 4000.0,
-      "z": null,
+      "id": "lm_hudson_mid",
+      "name": "Hudson River channel (mid-descent)",
+      "kind": "channel",
+      "x": -7500.0,
+      "y": 3000.0,
+      "z": 0.0,
       "uncertainty_m": 1000.0,
-      "description": "Closest automated surface observing system to the accident site.",
+      "description": "River corridor flown during the glide after the left turn.",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.41",
-          "verbatim_quote": "about 1.6 miles east of the accident site in Central Park",
+          "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+          "loc": "p.13",
+          "verbatim_quote": "The distance from the point of impact with the birds to the point of touchdown in the Hudson River was about 8.5 miles.",
           "source_kind": "official_report",
           "witness": null,
           "note": null
@@ -209,22 +162,22 @@
   ],
   "entities": [
     {
-      "id": "aircraft_us1549",
-      "name": "US Airways flight 1549",
+      "id": "acft_n106us",
+      "name": "Airbus A320-214 N106US (US Airways 1549, 'Cactus 1549')",
       "kind": "aircraft",
       "role": "accident airplane",
-      "description": "Airbus A320-214, registration N106US, ditched on the Hudson River after bird ingestion and loss of thrust in both engines.",
-      "length_m": null,
-      "width_m": null,
-      "height_m": null,
+      "description": "Twin CFM56-5B4/P powered narrow-body; extended-overwater equipped although the flight was not an EOW flight.",
+      "length_m": 37.57,
+      "width_m": 34.1,
+      "height_m": 11.76,
       "initial_x": 0.0,
       "initial_y": 0.0,
-      "color": null,
+      "color": "#C8C8C8",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.18",
-          "verbatim_quote": "Airbus Industrie A320-214, N106US",
+          "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "Airbus A320-214, Registration Number: N106US, Serial #: 1044",
           "source_kind": "official_report",
           "witness": null,
           "note": null
@@ -232,46 +185,23 @@
       ]
     },
     {
-      "id": "canada_geese_flock",
-      "name": "Canada goose flock",
+      "id": "flock_canada_geese",
+      "name": "Flock of Canada geese (Branta canadensis)",
       "kind": "wildlife",
-      "role": "bird flock struck during climb",
-      "description": "Canada goose remains were identified from engine and airframe samples.",
+      "role": "bird flock encountered in the climb",
+      "description": "Migratory Canada geese; remains identified from both engines.",
       "length_m": null,
       "width_m": null,
       "height_m": null,
-      "initial_x": 5000.0,
-      "initial_y": 6000.0,
-      "color": null,
+      "initial_x": 500.0,
+      "initial_y": 7900.0,
+      "color": "#303030",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.66",
-          "verbatim_quote": "Canada goose (Branta canadensis)",
+          "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+          "loc": "p.6",
+          "verbatim_quote": "The bird remains and feathers were identified as being from the species Branta canadensis, or as commonly referred to as a Canada goose.",
           "source_kind": "physical_evidence",
-          "witness": "Smithsonian Feather Identification Laboratory",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "helicopter_n461sa",
-      "name": "AS350 helicopter N461SA",
-      "kind": "aircraft",
-      "role": "air-tour helicopter near the Hudson River",
-      "description": "One of two AS350 helicopters operating nearby when the airplane passed close above it.",
-      "length_m": null,
-      "width_m": null,
-      "height_m": null,
-      "initial_x": -12000.0,
-      "initial_y": 4500.0,
-      "color": null,
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.45",
-          "verbatim_quote": "two AS350 helicopters (N152TA and N461SA)",
-          "source_kind": "official_report",
           "witness": null,
           "note": null
         }
@@ -279,386 +209,591 @@
     },
     {
       "id": "ferry_thomas_jefferson",
-      "name": "Thomas Jefferson ferry",
+      "name": "NY Waterway ferry Thomas Jefferson",
       "kind": "vessel",
-      "role": "NY Waterway rescue ferry",
-      "description": "One of the NY Waterway ferries that responded and recovered occupants.",
+      "role": "first rescue vessel on scene",
+      "description": null,
       "length_m": null,
       "width_m": null,
       "height_m": null,
-      "initial_x": -13000.0,
-      "initial_y": 3000.0,
-      "color": null,
+      "initial_x": -10300.0,
+      "initial_y": -700.0,
+      "color": "#1E4FA0",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.63",
-          "verbatim_quote": "Thomas Jefferson, NY WW Ferry",
+          "doc_id": "068_Survival_Factors_6_-_Emergency_Response_Factual_Report_of_Group_Chairman_1_photo_inclu.pdf",
+          "loc": "p.6",
+          "verbatim_quote": "The Thomas Jefferson was the first vessel to arrive on scene.",
           "source_kind": "official_report",
           "witness": null,
           "note": null
         }
       ]
+    },
+    {
+      "id": "ferry_moira_smith",
+      "name": "NY Waterway ferry Moira Smith",
+      "kind": "vessel",
+      "role": "rescue vessel at the left wing",
+      "description": null,
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "initial_x": -9800.0,
+      "initial_y": 200.0,
+      "color": "#1E4FA0",
+      "evidence": []
     }
   ],
   "timeline_events": [
     {
       "id": "ev_takeoff",
-      "time": "1524:54",
+      "time": "15:25:04",
       "time_seconds": 0.0,
       "kind": "other",
-      "entity_id": "aircraft_us1549",
-      "landmark_id": "lga_runway_4",
+      "entity_id": "acft_n106us",
+      "landmark_id": "lm_lga",
       "x": 0.0,
       "y": 0.0,
-      "z": 0.0,
+      "z": 6.0,
       "heading_deg": 40.0,
       "tilt_deg": 0.0,
-      "speed_mps": 0.0,
-      "description": "Takeoff clearance from runway 4; thrust levers advanced at 1524:57.",
+      "speed_mps": 77.0,
+      "description": "Takeoff roll begins on runway 4; First Officer is pilot flying.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
           "loc": "p.18",
-          "verbatim_quote": "cleared the flight for takeoff from runway 4",
-          "source_kind": "cvr",
+          "verbatim_quote": "The airplane started its takeoff roll from runway 4 at about 15:25:04, lifting off about 36 seconds later.",
+          "source_kind": "telemetry",
           "witness": null,
           "note": null
         },
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.64",
-          "verbatim_quote": "At 1524:57, both thrust levers were advanced",
-          "source_kind": "telemetry",
-          "witness": "FDR",
+          "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.35",
+          "verbatim_quote": "Cactus fifteen forty nine runway four clear for takeoff.",
+          "source_kind": "cvr",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
-      "id": "ev_bird_impact",
-      "time": "1527:11",
-      "time_seconds": 137.0,
-      "kind": "impact",
-      "entity_id": "aircraft_us1549",
-      "landmark_id": null,
-      "x": 5000.0,
-      "y": 6000.0,
-      "z": 859.0,
+      "id": "ev_liftoff",
+      "time": "15:25:40",
+      "time_seconds": 36.0,
+      "kind": "climb",
+      "entity_id": "acft_n106us",
+      "landmark_id": "lm_lga",
+      "x": 130.0,
+      "y": 380.0,
+      "z": 18.0,
       "heading_deg": 40.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 85.0,
-      "description": "Bird encounter at 2,818 feet agl; CVR recorded thumps and shuddering.",
+      "tilt_deg": 15.0,
+      "speed_mps": 78.0,
+      "description": "Rotation and liftoff; positive rate, gear up.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.19",
-          "verbatim_quote": "2,818 feet above ground level (agl)",
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.18",
+          "verbatim_quote": "lifting off about 36 seconds later.",
           "source_kind": "telemetry",
-          "witness": "FDR",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_initial_climb",
+      "time": "15:26:00",
+      "time_seconds": 56.0,
+      "kind": "climb",
+      "entity_id": "acft_n106us",
+      "landmark_id": null,
+      "x": 300.0,
+      "y": 2100.0,
+      "z": 305.0,
+      "heading_deg": 0.0,
+      "tilt_deg": 12.0,
+      "speed_mps": 85.0,
+      "description": "Climbing on heading 360; departure control clears the flight to 15,000 ft.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+          "loc": "p.6",
+          "verbatim_quote": "The accident flight was cleared by air traffic control (ATC) for takeoff on runway 4 and instructed to fly heading 360 after departure and climb to 5,000 feet.",
+          "source_kind": "official_report",
+          "witness": null,
           "note": null
         },
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.186",
-          "verbatim_quote": "birds.",
+          "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.37",
+          "verbatim_quote": "Cactus fifteen forty nine New York departure radar contact, climb and maintain one five thousand.",
           "source_kind": "cvr",
-          "witness": "Captain",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_flaps_up",
+      "time": "15:26:52",
+      "time_seconds": 108.0,
+      "kind": "other",
+      "entity_id": "acft_n106us",
+      "landmark_id": null,
+      "x": 450.0,
+      "y": 4200.0,
+      "z": 610.0,
+      "heading_deg": 0.0,
+      "tilt_deg": 8.0,
+      "speed_mps": 95.0,
+      "description": "Flaps retracted; airplane clean and the after-takeoff checklist is completed.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.37",
+          "verbatim_quote": "flaps up please, after takeoff checklist.",
+          "source_kind": "cvr",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.18",
+          "verbatim_quote": "as the airplane was climbing through 2500 ft, the flaps were retracted",
+          "source_kind": "telemetry",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_bird_sighting",
+      "time": "15:27:10",
+      "time_seconds": 126.0,
+      "kind": "near_miss",
+      "entity_id": "flock_canada_geese",
+      "landmark_id": null,
+      "x": 500.0,
+      "y": 7700.0,
+      "z": 833.0,
+      "heading_deg": 355.0,
+      "tilt_deg": 8.0,
+      "speed_mps": 112.0,
+      "description": "First Officer sees a line of evenly spaced birds; the Captain looks up and the birds fill his windscreen.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "007_Operations_Human_Performance_2B_-_Attachment_1_Interviews_with_Flight_Crew.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "Between 3,000 to 5,000 feet he looked out and saw a line of birds, a line perfectly spaced.",
+          "source_kind": "witness_testimony",
+          "witness": "First Officer Jeffrey Skiles",
+          "note": null
+        },
+        {
+          "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+          "loc": "p.6",
+          "verbatim_quote": "The captain stated that he looked up and saw birds that filled his field of view.",
+          "source_kind": "witness_testimony",
+          "witness": "Captain Chesley Sullenberger",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_bird_strike",
+      "time": "15:27:11",
+      "time_seconds": 127.0,
+      "kind": "impact",
+      "entity_id": "flock_canada_geese",
+      "landmark_id": null,
+      "x": 500.0,
+      "y": 7900.0,
+      "z": 838.0,
+      "heading_deg": 355.0,
+      "tilt_deg": 8.0,
+      "speed_mps": 113.0,
+      "description": "Multiple bird ingestions; CVR records thumps and shuddering at 15:27:11.4.",
+      "sightlines": [
+        {
+          "id": "sl_strike_flock",
+          "target_entity_id": "flock_canada_geese",
+          "target_landmark_id": null,
+          "target_x": null,
+          "target_y": null,
+          "bearing_deg": 5.0,
+          "elevation_deg": 0.0,
+          "range_m": 120.0,
+          "blocked": false,
+          "blocked_by": null,
+          "description": "Flock ahead and slightly right of the flight path at the moment of ingestion.",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        {
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.18",
+          "verbatim_quote": "At 15:27:11.4, as the airplane was climbing through 2750 ft, and crossing a line of primary returns detected by the EWR ASR-9, the CVR recorded the “sound of thump/thud(s) followed by [a] shuddering sound.”",
+          "source_kind": "telemetry",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+          "loc": "p.23",
+          "verbatim_quote": "About 1 minute and 37 seconds later (15:27:11) both engines’ spools (N1 and N2) started to decay, consistent with the ingestion of birds.",
+          "source_kind": "telemetry",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+          "loc": "p.17",
+          "verbatim_quote": "The birds struck the aircraft at an altitude of about 2700 feet.",
+          "source_kind": "official_report",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
       "id": "ev_engine_rollback",
-      "time": "1527:15",
-      "time_seconds": 141.0,
+      "time": "15:27:15",
+      "time_seconds": 131.0,
       "kind": "engine_failure",
-      "entity_id": "aircraft_us1549",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
-      "x": 5200.0,
-      "y": 6200.0,
-      "z": 860.0,
-      "heading_deg": 40.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 84.0,
-      "description": "Both engines began rolling back after the bird encounter.",
+      "x": 480.0,
+      "y": 7850.0,
+      "z": 835.0,
+      "heading_deg": 350.0,
+      "tilt_deg": 2.0,
+      "speed_mps": 108.0,
+      "description": "Both engines roll back (N1: ENG1 82%->36%, ENG2 82%->16%); immediate and dramatic loss of thrust.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.19",
-          "verbatim_quote": "speeds started to decelerate",
-          "source_kind": "telemetry",
-          "witness": "FDR",
+          "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.38",
+          "verbatim_quote": "we got one rol- both of 'em rolling back.",
+          "source_kind": "cvr",
+          "witness": null,
           "note": null
         },
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.187",
-          "verbatim_quote": "we got one rol- both of 'em rolling back.",
-          "source_kind": "cvr",
-          "witness": "Captain",
+          "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+          "loc": "p.6",
+          "verbatim_quote": "After the bird ingestion, both engines exhibited a decrease in fuel flow and rotor speeds while the exhaust gas temperature (EGT) increased toward redline levels.",
+          "source_kind": "telemetry",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+          "loc": "p.6",
+          "verbatim_quote": "The crew stated that there was an immediate loss of thrust in both engines.",
+          "source_kind": "witness_testimony",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
-      "id": "ev_captain_takes_control",
-      "time": "1527:23",
-      "time_seconds": 149.0,
+      "id": "ev_captain_control",
+      "time": "15:27:23",
+      "time_seconds": 139.0,
       "kind": "other",
-      "entity_id": "aircraft_us1549",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
-      "x": 5400.0,
-      "y": 6400.0,
-      "z": 870.0,
-      "heading_deg": 40.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 84.0,
-      "description": "Captain took control of the airplane.",
+      "x": 450.0,
+      "y": 7750.0,
+      "z": 825.0,
+      "heading_deg": 345.0,
+      "tilt_deg": -2.0,
+      "speed_mps": 105.0,
+      "description": "Captain takes control ('my aircraft'); ignition on and APU start initiated.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.187",
+          "doc_id": "007_Operations_Human_Performance_2B_-_Attachment_1_Interviews_with_Flight_Crew.pdf",
+          "loc": "p.12",
+          "verbatim_quote": "He said “my aircraft” and assumed pilot flying duties.",
+          "source_kind": "witness_testimony",
+          "witness": "Captain Chesley Sullenberger",
+          "note": null
+        },
+        {
+          "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.39",
           "verbatim_quote": "my aircraft.",
           "source_kind": "cvr",
-          "witness": "Captain",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
-      "id": "ev_peak_altitude",
-      "time": "1527:30",
-      "time_seconds": 156.0,
-      "kind": "climb",
-      "entity_id": "aircraft_us1549",
+      "id": "ev_altitude_peak",
+      "time": "15:27:30",
+      "time_seconds": 146.0,
+      "kind": "level_flight",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
-      "x": 6000.0,
-      "y": 7000.0,
-      "z": 932.0,
-      "heading_deg": 40.0,
+      "x": 300.0,
+      "y": 7200.0,
+      "z": 933.0,
+      "heading_deg": 320.0,
       "tilt_deg": 0.0,
       "speed_mps": 95.0,
-      "description": "Highest altitude reached, about 3,060 feet, at about 185 KCAS.",
+      "description": "Altitude peaks at about 3,060 ft and 185 KCAS, then descent begins.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.64",
-          "verbatim_quote": "highest altitude of about 3,060 feet",
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.18",
+          "verbatim_quote": "Following the bird strike, the airplane’s altitude continued to increase while the airspeed decayed, until 15:27:30, when the altitude peaked at about 3060 ft, at an airspeed of about 185 KCAS.",
           "source_kind": "telemetry",
-          "witness": "FDR",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
       "id": "ev_mayday",
-      "time": "1527:33",
-      "time_seconds": 159.0,
+      "time": "15:27:33",
+      "time_seconds": 149.0,
       "kind": "mayday",
-      "entity_id": "aircraft_us1549",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
-      "x": 5600.0,
-      "y": 6600.0,
-      "z": 900.0,
-      "heading_deg": 40.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 82.0,
-      "description": "Captain declared mayday and reported loss of thrust in both engines.",
+      "x": 400.0,
+      "y": 7450.0,
+      "z": 800.0,
+      "heading_deg": 330.0,
+      "tilt_deg": -3.0,
+      "speed_mps": 100.0,
+      "description": "Mayday transmitted (partly blocked); ATC stops departures and offers LGA.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.189",
-          "verbatim_quote": "mayday mayday mayday.",
-          "source_kind": "cvr",
-          "witness": "Captain",
+          "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.4",
+          "verbatim_quote": "At 1527:32, the departure controller instructed the flight to turn left heading 270.",
+          "source_kind": "atc",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
-      "id": "ev_left_turn_220",
-      "time": "1527:46",
-      "time_seconds": 172.0,
+      "id": "ev_turn_left",
+      "time": "15:27:42",
+      "time_seconds": 158.0,
       "kind": "turn",
-      "entity_id": "aircraft_us1549",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
-      "x": 5500.0,
-      "y": 6500.0,
-      "z": 850.0,
-      "heading_deg": 220.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 84.0,
-      "description": "ATC instruction to turn left heading 220 was acknowledged.",
+      "x": 200.0,
+      "y": 7000.0,
+      "z": 780.0,
+      "heading_deg": 280.0,
+      "tilt_deg": -4.0,
+      "speed_mps": 98.0,
+      "description": "Left turn flown; controller instructs left heading 220.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.190",
-          "verbatim_quote": "two two zero.",
-          "source_kind": "cvr",
-          "witness": "Captain",
+          "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.4",
+          "verbatim_quote": "The radar controller confirmed the flight was returning to LaGuardia Airport and instructed the flight to turn left heading 220.",
+          "source_kind": "atc",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
-      "id": "ev_unable_runway",
-      "time": "1528:10",
-      "time_seconds": 196.0,
+      "id": "ev_hudson_statement",
+      "time": "15:28:10",
+      "time_seconds": 186.0,
       "kind": "descent",
-      "entity_id": "aircraft_us1549",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
-      "x": 4000.0,
-      "y": 5000.0,
-      "z": 500.0,
-      "heading_deg": 220.0,
+      "x": -1500.0,
+      "y": 4800.0,
+      "z": 503.0,
+      "heading_deg": 230.0,
       "tilt_deg": -5.0,
-      "speed_mps": 108.0,
-      "description": "Captain replied unable and said the flight might end up in the Hudson.",
+      "speed_mps": 105.0,
+      "description": "Crew tells ATC they may end up in the Hudson.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.191",
-          "verbatim_quote": "we're unable. we may end up in the Hudson.",
-          "source_kind": "cvr",
-          "witness": "Captain",
+          "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.4",
+          "verbatim_quote": "We’re unable, we may end up in the Hudson [River].",
+          "source_kind": "atc",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
       "id": "ev_teterboro_request",
-      "time": "1529:03",
-      "time_seconds": 249.0,
-      "kind": "turn",
-      "entity_id": "aircraft_us1549",
-      "landmark_id": "teb_airport",
-      "x": -2000.0,
-      "y": 3000.0,
-      "z": 400.0,
-      "heading_deg": 220.0,
-      "tilt_deg": -4.0,
-      "speed_mps": 95.0,
-      "description": "Captain accepted ATC suggestion to try Teterboro.",
+      "time": "15:28:55",
+      "time_seconds": 231.0,
+      "kind": "other",
+      "entity_id": "acft_n106us",
+      "landmark_id": "lm_teb",
+      "x": -4000.0,
+      "y": 3600.0,
+      "z": 330.0,
+      "heading_deg": 225.0,
+      "tilt_deg": -5.0,
+      "speed_mps": 100.0,
+      "description": "Crew asks about Teterboro; subsequently reports they cannot make it.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.194",
-          "verbatim_quote": "you wanna try and go to Teterboro?",
+          "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.5",
+          "verbatim_quote": "I am not sure if we can make any runway.",
           "source_kind": "atc",
-          "witness": "LGA departure controller",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.5",
+          "verbatim_quote": "We’re gonna be in the Hudson [River]",
+          "source_kind": "atc",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
       "id": "ev_brace_call",
-      "time": "1529:11",
-      "time_seconds": 257.0,
-      "kind": "other",
-      "entity_id": "aircraft_us1549",
+      "time": "15:29:11",
+      "time_seconds": 247.0,
+      "kind": "descent",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
       "x": -6000.0,
-      "y": 3500.0,
-      "z": 300.0,
-      "heading_deg": 220.0,
+      "y": 2800.0,
+      "z": 275.0,
+      "heading_deg": 215.0,
       "tilt_deg": -3.0,
-      "speed_mps": 92.0,
-      "description": "Captain made the brace-for-impact PA.",
+      "speed_mps": 95.0,
+      "description": "Captain makes the PA 'brace for impact' call; cabin crew begin brace commands.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.195",
+          "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.43",
           "verbatim_quote": "this is the Captain brace for impact.",
           "source_kind": "cvr",
-          "witness": "Captain",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
-      "id": "ev_right_turn_280",
-      "time": "1529:21",
-      "time_seconds": 267.0,
-      "kind": "turn",
-      "entity_id": "aircraft_us1549",
+      "id": "ev_flaps_two",
+      "time": "15:29:49",
+      "time_seconds": 285.0,
+      "kind": "descent",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
-      "x": -7000.0,
-      "y": 3800.0,
-      "z": 260.0,
-      "heading_deg": 280.0,
-      "tilt_deg": -3.0,
-      "speed_mps": 90.0,
-      "description": "ATC instructed a right turn to 280 while offering Teterboro runway 1.",
+      "x": -8000.0,
+      "y": 1400.0,
+      "z": 82.0,
+      "heading_deg": 212.0,
+      "tilt_deg": 2.0,
+      "speed_mps": 92.0,
+      "description": "Flap handle moved to configuration 2 at about 270 ft; speed decays toward 125 kt.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.195",
-          "verbatim_quote": "turn right two eight zero",
-          "source_kind": "atc",
-          "witness": "LGA departure controller",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "ev_ditching",
-      "time": "1530:43",
-      "time_seconds": 349.0,
-      "kind": "ditching",
-      "entity_id": "aircraft_us1549",
-      "landmark_id": "hudson_river",
-      "x": -13000.0,
-      "y": 4000.0,
-      "z": 0.0,
-      "heading_deg": 280.0,
-      "tilt_deg": 9.5,
-      "speed_mps": 64.3,
-      "description": "Airplane touched down on the Hudson River at 125 KCAS with pitch 9.5 degrees.",
-      "sightlines": [],
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.65",
-          "verbatim_quote": "125 KCAS with a pitch angle of 9.5°",
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.19",
+          "verbatim_quote": "At 15:29:49, as the airplane was descending through 270 ft, the flap handle was moved to conf2.",
           "source_kind": "telemetry",
-          "witness": "FDR",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.19",
+          "verbatim_quote": "Following the flap deployment at 15:29:49, and during the final descent to the water, the airspeed decayed from about 194 KCAS to 125 KCAS at touchdown.",
+          "source_kind": "telemetry",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
-      "id": "ev_evacuation",
-      "time": "1530:58",
-      "time_seconds": 364.0,
-      "kind": "evacuation",
-      "entity_id": "aircraft_us1549",
+      "id": "ev_brief_climb_360ft",
+      "time": "15:30:16",
+      "time_seconds": 312.0,
+      "kind": "climb",
+      "entity_id": "acft_n106us",
       "landmark_id": null,
-      "x": -13000.0,
-      "y": 4000.0,
-      "z": 0.0,
-      "heading_deg": 280.0,
-      "tilt_deg": 0.0,
-      "speed_mps": 0.0,
-      "description": "Evacuation began; left overwing exits opened.",
+      "x": -9000.0,
+      "y": 900.0,
+      "z": 110.0,
+      "heading_deg": 211.0,
+      "tilt_deg": 6.0,
+      "speed_mps": 90.0,
+      "description": "Brief climb after flap extension, then continued descent.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.58",
-          "verbatim_quote": "left overwing exits opened",
-          "source_kind": "official_report",
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.19",
+          "verbatim_quote": "As the flaps deployed, the airplane descended to about 210 ft and then climbed briefly, reaching 360 ft at 15:30:16, before descending again.",
+          "source_kind": "telemetry",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_touchdown",
+      "time": "15:30:43",
+      "time_seconds": 339.0,
+      "kind": "ditching",
+      "entity_id": "acft_n106us",
+      "landmark_id": "lm_hudson_touchdown",
+      "x": -10400.0,
+      "y": -650.0,
+      "z": 0.0,
+      "heading_deg": 210.0,
+      "tilt_deg": 9.5,
+      "speed_mps": 64.0,
+      "description": "Water landing at about 125 KCAS, 13 ft/s sink rate, pitch 9.5 degrees, wings level; aft lower fuselage breached and water enters the cabin.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.19",
+          "verbatim_quote": "The airplane touched down on the Hudson at 15:30:43, under the following conditions:",
+          "source_kind": "telemetry",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.158",
+          "verbatim_quote": "1530:43 – Time of initial impact with water on FDR",
+          "source_kind": "physical_evidence",
           "witness": null,
           "note": null
         }
@@ -667,267 +802,263 @@
   ],
   "narrative_tracks": [
     {
-      "id": "track_fdr_cvr",
-      "label": "FDR/CVR reconstructed flight path",
+      "id": "trk_telemetry",
+      "label": "Recorded flight data, radar and CVR-correlated path",
       "account_type": "telemetry",
-      "source_name": "FDR and CVR",
-      "entity_id": "aircraft_us1549",
-      "confidence": 0.9,
+      "source_name": "FDR/CVR and EWR ASR-9 radar data as correlated in the Aircraft Performance Study",
+      "entity_id": "acft_n106us",
+      "confidence": 0.95,
       "waypoints": [
         {
-          "time": "1524:57",
+          "time": "15:25:04",
           "time_seconds": 0.0,
           "x": 0.0,
           "y": 0.0,
           "heading_deg": 40.0,
           "tilt_deg": 0.0,
-          "speed_mps": 0.0,
-          "note": "thrust levers advanced"
+          "speed_mps": 77.0,
+          "note": "Takeoff roll start"
         },
         {
-          "time": "1527:11",
-          "time_seconds": 137.0,
-          "x": 5000.0,
-          "y": 6000.0,
-          "heading_deg": 40.0,
-          "tilt_deg": 0.0,
+          "time": "15:26:00",
+          "time_seconds": 56.0,
+          "x": 300.0,
+          "y": 2100.0,
+          "heading_deg": 0.0,
+          "tilt_deg": 12.0,
           "speed_mps": 85.0,
-          "note": "bird encounter"
+          "note": "Climb, 1,000 ft"
         },
         {
-          "time": "1527:30",
-          "time_seconds": 156.0,
-          "x": 6000.0,
-          "y": 7000.0,
-          "heading_deg": 40.0,
+          "time": "15:27:11",
+          "time_seconds": 127.0,
+          "x": 500.0,
+          "y": 7900.0,
+          "heading_deg": 355.0,
+          "tilt_deg": 8.0,
+          "speed_mps": 113.0,
+          "note": "Bird ingestion, about 2,750 ft"
+        },
+        {
+          "time": "15:27:30",
+          "time_seconds": 146.0,
+          "x": 300.0,
+          "y": 7200.0,
+          "heading_deg": 320.0,
           "tilt_deg": 0.0,
           "speed_mps": 95.0,
-          "note": "highest altitude"
+          "note": "Altitude peak 3,060 ft"
         },
         {
-          "time": "1528:10",
-          "time_seconds": 196.0,
-          "x": 4000.0,
-          "y": 5000.0,
-          "heading_deg": 220.0,
+          "time": "15:28:10",
+          "time_seconds": 186.0,
+          "x": -1500.0,
+          "y": 4800.0,
+          "heading_deg": 230.0,
           "tilt_deg": -5.0,
-          "speed_mps": 108.0,
-          "note": "descent after return was judged impossible"
+          "speed_mps": 105.0,
+          "note": "May end up in the Hudson"
         },
         {
-          "time": "1529:21",
-          "time_seconds": 267.0,
-          "x": -7000.0,
-          "y": 3800.0,
-          "heading_deg": 280.0,
+          "time": "15:29:28",
+          "time_seconds": 264.0,
+          "x": -6500.0,
+          "y": 2400.0,
+          "heading_deg": 215.0,
           "tilt_deg": -3.0,
-          "speed_mps": 90.0,
-          "note": "right turn toward 280"
+          "speed_mps": 93.0,
+          "note": "Descending through 700 ft"
         },
         {
-          "time": "1530:43",
-          "time_seconds": 349.0,
-          "x": -13000.0,
-          "y": 4000.0,
-          "heading_deg": 280.0,
-          "tilt_deg": 9.5,
-          "speed_mps": 64.3,
-          "note": "Hudson River touchdown"
-        }
-      ],
-      "summary": "FDR/CVR-derived path from runway 4 takeoff through bird strike, loss of thrust, turn, and Hudson ditching.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.64",
-          "verbatim_quote": "highest altitude of about 3,060 feet",
-          "source_kind": "telemetry",
-          "witness": "FDR",
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.65",
-          "verbatim_quote": "125 KCAS with a pitch angle of 9.5°",
-          "source_kind": "telemetry",
-          "witness": "FDR",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "track_atc",
-      "label": "ATC radar and radio account",
-      "account_type": "official",
-      "source_name": "LGA departure control and TRACON radar",
-      "entity_id": "aircraft_us1549",
-      "confidence": 0.7,
-      "waypoints": [
-        {
-          "time": "1527:33",
-          "time_seconds": 159.0,
-          "x": 5600.0,
-          "y": 6600.0,
-          "heading_deg": 40.0,
-          "tilt_deg": null,
-          "speed_mps": 82.0,
-          "note": "mayday received"
-        },
-        {
-          "time": "1528:10",
-          "time_seconds": 196.0,
-          "x": 4000.0,
-          "y": 5000.0,
-          "heading_deg": 220.0,
-          "tilt_deg": null,
-          "speed_mps": 108.0,
-          "note": "return offer declined"
-        },
-        {
-          "time": "1529:53",
-          "time_seconds": 299.0,
-          "x": -10000.0,
-          "y": 3900.0,
-          "heading_deg": 280.0,
-          "tilt_deg": null,
-          "speed_mps": 80.0,
-          "note": "radar contact lost"
-        }
-      ],
-      "summary": "Controller and radar view: mayday, return attempts, Teterboro offer, and eventual radar contact loss.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.20",
-          "verbatim_quote": "turn right 280°",
-          "source_kind": "atc",
-          "witness": "LGA departure controller",
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.20",
-          "verbatim_quote": "lost radar contact",
-          "source_kind": "atc",
-          "witness": "LGA departure controller",
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "track_captain",
-      "label": "Captain's decision account",
-      "account_type": "witness",
-      "source_name": "Captain interview statements",
-      "entity_id": "aircraft_us1549",
-      "confidence": 0.65,
-      "waypoints": [
-        {
-          "time": "1527:23",
-          "time_seconds": 149.0,
-          "x": 5400.0,
-          "y": 6400.0,
-          "heading_deg": 40.0,
-          "tilt_deg": null,
-          "speed_mps": 84.0,
-          "note": "my aircraft"
-        },
-        {
-          "time": "1528:10",
-          "time_seconds": 196.0,
-          "x": 4000.0,
-          "y": 5000.0,
-          "heading_deg": 220.0,
-          "tilt_deg": null,
-          "speed_mps": 108.0,
-          "note": "unable runway; Hudson likely"
-        },
-        {
-          "time": "1529:03",
-          "time_seconds": 249.0,
-          "x": -2000.0,
-          "y": 3000.0,
-          "heading_deg": 220.0,
-          "tilt_deg": null,
-          "speed_mps": 95.0,
-          "note": "Teterboro considered"
-        },
-        {
-          "time": "1529:28",
-          "time_seconds": 274.0,
-          "x": -7500.0,
-          "y": 3800.0,
-          "heading_deg": 280.0,
-          "tilt_deg": null,
-          "speed_mps": 90.0,
-          "note": "Hudson chosen"
-        },
-        {
-          "time": "1530:43",
-          "time_seconds": 349.0,
-          "x": -13000.0,
-          "y": 4000.0,
-          "heading_deg": 280.0,
+          "time": "15:30:43",
+          "time_seconds": 339.0,
+          "x": -10400.0,
+          "y": -650.0,
+          "heading_deg": 210.0,
           "tilt_deg": 9.5,
           "speed_mps": 64.0,
-          "note": "ditching"
+          "note": "Touchdown"
         }
       ],
-      "summary": "Captain described LGA as not possible and Teterboro as too far, too low, and too slow, selecting the Hudson.",
+      "summary": "Takeoff 15:25:04, bird ingestion at 15:27:11.4 at about 2,750 ft, altitude peak 3,060 ft, left turn to about 230 degrees, flaps 2 at 15:29:49, touchdown 15:30:43 at about 125 KCAS and 13 ft/s.",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.71",
-          "verbatim_quote": "returning to LGA was not possible",
-          "source_kind": "witness_testimony",
-          "witness": "Captain",
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.72",
-          "verbatim_quote": "too far away, too low, and too slow",
-          "source_kind": "witness_testimony",
-          "witness": "Captain",
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.18",
+          "verbatim_quote": "Between 15:29:00 and 15:30:00, the airplane descended from 1200 ft to 200 ft, and the airspeed stabilized between 185 and 193 KCAS.",
+          "source_kind": "telemetry",
+          "witness": null,
           "note": null
         }
       ]
     },
     {
-      "id": "track_simulation",
-      "label": "Simulator return-to-airport trials",
-      "account_type": "reconstructed",
-      "source_name": "Airbus/NTSB flight simulations",
-      "entity_id": "aircraft_us1549",
+      "id": "trk_witness",
+      "label": "Passenger account (aft cabin) of the descent and landing",
+      "account_type": "witness",
+      "source_name": "Billy Campbell, passenger seat 25A, public hearing testimony",
+      "entity_id": "acft_n106us",
       "confidence": 0.55,
       "waypoints": [
         {
-          "time": "1527:33",
-          "time_seconds": 159.0,
-          "x": 1000.0,
-          "y": -1500.0,
-          "heading_deg": 220.0,
-          "tilt_deg": null,
+          "time": "15:27:11",
+          "time_seconds": 127.0,
+          "x": 500.0,
+          "y": 7900.0,
+          "heading_deg": 355.0,
+          "tilt_deg": 8.0,
           "speed_mps": null,
-          "note": "immediate-turn simulation toward LGA runway 13"
+          "note": "Explosion felt, left engine on fire"
         },
         {
-          "time": "1528:08",
-          "time_seconds": 194.0,
-          "x": -16000.0,
-          "y": 8000.0,
-          "heading_deg": 280.0,
-          "tilt_deg": null,
+          "time": "15:27:45",
+          "time_seconds": 161.0,
+          "x": 100.0,
+          "y": 6900.0,
+          "heading_deg": 300.0,
+          "tilt_deg": -4.0,
           "speed_mps": null,
-          "note": "Teterboro runway 19 option"
+          "note": "Slow controlled bank to the left"
+        },
+        {
+          "time": "15:29:11",
+          "time_seconds": 247.0,
+          "x": -6000.0,
+          "y": 2800.0,
+          "heading_deg": 215.0,
+          "tilt_deg": -3.0,
+          "speed_mps": null,
+          "note": "Brace for impact announced"
+        },
+        {
+          "time": "15:30:43",
+          "time_seconds": 339.0,
+          "x": -10400.0,
+          "y": -650.0,
+          "heading_deg": 210.0,
+          "tilt_deg": 9.0,
+          "speed_mps": null,
+          "note": "Tail-first impact felt as violent in the rear"
         }
       ],
-      "summary": "Engineering-simulator runs tested immediate returns to LGA or TEB after thrust loss; a delayed return was unsuccessful.",
+      "summary": "Engine fire visible on the left, controlled left bank down the river, a controlled but firm landing; water entered at the rear and the aft exits could not be used.",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.67",
-          "verbatim_quote": "eight of the 15 runs",
+          "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+          "loc": "p.54",
+          "verbatim_quote": "there was a large explosion and sitting on the left-hand side, I was able to see out the window and I quickly, like most of the passengers, was startled because the plane shuddered and the engine, the left engine, was on fire.",
+          "source_kind": "witness_testimony",
+          "witness": "Billy Campbell, passenger 25A",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "trk_official",
+      "label": "Manufacturer/operator certification position",
+      "account_type": "official",
+      "source_name": "Airbus and US Airways submissions and hearing testimony",
+      "entity_id": "acft_n106us",
+      "confidence": 0.8,
+      "waypoints": [
+        {
+          "time": "15:27:11",
+          "time_seconds": 127.0,
+          "x": 500.0,
+          "y": 7900.0,
+          "heading_deg": 355.0,
+          "tilt_deg": 8.0,
+          "speed_mps": 113.0,
+          "note": "Multiple bird ingestion, about 3,000 ft"
+        },
+        {
+          "time": "15:30:43",
+          "time_seconds": 339.0,
+          "x": -10400.0,
+          "y": -650.0,
+          "heading_deg": 210.0,
+          "tilt_deg": 9.5,
+          "speed_mps": 64.0,
+          "note": "Water impact far outside certification parameters"
+        }
+      ],
+      "summary": "This was an 'emergency landing on water', not a planned ditching; the structure met the intent of the certification requirements although the impact far exceeded the certified parameters.",
+      "evidence": [
+        {
+          "doc_id": "111_Transcript_-_Public_Hearing_Day_2_06_10_09.pdf",
+          "loc": "p.423",
+          "verbatim_quote": "From cabin standpoint it was not a ditching, because there was no time to prepare for it.",
+          "source_kind": "official_report",
+          "witness": "Hans-Jurgen Lohmann, Airbus",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "trk_reconstructed",
+      "label": "Forensic reconstruction (this graph)",
+      "account_type": "reconstructed",
+      "source_name": "Reconstruction from Operations/Human Performance, Powerplants, Structures and Aircraft Performance factual material",
+      "entity_id": "acft_n106us",
+      "confidence": 0.85,
+      "waypoints": [
+        {
+          "time": "15:25:04",
+          "time_seconds": 0.0,
+          "x": 0.0,
+          "y": 0.0,
+          "heading_deg": 40.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 77.0,
+          "note": "Departure"
+        },
+        {
+          "time": "15:27:11",
+          "time_seconds": 127.0,
+          "x": 500.0,
+          "y": 7900.0,
+          "heading_deg": 355.0,
+          "tilt_deg": 8.0,
+          "speed_mps": 113.0,
+          "note": "Ingestion"
+        },
+        {
+          "time": "15:27:30",
+          "time_seconds": 146.0,
+          "x": 300.0,
+          "y": 7200.0,
+          "heading_deg": 320.0,
+          "tilt_deg": 0.0,
+          "speed_mps": 95.0,
+          "note": "Peak altitude"
+        },
+        {
+          "time": "15:29:49",
+          "time_seconds": 285.0,
+          "x": -8000.0,
+          "y": 1400.0,
+          "heading_deg": 212.0,
+          "tilt_deg": 2.0,
+          "speed_mps": 92.0,
+          "note": "Flaps 2"
+        },
+        {
+          "time": "15:30:43",
+          "time_seconds": 339.0,
+          "x": -10400.0,
+          "y": -650.0,
+          "heading_deg": 210.0,
+          "tilt_deg": 9.5,
+          "speed_mps": 64.0,
+          "note": "Water impact"
+        }
+      ],
+      "summary": "Unpowered glide after dual engine ingestion, flown in normal law with alpha protection, ending in a 13 ft/s water impact that crushed the aft lower fuselage and flooded the rear cabin while the forward exits remained usable.",
+      "evidence": [
+        {
+          "doc_id": "082_Structres_7H_-_A320_Ditchimg_Requirements_Airbus_Substantiation_and_a_Comparative_Asse.pdf",
+          "loc": "p.12",
+          "verbatim_quote": "The sink rate of US AIR 1549 was much higher than that assumed for the aircraft certification (13 ft/s instead of 3.5 ft/s), leading to external pressures acting on the fuselage estimated to be greater than twice the certification values",
           "source_kind": "official_report",
           "witness": null,
           "note": null
@@ -937,141 +1068,924 @@
   ],
   "contradictions": [
     {
-      "id": "contradiction_call_sign",
-      "topic": "Call sign used for flight 1549",
-      "description": "ATC radio traffic referred to Cactus 1539/1529, while the aircraft and CVR identify Cactus 1549.",
+      "id": "con_terminology",
+      "topic": "Was the event a 'ditching' or an emergency/forced landing on water?",
+      "description": "Airbus cabin-safety documentation defines a ditching as a deliberate emergency landing on water with a controlled touchdown, and Airbus/US Airways witnesses classify 1549 as an emergency landing on water because there was no preparation time. The reconstruction labels the touchdown as a ditching in the technical sense (controlled, wings-level water contact) while agreeing that there was no preparation time.",
       "track_ids": [
-        "track_atc",
-        "track_fdr_cvr"
+        "trk_official",
+        "trk_reconstructed"
       ],
       "event_ids": [
-        "ev_mayday"
+        "ev_touchdown"
       ],
       "discrepancy_time_s": null,
       "discrepancy_distance_m": null,
+      "severity": "medium",
+      "resolution": "Terminology differs by context: certification usage ('planned ditching') versus event usage ('emergency landing on water'). Both accounts agree on the physical sequence.",
+      "evidence": [
+        {
+          "doc_id": "052_Survival_Factors_6G_-_Attachment_6_-_Airbus_Document_Getting_to_Grips_with_Cabin_Safet.pdf",
+          "loc": "p.2",
+          "verbatim_quote": "The definition of ditching is “A deliberate emergency landing on water, were the aircraft touches down under control”.",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "111_Transcript_-_Public_Hearing_Day_2_06_10_09.pdf",
+          "loc": "p.423",
+          "verbatim_quote": "From cabin standpoint it was not a ditching, because there was no time to prepare for it.",
+          "source_kind": "official_report",
+          "witness": null,
+          "note": null
+        },
+        {
+          "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+          "loc": "p.148",
+          "verbatim_quote": "is a planned event with time to go through all the procedures.",
+          "source_kind": "official_report",
+          "witness": "Captain Marc Parisis, Airbus",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "con_strike_altitude",
+      "topic": "Altitude of the bird encounter",
+      "description": "The encounter is quoted as about 2,700 ft (hearing summary), 2,750 ft (FDR/CVR correlation), 2,818 ft AGL (Wildlife Factors) and 2,900-3,000 ft (recorded radar targets). Differences arise from MSL versus AGL and from radar/altimeter sample noise; they amount to roughly 100-200 ft.",
+      "track_ids": [
+        "trk_telemetry",
+        "trk_official"
+      ],
+      "event_ids": [
+        "ev_bird_strike"
+      ],
+      "discrepancy_time_s": null,
+      "discrepancy_distance_m": 36.0,
       "severity": "low",
-      "resolution": "The NTSB notes that the flight number was 1549, not 1539; the sequencer controller later provided the correct call sign.",
+      "resolution": "Use the FDR-correlated value (about 2,750 ft pressure altitude, about 2,820 ft AGL) for reconstruction; the radar figure is a coarse gate.",
       "evidence": [
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.19",
-          "verbatim_quote": "flight number was 1549 not 1539",
+          "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+          "loc": "p.17",
+          "verbatim_quote": "The birds struck the aircraft at an altitude of about 2700 feet.",
           "source_kind": "official_report",
           "witness": null,
           "note": null
         },
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.189",
-          "verbatim_quote": "Cactus fifteen thirty nine",
-          "source_kind": "cvr",
-          "witness": "Captain",
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.44",
-          "verbatim_quote": "Cactus 1549",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "contradiction_return_lga",
-      "topic": "Feasibility of returning to LGA",
-      "description": "The captain judged a return to LGA not possible and called it an irrevocable choice; simulator runs found that immediate turns could land successfully in 8 of 15 runs, while a return after a 35-second delay was unsuccessful.",
-      "track_ids": [
-        "track_captain",
-        "track_simulation"
-      ],
-      "event_ids": [
-        "ev_unable_runway"
-      ],
-      "discrepancy_time_s": 35.0,
-      "discrepancy_distance_m": null,
-      "severity": "medium",
-      "resolution": "The simulator successes did not account for real-world recognition and decision delay; the delayed run failed.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.71",
-          "verbatim_quote": "returning to LGA was not possible",
-          "source_kind": "witness_testimony",
-          "witness": "Captain",
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.67",
-          "verbatim_quote": "eight of the 15 runs",
+          "doc_id": "102_Wildlife_Factors_16A_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.4",
+          "verbatim_quote": "the initiating event occurred at a distance of 4.3 miles from LaGuardia Airport at an altitude of 2,818 feet above ground level (AGL).",
           "source_kind": "official_report",
           "witness": null,
           "note": null
         },
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.67",
-          "verbatim_quote": "after a 35-second delay",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "contradiction_left_engine",
-      "topic": "Left engine recovery indication",
-      "description": "The captain remarked that the left engine was coming back up, but FDR-derived data show the left engine master switch was moved OFF at 1529:27 with N2 about 83 percent, then ON about 10 seconds later at about 39 percent, and the crew later called no relight.",
-      "track_ids": [
-        "track_captain",
-        "track_fdr_cvr"
-      ],
-      "event_ids": [
-        "ev_engine_rollback"
-      ],
-      "discrepancy_time_s": 10.0,
-      "discrepancy_distance_m": null,
-      "severity": "medium",
-      "resolution": "The apparent left-engine response did not result in a sustained relight.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.20",
-          "verbatim_quote": "coming back up a little bit",
-          "source_kind": "cvr",
-          "witness": "Captain",
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.72",
-          "verbatim_quote": "N2 speed was about 83 percent",
+          "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+          "loc": "p.18",
+          "verbatim_quote": "as the airplane was climbing through 2750 ft",
           "source_kind": "telemetry",
-          "witness": "FDR-derived engine data",
+          "witness": null,
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "con_handling_assessment",
+      "topic": "Was the event 'handled well'?",
+      "description": "Dr. Burian (NASA human factors) assessed the event as not handled well because the procedures failed the crew, while US Airways assesses the crew's threat-and-error management as textbook and a major factor in the outcome.",
+      "track_ids": [
+        "trk_official",
+        "trk_reconstructed"
+      ],
+      "event_ids": [
+        "ev_flaps_two",
+        "ev_touchdown"
+      ],
+      "discrepancy_time_s": null,
+      "discrepancy_distance_m": null,
+      "severity": "medium",
+      "resolution": "The two statements address different objects: crew performance (assessed as excellent) versus checklist/procedure design (assessed as inadequate for a low-altitude, time-critical dual engine failure).",
+      "evidence": [
+        {
+          "doc_id": "111_Transcript_-_Public_Hearing_Day_2_06_10_09.pdf",
+          "loc": "p.134",
+          "verbatim_quote": "Although the flight crew handled it well, there was a problem with the procedures that they were supposed to be using.",
+          "source_kind": "witness_testimony",
+          "witness": "Dr. Barbara Burian, NASA",
           "note": null
         },
         {
-          "doc_id": "NTSB-AAR-1003",
-          "loc": "p.197",
-          "verbatim_quote": "no relight.",
-          "source_kind": "cvr",
-          "witness": "First Officer",
+          "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+          "loc": "p.147",
+          "verbatim_quote": "I look at the Threat and Error Management that was employed by our crew as textbook",
+          "source_kind": "official_report",
+          "witness": "Captain John Hope, US Airways",
           "note": null
         }
       ]
     }
   ],
+  "forensic_replay": {
+    "profile": {
+      "kind": "aircraft",
+      "length_m": 37.57,
+      "beam_or_span_m": 34.1,
+      "height_m": 11.76,
+      "funnel_or_engine_count": 2,
+      "compartments": [
+        {
+          "id": "cockpit",
+          "name": "Cockpit / nose section",
+          "x_start_frac": 0.0,
+          "x_end_frac": 0.14,
+          "label": "FR1-FR20 nose and flight deck"
+        },
+        {
+          "id": "fwd_cabin",
+          "name": "Forward cabin",
+          "x_start_frac": 0.14,
+          "x_end_frac": 0.48,
+          "label": "First class and forward economy, doors 1L/1R"
+        },
+        {
+          "id": "wing_box_engines",
+          "name": "Wing box and engines",
+          "x_start_frac": 0.48,
+          "x_end_frac": 0.65,
+          "label": "Centre wing box, fuel tanks, CFM56-5B engines"
+        },
+        {
+          "id": "aft_cabin",
+          "name": "Aft cabin",
+          "x_start_frac": 0.65,
+          "x_end_frac": 0.88,
+          "label": "Rear economy cabin, overwing exits, doors 2L/2R"
+        },
+        {
+          "id": "tail",
+          "name": "Aft fuselage and tail",
+          "x_start_frac": 0.88,
+          "x_end_frac": 1.0,
+          "label": "Aft pressure bulkhead, tail cone and APU"
+        }
+      ]
+    },
+    "close_bounds_m": 60.0,
+    "keyframes": [
+      {
+        "event_id": null,
+        "time": "15:25:04",
+        "time_seconds": 0.0,
+        "label": "Takeoff roll begins on LGA runway 4",
+        "close_x_m": 0.0,
+        "close_y_m": 0.0,
+        "heading_deg": 40.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 6.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.18",
+            "verbatim_quote": "The airplane started its takeoff roll from runway 4 at about 15:25:04, lifting off about 36 seconds later.",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:25:40",
+        "time_seconds": 36.0,
+        "label": "Liftoff and initial climb",
+        "close_x_m": 2.0,
+        "close_y_m": 0.0,
+        "heading_deg": 40.0,
+        "pitch_deg": 15.0,
+        "roll_deg": 0.0,
+        "altitude_m": 18.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.18",
+            "verbatim_quote": "lifting off about 36 seconds later.",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:26:00",
+        "time_seconds": 56.0,
+        "label": "Climbing through about 1,000 ft, cleared to 15,000 ft",
+        "close_x_m": 2.0,
+        "close_y_m": 0.0,
+        "heading_deg": 0.0,
+        "pitch_deg": 12.0,
+        "roll_deg": 0.0,
+        "altitude_m": 305.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+            "loc": "p.6",
+            "verbatim_quote": "instructed to fly heading 360 after departure and climb to 5,000 feet.",
+            "source_kind": "official_report",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:26:52",
+        "time_seconds": 108.0,
+        "label": "Flaps retracted - clean configuration",
+        "close_x_m": 8.0,
+        "close_y_m": 0.0,
+        "heading_deg": 0.0,
+        "pitch_deg": 8.0,
+        "roll_deg": 0.0,
+        "altitude_m": 610.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.37",
+            "verbatim_quote": "flaps up please, after takeoff checklist.",
+            "source_kind": "cvr",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:27:10",
+        "time_seconds": 126.0,
+        "label": "Flock of large birds fills the windscreen",
+        "close_x_m": 1.0,
+        "close_y_m": 2.0,
+        "heading_deg": 355.0,
+        "pitch_deg": 8.0,
+        "roll_deg": 0.0,
+        "altitude_m": 833.0,
+        "hazard_x_m": 60.0,
+        "hazard_y_m": 30.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "No avoidance maneuver was possible.",
+        "evidence": [
+          {
+            "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+            "loc": "p.6",
+            "verbatim_quote": "The captain stated that he looked up and saw birds that filled his field of view.",
+            "source_kind": "witness_testimony",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:27:11",
+        "time_seconds": 127.0,
+        "label": "Bird ingestion into both engines",
+        "close_x_m": 0.5,
+        "close_y_m": 0.0,
+        "heading_deg": 355.0,
+        "pitch_deg": 8.0,
+        "roll_deg": 0.0,
+        "altitude_m": 838.0,
+        "hazard_x_m": 3.0,
+        "hazard_y_m": 1.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Structural hull intact at this point; engine damage only.",
+        "evidence": [
+          {
+            "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.18",
+            "verbatim_quote": "At 15:27:11.4, as the airplane was climbing through 2750 ft, and crossing a line of primary returns detected by the EWR ASR-9, the CVR recorded the “sound of thump/thud(s) followed by [a] shuddering sound.”",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          },
+          {
+            "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+            "loc": "p.6",
+            "verbatim_quote": "The bird remains and feathers were identified as being from the species Branta canadensis, or as commonly referred to as a Canada goose.",
+            "source_kind": "physical_evidence",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:27:15",
+        "time_seconds": 131.0,
+        "label": "Both engines roll back - N1 to 36% (ENG 1) and 16% (ENG 2)",
+        "close_x_m": 17.0,
+        "close_y_m": 4.0,
+        "heading_deg": 350.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 835.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.38",
+            "verbatim_quote": "we got one rol- both of 'em rolling back.",
+            "source_kind": "cvr",
+            "witness": null,
+            "note": null
+          },
+          {
+            "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+            "loc": "p.23",
+            "verbatim_quote": "After the bird ingestion, the maximum airspeed achieved was about 214 knots, which was insufficient to achieve a windmill relight",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:27:23",
+        "time_seconds": 139.0,
+        "label": "Captain takes control ('my aircraft')",
+        "close_x_m": 3.0,
+        "close_y_m": 0.0,
+        "heading_deg": 345.0,
+        "pitch_deg": -2.0,
+        "roll_deg": -5.0,
+        "altitude_m": 825.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "007_Operations_Human_Performance_2B_-_Attachment_1_Interviews_with_Flight_Crew.pdf",
+            "loc": "p.12",
+            "verbatim_quote": "He said “my aircraft” and assumed pilot flying duties.",
+            "source_kind": "witness_testimony",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:27:30",
+        "time_seconds": 146.0,
+        "label": "Altitude peaks at about 3,060 ft before descent",
+        "close_x_m": 3.0,
+        "close_y_m": 0.0,
+        "heading_deg": 320.0,
+        "pitch_deg": 0.0,
+        "roll_deg": -12.0,
+        "altitude_m": 933.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.18",
+            "verbatim_quote": "until 15:27:30, when the altitude peaked at about 3060 ft, at an airspeed of about 185 KCAS.",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:27:42",
+        "time_seconds": 158.0,
+        "label": "Left turn toward the Hudson (heading 220 assigned)",
+        "close_x_m": 5.0,
+        "close_y_m": 0.0,
+        "heading_deg": 280.0,
+        "pitch_deg": -4.0,
+        "roll_deg": -18.0,
+        "altitude_m": 780.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.4",
+            "verbatim_quote": "instructed the flight to turn left heading 220.",
+            "source_kind": "atc",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:28:10",
+        "time_seconds": 186.0,
+        "label": "Crew reports they may end up in the Hudson",
+        "close_x_m": 5.0,
+        "close_y_m": 0.0,
+        "heading_deg": 230.0,
+        "pitch_deg": -5.0,
+        "roll_deg": -5.0,
+        "altitude_m": 503.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.4",
+            "verbatim_quote": "We’re unable, we may end up in the Hudson [River].",
+            "source_kind": "atc",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:29:11",
+        "time_seconds": 247.0,
+        "label": "Brace for impact call",
+        "close_x_m": 3.0,
+        "close_y_m": 0.0,
+        "heading_deg": 215.0,
+        "pitch_deg": -3.0,
+        "roll_deg": -2.0,
+        "altitude_m": 275.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.43",
+            "verbatim_quote": "this is the Captain brace for impact.",
+            "source_kind": "cvr",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:29:49",
+        "time_seconds": 285.0,
+        "label": "Flaps 2 selected at about 270 ft",
+        "close_x_m": 10.0,
+        "close_y_m": 0.0,
+        "heading_deg": 212.0,
+        "pitch_deg": 2.0,
+        "roll_deg": 0.0,
+        "altitude_m": 82.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.19",
+            "verbatim_quote": "At 15:29:49, as the airplane was descending through 270 ft, the flap handle was moved to conf2.",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:30:16",
+        "time_seconds": 312.0,
+        "label": "Brief climb to about 360 ft after flap extension",
+        "close_x_m": 12.0,
+        "close_y_m": 0.0,
+        "heading_deg": 211.0,
+        "pitch_deg": 6.0,
+        "roll_deg": 0.0,
+        "altitude_m": 110.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.19",
+            "verbatim_quote": "As the flaps deployed, the airplane descended to about 210 ft and then climbed briefly, reaching 360 ft at 15:30:16, before descending again.",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:30:36",
+        "time_seconds": 332.0,
+        "label": "Flare begins about 100 ft above the water",
+        "close_x_m": 20.0,
+        "close_y_m": 0.0,
+        "heading_deg": 210.0,
+        "pitch_deg": 9.0,
+        "roll_deg": 0.0,
+        "altitude_m": 30.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.18",
+            "verbatim_quote": "Starting at about 15:30:36, at a radio altitude of about 100 ft, the FDR records a progressive pull on the left longitudinal side stick",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": "ev_touchdown",
+        "time": "15:30:43",
+        "time_seconds": 339.0,
+        "label": "Water impact at about 125 kt and 13 ft/s - aft lower fuselage breached",
+        "close_x_m": 26.0,
+        "close_y_m": 0.0,
+        "heading_deg": 210.0,
+        "pitch_deg": 9.5,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": 0.62,
+        "breach_end_frac": 0.93,
+        "flooded_compartments": [
+          "aft_cabin",
+          "tail"
+        ],
+        "flood_level_frac": 0.35,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "ditched",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": "intact",
+        "alt_track_label": "Airbus: fuselage did not break up on impact",
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Aft pressure bulkhead and lower shell opened; forward cabin remained largely intact.",
+        "evidence": [
+          {
+            "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.19",
+            "verbatim_quote": "The airplane touched down on the Hudson at 15:30:43, under the following conditions:",
+            "source_kind": "telemetry",
+            "witness": null,
+            "note": null
+          },
+          {
+            "doc_id": "082_Structres_7H_-_A320_Ditchimg_Requirements_Airbus_Substantiation_and_a_Comparative_Asse.pdf",
+            "loc": "p.12",
+            "verbatim_quote": "The sink rate of US AIR 1549 was much higher than that assumed for the aircraft certification (13 ft/s instead of 3.5 ft/s), leading to external pressures acting on the fuselage estimated to be greater than twice the certification values",
+            "source_kind": "official_report",
+            "witness": null,
+            "note": null
+          },
+          {
+            "doc_id": "082_Structres_7H_-_A320_Ditchimg_Requirements_Airbus_Substantiation_and_a_Comparative_Asse.pdf",
+            "loc": "p.12",
+            "verbatim_quote": "The fuselage did not break-up on impact or post impact motion in the water, thus maintaining a safe, protective environment for the passengers",
+            "source_kind": "official_report",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:30:58",
+        "time_seconds": 354.0,
+        "label": "Overwing exits opened; evacuation begins",
+        "close_x_m": 15.0,
+        "close_y_m": 0.0,
+        "heading_deg": 210.0,
+        "pitch_deg": 6.0,
+        "roll_deg": -2.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [
+          "aft_cabin",
+          "tail"
+        ],
+        "flood_level_frac": 0.45,
+        "lights_on": false,
+        "funnels_standing": null,
+        "hull_state": "ditched",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 2,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.158",
+            "verbatim_quote": "1530:58 – Left overwing exits opened",
+            "source_kind": "photograph",
+            "witness": null,
+            "note": null
+          },
+          {
+            "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.158",
+            "verbatim_quote": "1531:26 – 1L slide/raft began to inflate",
+            "source_kind": "photograph",
+            "witness": null,
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "15:32:00",
+        "time_seconds": 416.0,
+        "label": "Passengers on wings and in the forward slide/rafts; aft exits unusable",
+        "close_x_m": 6.0,
+        "close_y_m": 0.0,
+        "heading_deg": 210.0,
+        "pitch_deg": 4.0,
+        "roll_deg": -3.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": null,
+        "hazard_y_m": null,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [
+          "aft_cabin",
+          "tail"
+        ],
+        "flood_level_frac": 0.6,
+        "lights_on": false,
+        "funnels_standing": null,
+        "hull_state": "ditched",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 2,
+        "bridge_span_collapsed": false,
+        "note": null,
+        "evidence": [
+          {
+            "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.157",
+            "verbatim_quote": "32 occupants (29 passengers and 3 crewmembers) were rescued from the 1L raft.",
+            "source_kind": "official_report",
+            "witness": null,
+            "note": null
+          },
+          {
+            "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+            "loc": "p.159",
+            "verbatim_quote": "The cabin of the airplane was intact and no crew or passenger seats were dislodged.",
+            "source_kind": "physical_evidence",
+            "witness": null,
+            "note": null
+          }
+        ]
+      }
+    ]
+  },
   "stats": {
-    "landmark_count": 9,
+    "landmark_count": 6,
     "entity_count": 4,
-    "timeline_event_count": 13,
-    "sightline_count": 0,
+    "timeline_event_count": 17,
+    "sightline_count": 1,
     "narrative_track_count": 4,
     "contradiction_count": 3,
-    "citation_count": 45,
-    "source_documents": 1,
-    "source_tokens": 63279
+    "citation_count": 74,
+    "source_documents": 13,
+    "source_tokens": 1087203
   }
 }

@@ -1,230 +1,165 @@
 {
   "scene": "examples/flight1549.scene.json",
-  "corpus": "data/blinded/flight1549.txt",
+  "corpus": "data/blinded/flight1549_full.txt",
   "summary": {
-    "total": 45,
-    "exact_quote": 43,
-    "normalized_quote": 2,
-    "doc_match": 45,
-    "loc_match": 44,
-    "verified": 44,
-    "verification_rate": 0.9778,
+    "total": 74,
+    "exact_quote": 26,
+    "normalized_quote": 38,
+    "doc_match": 74,
+    "loc_match": 61,
+    "verified": 61,
+    "verification_rate": 0.8243,
     "by_status": {
-      "verified_exact": 42,
-      "verified_normalized": 2,
-      "loc_mismatch": 1
+      "verified_normalized": 35,
+      "verified_exact": 26,
+      "not_found": 10,
+      "loc_mismatch": 3
     }
   },
   "results": [
     {
       "path": "landmarks[0].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.42",
-      "quote": "8 miles from midtown Manhattan and is at sea level.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "102_Wildlife_Factors_16A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.4",
+      "quote": "LaGuardia Airport (Figure 1) is located on approximately 680 acres in Flushing, NY, on the East River, adjacent to both Flushing Bay and Bowery Bay.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.42"
+        "p.4"
       ],
       "note": ""
     },
     {
       "path": "landmarks[1].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.18",
-      "quote": "cleared the flight for takeoff from runway 4",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.5",
+      "quote": "Teterboro Airport was off to their right side",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.18"
+        "p.5"
       ],
       "note": ""
     },
     {
       "path": "landmarks[2].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.19",
-      "quote": "approach end of runway 22 at LGA",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.14",
+      "quote": "passing the George Washington (GW) Bridge",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.19"
+        "p.14"
       ],
       "note": ""
     },
     {
       "path": "landmarks[3].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.20",
-      "quote": "runway three one",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.49",
+      "quote": "He looked outside and saw the USS Intrepid and then knew exactly where they were.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.20",
-        "p.151",
-        "p.192"
+        "p.49"
       ],
       "note": ""
     },
     {
       "path": "landmarks[4].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.20",
-      "quote": "off your right side is Teterboro Airport [TEB]",
+      "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "loc": "p.3",
+      "quote": "Location: Hudson River, New York, New York",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.20"
+        "p.3"
       ],
       "note": ""
     },
     {
       "path": "landmarks[5].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.201",
-      "quote": "runway uh two nine available at Newark",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "loc": "p.13",
+      "quote": "The distance from the point of impact with the birds to the point of touchdown in the Hudson River was about 8.5 miles.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.201"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[6].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.18",
-      "quote": "ditched on the Hudson River",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.18",
-        "p.62",
-        "p.149"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[7].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.62",
-      "quote": "Port Imperial Ferry",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.62",
-        "p.63",
-        "p.64"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[8].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.41",
-      "quote": "about 1.6 miles east of the accident site in Central Park",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.41"
+        "p.13"
       ],
       "note": ""
     },
     {
       "path": "entities[0].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.18",
-      "quote": "Airbus Industrie A320-214, N106US",
+      "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "loc": "p.3",
+      "quote": "Airbus A320-214, Registration Number: N106US, Serial #: 1044",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.18"
+        "p.3"
       ],
       "note": ""
     },
     {
       "path": "entities[1].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.66",
-      "quote": "Canada goose (Branta canadensis)",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+      "loc": "p.6",
+      "quote": "The bird remains and feathers were identified as being from the species Branta canadensis, or as commonly referred to as a Canada goose.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.66"
+        "p.6"
       ],
       "note": ""
     },
     {
       "path": "entities[2].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.45",
-      "quote": "two AS350 helicopters (N152TA and N461SA)",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "068_Survival_Factors_6_-_Emergency_Response_Factual_Report_of_Group_Chairman_1_photo_inclu.pdf",
+      "loc": "p.6",
+      "quote": "The Thomas Jefferson was the first vessel to arrive on scene.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.45"
-      ],
-      "note": ""
-    },
-    {
-      "path": "entities[3].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.63",
-      "quote": "Thomas Jefferson, NY WW Ferry",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.63"
+        "p.6"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[0].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
       "loc": "p.18",
-      "quote": "cleared the flight for takeoff from runway 4",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "quote": "The airplane started its takeoff roll from runway 4 at about 15:25:04, lifting off about 36 seconds later.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
@@ -234,73 +169,167 @@
     },
     {
       "path": "timeline_events[0].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.64",
-      "quote": "At 1524:57, both thrust levers were advanced",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.35",
+      "quote": "Cactus fifteen forty nine runway four clear for takeoff.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.64"
+        "p.35"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[1].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.19",
-      "quote": "2,818 feet above ground level (agl)",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "lifting off about 36 seconds later.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.19"
+        "p.18"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[1].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.186",
-      "quote": "birds.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.19",
-        "p.34",
-        "p.43",
-        "p.46",
-        "p.84",
-        "p.186"
-      ],
-      "note": "very short quote"
-    },
-    {
       "path": "timeline_events[2].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.19",
-      "quote": "speeds started to decelerate",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "loc": "p.6",
+      "quote": "The accident flight was cleared by air traffic control (ATC) for takeoff on runway 4 and instructed to fly heading 360 after departure and climb to 5,000 feet.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.19"
+        "p.6"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[2].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.187",
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.37",
+      "quote": "Cactus fifteen forty nine New York departure radar contact, climb and maintain one five thousand.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[3].evidence[0]",
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.37",
+      "quote": "flaps up please, after takeoff checklist.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.37"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[3].evidence[1]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "as the airplane was climbing through 2500 ft, the flaps were retracted",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.18"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[4].evidence[0]",
+      "doc_id": "007_Operations_Human_Performance_2B_-_Attachment_1_Interviews_with_Flight_Crew.pdf",
+      "loc": "p.3",
+      "quote": "Between 3,000 to 5,000 feet he looked out and saw a line of birds, a line perfectly spaced.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.3"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[4].evidence[1]",
+      "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "loc": "p.6",
+      "quote": "The captain stated that he looked up and saw birds that filled his field of view.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.6"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[5].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "At 15:27:11.4, as the airplane was climbing through 2750 ft, and crossing a line of primary returns detected by the EWR ASR-9, the CVR recorded the “sound of thump/thud(s) followed by [a] shuddering sound.”",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[5].evidence[1]",
+      "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+      "loc": "p.23",
+      "quote": "About 1 minute and 37 seconds later (15:27:11) both engines’ spools (N1 and N2) started to decay, consistent with the ingestion of birds.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.23"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[5].evidence[2]",
+      "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+      "loc": "p.17",
+      "quote": "The birds struck the aircraft at an altitude of about 2700 feet.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[6].evidence[0]",
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.38",
       "quote": "we got one rol- both of 'em rolling back.",
       "status": "verified_exact",
       "exact": true,
@@ -308,14 +337,59 @@
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.187"
+        "p.38"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[3].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.187",
+      "path": "timeline_events[6].evidence[1]",
+      "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+      "loc": "p.6",
+      "quote": "After the bird ingestion, both engines exhibited a decrease in fuel flow and rotor speeds while the exhaust gas temperature (EGT) increased toward redline levels.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.6"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[6].evidence[2]",
+      "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "loc": "p.6",
+      "quote": "The crew stated that there was an immediate loss of thrust in both engines.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.6"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[7].evidence[0]",
+      "doc_id": "007_Operations_Human_Performance_2B_-_Attachment_1_Interviews_with_Flight_Crew.pdf",
+      "loc": "p.12",
+      "quote": "He said “my aircraft” and assumed pilot flying duties.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.12"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[7].evidence[1]",
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.39",
       "quote": "my aircraft.",
       "status": "verified_exact",
       "exact": true,
@@ -323,92 +397,105 @@
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.19",
-        "p.182",
-        "p.187"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[4].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.64",
-      "quote": "highest altitude of about 3,060 feet",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.64"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[5].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.189",
-      "quote": "mayday mayday mayday.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.189"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[6].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.190",
-      "quote": "two two zero.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.189",
-        "p.190"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[7].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.191",
-      "quote": "we're unable. we may end up in the Hudson.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.191"
+        "p.35",
+        "p.39"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[8].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.194",
-      "quote": "you wanna try and go to Teterboro?",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "Following the bird strike, the airplane’s altitude continued to increase while the airspeed decayed, until 15:27:30, when the altitude peaked at about 3060 ft, at an airspeed of about 185 KCAS.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.18"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[9].evidence[0]",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.4",
+      "quote": "At 1527:32, the departure controller instructed the flight to turn left heading 270.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.194"
+        "p.4"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[9].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.195",
+      "path": "timeline_events[10].evidence[0]",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.4",
+      "quote": "The radar controller confirmed the flight was returning to LaGuardia Airport and instructed the flight to turn left heading 220.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.4"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[11].evidence[0]",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.4",
+      "quote": "We’re unable, we may end up in the Hudson [River].",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.4"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[12].evidence[0]",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.5",
+      "quote": "I am not sure if we can make any runway.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.5"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[12].evidence[1]",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.5",
+      "quote": "We’re gonna be in the Hudson [River]",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.5"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[13].evidence[0]",
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.43",
       "quote": "this is the Captain brace for impact.",
       "status": "verified_exact",
       "exact": true,
@@ -416,165 +503,60 @@
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.195"
+        "p.43"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[10].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.195",
-      "quote": "turn right two eight zero",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.195"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[11].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.65",
-      "quote": "125 KCAS with a pitch angle of 9.5°",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.65"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[12].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.58",
-      "quote": "left overwing exits opened",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.58"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[0].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.64",
-      "quote": "highest altitude of about 3,060 feet",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.64"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[0].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.65",
-      "quote": "125 KCAS with a pitch angle of 9.5°",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.65"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[1].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.20",
-      "quote": "turn right 280°",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.20"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[1].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.20",
-      "quote": "lost radar contact",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.20"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[2].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.71",
-      "quote": "returning to LGA was not possible",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.71"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[2].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.72",
-      "quote": "too far away, too low, and too slow",
+      "path": "timeline_events[14].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.19",
+      "quote": "At 15:29:49, as the airplane was descending through 270 ft, the flap handle was moved to conf2.",
       "status": "verified_normalized",
       "exact": false,
       "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.72"
+        "p.19"
       ],
       "note": ""
     },
     {
-      "path": "narrative_tracks[3].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.67",
-      "quote": "eight of the 15 runs",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "path": "timeline_events[14].evidence[1]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.19",
+      "quote": "Following the flap deployment at 15:29:49, and during the final descent to the water, the airspeed decayed from about 194 KCAS to 125 KCAS at touchdown.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.67"
+        "p.19"
       ],
       "note": ""
     },
     {
-      "path": "contradictions[0].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
+      "path": "timeline_events[15].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
       "loc": "p.19",
-      "quote": "flight number was 1549 not 1539",
+      "quote": "As the flaps deployed, the airplane descended to about 210 ft and then climbed briefly, reaching 360 ft at 15:30:16, before descending again.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[16].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.19",
+      "quote": "The airplane touched down on the Hudson at 15:30:43, under the following conditions:",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
@@ -586,126 +568,545 @@
       "note": ""
     },
     {
-      "path": "contradictions[0].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.189",
-      "quote": "Cactus fifteen thirty nine",
+      "path": "timeline_events[16].evidence[1]",
+      "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.158",
+      "quote": "1530:43 – Time of initial impact with water on FDR",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.158"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[0].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "Between 15:29:00 and 15:30:00, the airplane descended from 1200 ft to 200 ft, and the airspeed stabilized between 185 and 193 KCAS.",
       "status": "verified_normalized",
       "exact": false,
       "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.19",
-        "p.189"
+        "p.18"
       ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[1].evidence[0]",
+      "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+      "loc": "p.54",
+      "quote": "there was a large explosion and sitting on the left-hand side, I was able to see out the window and I quickly, like most of the passengers, was startled because the plane shuddered and the engine, the left engine, was on fire.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[2].evidence[0]",
+      "doc_id": "111_Transcript_-_Public_Hearing_Day_2_06_10_09.pdf",
+      "loc": "p.423",
+      "quote": "From cabin standpoint it was not a ditching, because there was no time to prepare for it.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[3].evidence[0]",
+      "doc_id": "082_Structres_7H_-_A320_Ditchimg_Requirements_Airbus_Substantiation_and_a_Comparative_Asse.pdf",
+      "loc": "p.12",
+      "quote": "The sink rate of US AIR 1549 was much higher than that assumed for the aircraft certification (13 ft/s instead of 3.5 ft/s), leading to external pressures acting on the fuselage estimated to be greater than twice the certification values",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.12"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[0]",
+      "doc_id": "052_Survival_Factors_6G_-_Attachment_6_-_Airbus_Document_Getting_to_Grips_with_Cabin_Safet.pdf",
+      "loc": "p.2",
+      "quote": "The definition of ditching is “A deliberate emergency landing on water, were the aircraft touches down under control”.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.2"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[1]",
+      "doc_id": "111_Transcript_-_Public_Hearing_Day_2_06_10_09.pdf",
+      "loc": "p.423",
+      "quote": "From cabin standpoint it was not a ditching, because there was no time to prepare for it.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
       "note": ""
     },
     {
       "path": "contradictions[0].evidence[2]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.44",
-      "quote": "Cactus 1549",
+      "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+      "loc": "p.148",
+      "quote": "is a planned event with time to go through all the procedures.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.44"
-      ],
-      "note": "very short quote"
-    },
-    {
-      "path": "contradictions[1].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.71",
-      "quote": "returning to LGA was not possible",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.71"
+        "p.148"
       ],
       "note": ""
     },
     {
-      "path": "contradictions[1].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.67",
-      "quote": "eight of the 15 runs",
-      "status": "verified_exact",
-      "exact": true,
+      "path": "contradictions[1].evidence[0]",
+      "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+      "loc": "p.17",
+      "quote": "The birds struck the aircraft at an altitude of about 2700 feet.",
+      "status": "not_found",
+      "exact": false,
       "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[1]",
+      "doc_id": "102_Wildlife_Factors_16A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.4",
+      "quote": "the initiating event occurred at a distance of 4.3 miles from LaGuardia Airport at an altitude of 2,818 feet above ground level (AGL).",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.67"
+        "p.4"
       ],
       "note": ""
     },
     {
       "path": "contradictions[1].evidence[2]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.67",
-      "quote": "after a 35-second delay",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "as the airplane was climbing through 2750 ft",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.66",
-        "p.67"
+        "p.18"
       ],
       "note": ""
     },
     {
       "path": "contradictions[2].evidence[0]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.20",
-      "quote": "coming back up a little bit",
-      "status": "loc_mismatch",
-      "exact": true,
+      "doc_id": "111_Transcript_-_Public_Hearing_Day_2_06_10_09.pdf",
+      "loc": "p.134",
+      "quote": "Although the flight crew handled it well, there was a problem with the procedures that they were supposed to be using.",
+      "status": "not_found",
+      "exact": false,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
-      "found_locs": [
-        "p.192"
-      ],
+      "found_locs": [],
       "note": ""
     },
     {
       "path": "contradictions[2].evidence[1]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.72",
-      "quote": "N2 speed was about 83 percent",
-      "status": "verified_exact",
-      "exact": true,
+      "doc_id": "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+      "loc": "p.147",
+      "quote": "I look at the Threat and Error Management that was employed by our crew as textbook",
+      "status": "not_found",
+      "exact": false,
       "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[0].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "The airplane started its takeoff roll from runway 4 at about 15:25:04, lifting off about 36 seconds later.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.72"
+        "p.18"
       ],
       "note": ""
     },
     {
-      "path": "contradictions[2].evidence[2]",
-      "doc_id": "NTSB-AAR-1003",
-      "loc": "p.197",
-      "quote": "no relight.",
+      "path": "forensic_replay.keyframes[1].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "lifting off about 36 seconds later.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.18"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[2].evidence[0]",
+      "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "loc": "p.6",
+      "quote": "instructed to fly heading 360 after departure and climb to 5,000 feet.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.197"
+        "p.6"
       ],
-      "note": "very short quote"
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[3].evidence[0]",
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.37",
+      "quote": "flaps up please, after takeoff checklist.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.37"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[4].evidence[0]",
+      "doc_id": "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "loc": "p.6",
+      "quote": "The captain stated that he looked up and saw birds that filled his field of view.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.6"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[5].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "At 15:27:11.4, as the airplane was climbing through 2750 ft, and crossing a line of primary returns detected by the EWR ASR-9, the CVR recorded the “sound of thump/thud(s) followed by [a] shuddering sound.”",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[5].evidence[1]",
+      "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+      "loc": "p.6",
+      "quote": "The bird remains and feathers were identified as being from the species Branta canadensis, or as commonly referred to as a Canada goose.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.6"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[6].evidence[0]",
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.38",
+      "quote": "we got one rol- both of 'em rolling back.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.38"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[6].evidence[1]",
+      "doc_id": "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+      "loc": "p.23",
+      "quote": "After the bird ingestion, the maximum airspeed achieved was about 214 knots, which was insufficient to achieve a windmill relight",
+      "status": "loc_mismatch",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "p.24"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[7].evidence[0]",
+      "doc_id": "007_Operations_Human_Performance_2B_-_Attachment_1_Interviews_with_Flight_Crew.pdf",
+      "loc": "p.12",
+      "quote": "He said “my aircraft” and assumed pilot flying duties.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.12"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[8].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "until 15:27:30, when the altitude peaked at about 3060 ft, at an airspeed of about 185 KCAS.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.18"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[9].evidence[0]",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.4",
+      "quote": "instructed the flight to turn left heading 220.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.4"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[10].evidence[0]",
+      "doc_id": "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.4",
+      "quote": "We’re unable, we may end up in the Hudson [River].",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.4"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[11].evidence[0]",
+      "doc_id": "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.43",
+      "quote": "this is the Captain brace for impact.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.43"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[12].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.19",
+      "quote": "At 15:29:49, as the airplane was descending through 270 ft, the flap handle was moved to conf2.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[13].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.19",
+      "quote": "As the flaps deployed, the airplane descended to about 210 ft and then climbed briefly, reaching 360 ft at 15:30:16, before descending again.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[14].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.18",
+      "quote": "Starting at about 15:30:36, at a radio altitude of about 100 ft, the FDR records a progressive pull on the left longitudinal side stick",
+      "status": "loc_mismatch",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "p.16"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[15].evidence[0]",
+      "doc_id": "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.19",
+      "quote": "The airplane touched down on the Hudson at 15:30:43, under the following conditions:",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.19"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[15].evidence[1]",
+      "doc_id": "082_Structres_7H_-_A320_Ditchimg_Requirements_Airbus_Substantiation_and_a_Comparative_Asse.pdf",
+      "loc": "p.12",
+      "quote": "The sink rate of US AIR 1549 was much higher than that assumed for the aircraft certification (13 ft/s instead of 3.5 ft/s), leading to external pressures acting on the fuselage estimated to be greater than twice the certification values",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.12"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[15].evidence[2]",
+      "doc_id": "082_Structres_7H_-_A320_Ditchimg_Requirements_Airbus_Substantiation_and_a_Comparative_Asse.pdf",
+      "loc": "p.12",
+      "quote": "The fuselage did not break-up on impact or post impact motion in the water, thus maintaining a safe, protective environment for the passengers",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.12"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[16].evidence[0]",
+      "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.158",
+      "quote": "1530:58 – Left overwing exits opened",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.158"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[16].evidence[1]",
+      "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.158",
+      "quote": "1531:26 – 1L slide/raft began to inflate",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.158"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[17].evidence[0]",
+      "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.157",
+      "quote": "32 occupants (29 passengers and 3 crewmembers) were rescued from the 1L raft.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.157"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[17].evidence[1]",
+      "doc_id": "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+      "loc": "p.159",
+      "quote": "The cabin of the airplane was intact and no crew or passenger seats were dislodged.",
+      "status": "loc_mismatch",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "p.158"
+      ],
+      "note": ""
     }
   ]
 }

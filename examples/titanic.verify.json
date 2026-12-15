@@ -1,20 +1,19 @@
 {
-  "scene": "examples/titanic_v2.scene.json",
+  "scene": "examples/titanic.scene.json",
   "corpus": "data/blinded/titanic.txt",
   "summary": {
-    "total": 55,
-    "exact_quote": 47,
-    "normalized_quote": 1,
-    "doc_match": 52,
-    "loc_match": 34,
-    "verified": 34,
-    "verification_rate": 0.6182,
+    "total": 87,
+    "exact_quote": 67,
+    "normalized_quote": 3,
+    "doc_match": 84,
+    "loc_match": 27,
+    "verified": 27,
+    "verification_rate": 0.3103,
     "by_status": {
-      "verified_exact": 33,
-      "loc_mismatch": 14,
-      "doc_mismatch": 3,
-      "verified_normalized": 1,
-      "not_found": 4
+      "verified_exact": 27,
+      "loc_mismatch": 43,
+      "not_found": 14,
+      "doc_mismatch": 3
     }
   },
   "results": [
@@ -22,7 +21,7 @@
       "path": "landmarks[0].evidence[0]",
       "doc_id": "BOT-D01-Order",
       "loc": "L1-L35",
-      "quote": "in or near latitude 41° 46' N., longitude 50° 14' W.",
+      "quote": "latitude 41° 46' N., longitude 50° 14' W.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
@@ -35,262 +34,232 @@
     },
     {
       "path": "landmarks[1].evidence[0]",
-      "doc_id": "BOT-D02-Scarrott01",
-      "loc": "L1-L169",
-      "quote": "I saw an iceberg that I took it we had struck.",
+      "doc_id": "US-D17-KnappMemo02",
+      "loc": "L1-L24",
+      "quote": "ice barrier into which the Titanic undoubtedly steamed",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "L1-L169"
+        "L1-L24"
       ],
       "note": ""
     },
     {
       "path": "landmarks[2].evidence[0]",
-      "doc_id": "US-D17-KnappMemo01",
-      "loc": "L1-L43",
-      "quote": "encountered heavy packed field ice, extending north and south as far as the eye could see and about 5 miles wide",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L1-L43"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[3].evidence[0]",
-      "doc_id": "US-D17-KnappMemo03",
-      "loc": "L1-L128",
-      "quote": "10.30 p. m. (N. Y., 8.40), 42º 5' N., 50º 7' W.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L1-L128"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[4].evidence[0]",
-      "doc_id": "US-D01-Rostron01",
-      "loc": "L289-L417",
-      "quote": "I stopped my engines at 4 o'clock, and I was then close to the first boat.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L177-L307"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[5].evidence[0]",
-      "doc_id": "US-D01-Rostron01",
-      "loc": "L1-L176",
-      "quote": "We saw nothing except one body.",
+      "doc_id": "US-D08-Lord01",
+      "loc": "L568-L808",
+      "quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
       "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [
-        "L177-L307"
+        "L809-L1060"
       ],
       "note": ""
     },
     {
       "path": "entities[0].evidence[0]",
-      "doc_id": "BOT-D02",
-      "loc": "L1-L116",
-      "quote": "She was a triple-screw steamer, a British steamship built by Harland and Wolff, Limited, at Belfast, for service in the White Star Line between Southampton and New York.",
+      "doc_id": "US-D01-Ismay01",
+      "loc": "L1-L209",
+      "quote": "She was the latest thing in the art of shipbuilding; absolutely no money was spared in her construction.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "L1-L116"
+        "L1-L209"
       ],
       "note": ""
     },
     {
       "path": "entities[1].evidence[0]",
-      "doc_id": "BOT-D02-Scarrott01",
-      "loc": "L1-L169",
-      "quote": "I saw an iceberg that I took it we had struck.",
-      "status": "verified_exact",
+      "doc_id": "BOT-D15-Fleet01",
+      "loc": "L1-L188",
+      "quote": "Well a black object.",
+      "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
+      "loc_ok": false,
       "found_locs": [
-        "L1-L169"
+        "L189-L356"
       ],
       "note": ""
     },
     {
       "path": "entities[2].evidence[0]",
       "doc_id": "US-D08-Lord01",
-      "loc": "L1-L305",
-      "quote": "The Leyland Line.",
+      "loc": "L568-L808",
+      "quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
       "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [
-        "L1061-L1273"
-      ],
-      "note": ""
-    },
-    {
-      "path": "entities[3].evidence[0]",
-      "doc_id": "US-D01-Rostron01",
-      "loc": "L1-L176",
-      "quote": "I am now captain of the Carpathia, Cunard Line.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L1-L176"
+        "L809-L1060"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[0].evidence[0]",
-      "doc_id": "BOT-D10-Barr01",
-      "loc": "L1-L68",
-      "quote": "West-bound steamers report bergs, growlers and field ice in 42 N. from 49 to 51 W.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "BOT-D13-Boxhall01",
+      "loc": "L1-L156",
+      "quote": "I allowed 22 knots, and I thought that was about correct.",
+      "status": "loc_mismatch",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
-      "loc_ok": true,
+      "loc_ok": false,
       "found_locs": [
-        "L1-L68"
+        "L1148-L1272"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[0].evidence[1]",
-      "doc_id": "BOT-D30-Arguments01",
-      "loc": "L1-L111",
-      "quote": "When the \"Titanic\" got that message, that is to say, at 9 in the morning of Sunday, the 14th April, she was in longitude 43.50 W. and 43.35 N.",
-      "status": "doc_mismatch",
-      "exact": false,
-      "normalized": false,
-      "doc_ok": false,
-      "loc_ok": false,
-      "found_locs": [],
-      "note": "quote found in BOT-D30"
-    },
-    {
-      "path": "timeline_events[1].evidence[0]",
-      "doc_id": "BOT-D13-Boxhall01",
-      "loc": "L1-L156",
-      "quote": "The course was altered at 5.50.",
-      "status": "verified_exact",
+      "path": "timeline_events[1].sightlines[0].evidence[0]",
+      "doc_id": "BOT-D15-Fleet01",
+      "loc": "L1-L188",
+      "quote": "Right ahead.",
+      "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
+      "loc_ok": false,
       "found_locs": [
-        "L1-L156"
+        "L189-L356"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[1].evidence[0]",
+      "doc_id": "BOT-D15-Fleet01",
+      "loc": "L1-L188",
+      "quote": "I struck three bells.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L189-L356"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[2].evidence[0]",
-      "doc_id": "BOT-D02",
-      "loc": "L139-L200",
-      "quote": "it must have been about 11.40 that the casualty happened, at night.",
+      "doc_id": "BOT-D03-Hichens01",
+      "loc": "L1-L211",
+      "quote": "Just as she struck I had the order \"Hard-a-starboard\" when she struck.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "L139-L200"
+        "L1-L211"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[3].evidence[0]",
-      "doc_id": "BOT-D03-Hichens01",
-      "loc": "L1-L211",
-      "quote": "Three gongs from the crow's-nest, Sir.",
-      "status": "loc_mismatch",
+      "doc_id": "BOT-D03-Barrett01",
+      "loc": "L1-L182",
+      "quote": "Water came pouring in two feet above the stokehold plate; the ship's side was torn from the third stokehold to the foreward end.",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
-        "L212-L409"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[3].evidence[1]",
-      "doc_id": "BOT-D03-Hichens01",
-      "loc": "L1-L211",
-      "quote": "Iceberg right ahead.",
-      "status": "loc_mismatch",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": false,
-      "found_locs": [
-        "L212-L409"
+        "L1-L182"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[4].evidence[0]",
       "doc_id": "BOT-D13-Boxhall01",
-      "loc": "L1-L156",
-      "quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
+      "loc": "L157-L270",
+      "quote": "I hard-a-starboarded and reversed the engines",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "L1-L156"
+        "L157-L270"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[5].evidence[0]",
-      "doc_id": "US-D02-Bride01",
-      "loc": "L1-L336",
-      "quote": "C.Q.D. about half a dozen times; M.G.Y. half a dozen times.",
+      "doc_id": "BOT-D03-Hichens01",
+      "loc": "L1-L211",
+      "quote": "Close the emergency doors.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[5].evidence[1]",
+      "doc_id": "BOT-D13-Boxhall01",
+      "loc": "L157-L270",
+      "quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
       "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [
-        "L1596-L1896"
+        "L1-L156"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[5].evidence[1]",
+      "path": "timeline_events[6].evidence[0]",
+      "doc_id": "BOT-D04-Poingdestre01",
+      "loc": "L216-L407",
+      "quote": "He said about 7 feet, Sir.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L216-L407"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[7].evidence[0]",
+      "doc_id": "BOT-D05-Dillon01",
+      "loc": "L217-L411",
+      "quote": "We lifted up the watertight doors and opened them again.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L1-L216"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[8].evidence[0]",
       "doc_id": "US-D10-PVMT01",
       "loc": "L1-L208",
-      "quote": "Titanic sending C.Q.D.",
+      "quote": "Titanic sending C.Q.D. Answer him",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
@@ -302,35 +271,50 @@
       "note": ""
     },
     {
-      "path": "timeline_events[6].evidence[0]",
-      "doc_id": "US-D05-Rowe01",
-      "loc": "L1-L221",
-      "quote": "I assisted the officer to fire them, and was firing the distress signals until about five and twenty minutes after 1.",
-      "status": "doc_mismatch",
-      "exact": false,
-      "normalized": false,
-      "doc_ok": false,
-      "loc_ok": false,
-      "found_locs": [],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[7].evidence[0]",
-      "doc_id": "BOT-D07-Lord01",
-      "loc": "L195-L395",
-      "quote": "He said he saw a white rocket.",
+      "path": "timeline_events[9].sightlines[0].evidence[0]",
+      "doc_id": "US-D03-Boxhall01",
+      "loc": "L295-L555",
+      "quote": "I saw his masthead lights and I saw his side light.",
       "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [
-        "L396-L588"
+        "L2813-L3121"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[8].evidence[0]",
+      "path": "timeline_events[9].evidence[0]",
+      "doc_id": "BOT-D15-Rowe01",
+      "loc": "L1-L175",
+      "quote": "firing the distress signals until about five and twenty minutes after 1.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[10].sightlines[0].evidence[0]",
+      "doc_id": "US-D05-Fleet01",
+      "loc": "L1-L290",
+      "quote": "A bright light on the port bow, sir.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L1-L290"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[10].evidence[0]",
       "doc_id": "BOT-D13-Pitman01",
       "loc": "L1-L163",
       "quote": "No. 7 was before; it was the first boat launched on the starboard side.",
@@ -345,38 +329,96 @@
       "note": ""
     },
     {
-      "path": "timeline_events[9].evidence[0]",
-      "doc_id": "BOT-D15-Hendrickson01",
-      "loc": "L1-L180",
-      "quote": "About 12 or 13, I think.",
-      "status": "doc_mismatch",
-      "exact": false,
+      "path": "timeline_events[11].evidence[0]",
+      "doc_id": "BOT-D35-Arguments04",
+      "loc": "L1-L56",
+      "quote": "boat was lowered with 12 persons in it instead of 40",
+      "status": "loc_mismatch",
+      "exact": true,
       "normalized": false,
-      "doc_ok": false,
+      "doc_ok": true,
       "loc_ok": false,
-      "found_locs": [],
-      "note": "quote found in BOT-D05-Hendrickson01"
+      "found_locs": [
+        "L63-L80"
+      ],
+      "note": ""
     },
     {
-      "path": "timeline_events[10].evidence[0]",
-      "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L852-L983",
-      "quote": "The ship did not and could not have broken in two.",
+      "path": "timeline_events[12].evidence[0]",
+      "doc_id": "US-D10-PVMT01",
+      "loc": "L1-L208",
+      "quote": "M.G.Y. says C.Q.D. engine room flooded.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
+        "L1-L208"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[13].evidence[0]",
+      "doc_id": "BOT-D28-Rostron01",
+      "loc": "L144-L288",
+      "quote": "Engine room full up to boilers.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L144-L288"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[14].sightlines[0].evidence[0]",
+      "doc_id": "BOT-D09-Bright01",
+      "loc": "L993-L1118",
+      "quote": "The lights were burning in the afterpart of the ship.",
+      "status": "doc_mismatch",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": false,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": "quote found in US-D09-Bright01"
+    },
+    {
+      "path": "timeline_events[14].evidence[0]",
+      "doc_id": "BOT-D09-Bright01",
+      "loc": "L993-L1118",
+      "quote": "The lights went out after we got away.",
+      "status": "doc_mismatch",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": false,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": "quote found in US-D09-Bright01"
+    },
+    {
+      "path": "timeline_events[15].evidence[0]",
+      "doc_id": "BOT-D12-Lightoller01",
+      "loc": "L4054-L4213",
+      "quote": "the forward funnel fell down.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
         "L852-L983"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[11].evidence[0]",
+      "path": "timeline_events[15].evidence[1]",
       "doc_id": "US-D07-Buley01",
-      "loc": "L646-L859",
-      "quote": "She parted in two.",
+      "loc": "L647-L859",
+      "quote": "she parted in two",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
@@ -388,62 +430,103 @@
       "note": ""
     },
     {
-      "path": "timeline_events[12].evidence[0]",
-      "doc_id": "BOT-D01-Order",
-      "loc": "L1-L35",
-      "quote": "and at about 2 a.m. on the following day foundered in about the same locality, and loss of life thereby ensued or occurred.",
+      "path": "timeline_events[15].evidence[2]",
+      "doc_id": "BOT-D12-Lightoller01",
+      "loc": "L984-L1112",
+      "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L852-L983"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[16].evidence[0]",
+      "doc_id": "US-D07-Crowe01",
+      "loc": "L558-L728",
+      "quote": "broke clean in two, probably two-thirds of the length of the ship.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L358-L557"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[16].evidence[1]",
+      "doc_id": "BOT-D12-Lightoller01",
+      "loc": "L984-L1112",
+      "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L852-L983"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[17].evidence[0]",
+      "doc_id": "US-D01-Ismay01",
+      "loc": "L1-L209",
+      "quote": "The ship sank, I am told, at 2:20.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "L1-L35"
+        "L1-L209"
       ],
       "note": ""
     },
     {
-      "path": "timeline_events[13].evidence[0]",
+      "path": "timeline_events[17].evidence[1]",
       "doc_id": "BOT-D13-Lowe01",
-      "loc": "L653-L813",
-      "quote": "Because it would have been suicide to go back there until the people had thinned out.",
-      "status": "loc_mismatch",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": false,
-      "found_locs": [
-        "L497-L652"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[14].evidence[0]",
-      "doc_id": "US-D01-Rostron01",
-      "loc": "L289-L417",
-      "quote": "At 4 o'clock I stopped. At 4:10 I got the first boat alongside.",
-      "status": "verified_normalized",
+      "loc": "L814-L839",
+      "quote": "She went down head first and inclined at an angle.",
+      "status": "not_found",
       "exact": false,
-      "normalized": true,
+      "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L177-L307"
-      ],
+      "loc_ok": false,
+      "found_locs": [],
       "note": ""
     },
     {
-      "path": "timeline_events[15].evidence[0]",
+      "path": "timeline_events[18].sightlines[0].evidence[0]",
       "doc_id": "US-D08-Lord01",
-      "loc": "L1-L305",
-      "quote": "8.30, stopped close to steamship Carpathia.",
+      "loc": "L568-L808",
+      "quote": "I could see her green light then.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[18].evidence[0]",
+      "doc_id": "BOT-D07-Stone01",
+      "loc": "L205-L363",
+      "quote": "They had the appearance of white rockets bursting in the sky.",
       "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [
-        "L306-L567"
+        "L1-L204"
       ],
       "note": ""
     },
@@ -451,37 +534,37 @@
       "path": "narrative_tracks[0].evidence[0]",
       "doc_id": "BOT-D13-Boxhall01",
       "loc": "L1-L156",
-      "quote": "The course was altered at 5.50.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "quote": "I allowed 22 knots, and I thought that was about correct.",
+      "status": "loc_mismatch",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
-      "loc_ok": true,
+      "loc_ok": false,
       "found_locs": [
-        "L1-L156"
+        "L1148-L1272"
       ],
       "note": ""
     },
     {
       "path": "narrative_tracks[0].evidence[1]",
-      "doc_id": "BOT-D02",
-      "loc": "L139-L200",
-      "quote": "it must have been about 11.40 that the casualty happened, at night.",
+      "doc_id": "US-D10-PVMT01",
+      "loc": "L1-L208",
+      "quote": "Titanic sending C.Q.D. Answer him",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "L139-L200"
+        "L1-L208"
       ],
       "note": ""
     },
     {
       "path": "narrative_tracks[1].evidence[0]",
       "doc_id": "US-D07-Buley01",
-      "loc": "L646-L859",
-      "quote": "She parted in two.",
+      "loc": "L647-L859",
+      "quote": "she parted in two",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
@@ -493,15 +576,30 @@
       "note": ""
     },
     {
-      "path": "narrative_tracks[2].evidence[0]",
-      "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L852-L983",
-      "quote": "The ship did not and could not have broken in two.",
-      "status": "verified_exact",
+      "path": "narrative_tracks[1].evidence[1]",
+      "doc_id": "US-D07-Crowe01",
+      "loc": "L558-L728",
+      "quote": "broke clean in two, probably two-thirds of the length of the ship.",
+      "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L358-L557"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[2].evidence[0]",
+      "doc_id": "BOT-D12-Lightoller01",
+      "loc": "L984-L1112",
+      "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
       "found_locs": [
         "L852-L983"
       ],
@@ -509,160 +607,115 @@
     },
     {
       "path": "narrative_tracks[3].evidence[0]",
-      "doc_id": "US-D08-Lord01",
-      "loc": "L1-L305",
-      "quote": "The officer on watch saw some signals, but he said they were not distress signals.",
-      "status": "loc_mismatch",
+      "doc_id": "US-D10-PVMT01",
+      "loc": "L1-L208",
+      "quote": "M.G.Y. says C.Q.D. engine room flooded.",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
-        "L1274-L1435"
+        "L1-L208"
       ],
       "note": ""
     },
     {
       "path": "narrative_tracks[4].evidence[0]",
-      "doc_id": "BOT-D36-Arguments03",
-      "loc": "L105-L166",
-      "quote": "I think we are all of opinion that the distress rockets that were seen from the \"Californian\" were the distress signals of the \"Titanic.\"",
-      "status": "verified_exact",
-      "exact": true,
+      "doc_id": "BOT-D34-Arguments02",
+      "loc": "L1-L27",
+      "quote": "If the speed had been one-half or less than one-half the probability is that this catastrophe would have been averted.",
+      "status": "not_found",
+      "exact": false,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L105-L166"
-      ],
+      "loc_ok": false,
+      "found_locs": [],
       "note": ""
     },
     {
       "path": "narrative_tracks[5].evidence[0]",
-      "doc_id": "BOT-D21-Hayes01",
-      "loc": "L1-L152",
-      "quote": "We go full speed whether there is ice reported or not.",
+      "doc_id": "US-D08-Lord01",
+      "loc": "L568-L808",
+      "quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L809-L1060"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[5].evidence[1]",
+      "doc_id": "US-D08-EvansCF01",
+      "loc": "L1-L218",
+      "quote": "Shut up, shut up, I am busy; I am working Cape Race.",
       "status": "not_found",
       "exact": false,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[5].evidence[2]",
+      "doc_id": "BOT-D08-Groves01",
+      "loc": "L1-L190",
+      "quote": "she is evidently a passenger steamer coming up on us.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L191-L353"
+      ],
       "note": ""
     },
     {
       "path": "narrative_tracks[6].evidence[0]",
-      "doc_id": "US-D09-Moore01",
-      "loc": "L1-L169",
-      "quote": "It would be most unwise to go that speed at nighttime.",
-      "status": "not_found",
-      "exact": false,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": false,
-      "found_locs": [],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[7].evidence[0]",
-      "doc_id": "BOT-D05-Cavell01",
-      "loc": "L625-L840",
-      "quote": "We took in about sixty, Sir.",
+      "doc_id": "BOT-D10-Symons01",
+      "loc": "L1-L174",
+      "quote": "From 14 to 20.",
       "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [
-        "L407-L624"
+        "L1482-L1602"
       ],
       "note": ""
     },
     {
-      "path": "narrative_tracks[8].evidence[0]",
-      "doc_id": "BOT-D06-Rule01",
-      "loc": "L546-L710",
-      "quote": "Four or five women and three children.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L546-L710"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[9].evidence[0]",
-      "doc_id": "BOT-D02-Jewell01",
-      "loc": "L376-L545",
-      "quote": "I know we were the first on our side.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L376-L545"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[10].evidence[0]",
-      "doc_id": "BOT-D09-Mackay01",
-      "loc": "L370-L557",
-      "quote": "I beg to differ.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L370-L557"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[11].evidence[0]",
-      "doc_id": "US-D01-Rostron01",
-      "loc": "L1-L176",
-      "quote": "Immediately on getting the message, I gave the order to turn the ship around",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L1-L176"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[11].evidence[1]",
-      "doc_id": "US-D01-Rostron01",
-      "loc": "L1-L176",
-      "quote": "No, it was 58 miles, and it took us three and a half hours.",
+      "path": "narrative_tracks[6].evidence[1]",
+      "doc_id": "BOT-D10-Duff-Gordon01",
+      "loc": "L428-L439",
+      "quote": "I will give you a fiver each to start a new kit.",
       "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [
-        "L177-L307"
+        "L293-L427"
       ],
       "note": ""
     },
     {
       "path": "contradictions[0].evidence[0]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L852-L983",
-      "quote": "The ship did not and could not have broken in two.",
-      "status": "verified_exact",
+      "loc": "L984-L1112",
+      "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+      "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
+      "loc_ok": false,
       "found_locs": [
         "L852-L983"
       ],
@@ -671,8 +724,8 @@
     {
       "path": "contradictions[0].evidence[1]",
       "doc_id": "US-D07-Buley01",
-      "loc": "L646-L859",
-      "quote": "She parted in two.",
+      "loc": "L647-L859",
+      "quote": "she parted in two",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
@@ -684,9 +737,24 @@
       "note": ""
     },
     {
+      "path": "contradictions[0].evidence[2]",
+      "doc_id": "US-D07-Crowe01",
+      "loc": "L558-L728",
+      "quote": "broke clean in two, probably two-thirds of the length of the ship.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L358-L557"
+      ],
+      "note": ""
+    },
+    {
       "path": "contradictions[1].evidence[0]",
       "doc_id": "US-D08-Lord01",
-      "loc": "L1-L305",
+      "loc": "L568-L808",
       "quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
       "status": "loc_mismatch",
       "exact": true,
@@ -700,133 +768,524 @@
     },
     {
       "path": "contradictions[1].evidence[1]",
-      "doc_id": "BOT-D36-Arguments03",
-      "loc": "L105-L166",
+      "doc_id": "BOT-D36-Arguments02",
+      "loc": "L1-L125",
       "quote": "I should put it at something like seven or eight.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L105-L166"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[2].evidence[0]",
-      "doc_id": "BOT-D07-Stone01",
-      "loc": "L1-L204",
-      "quote": "I knew they were signals of some sort.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L1-L204"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[2].evidence[1]",
-      "doc_id": "BOT-D36-Arguments03",
-      "loc": "L105-L166",
-      "quote": "I think we are all of opinion that the distress rockets that were seen from the \"Californian\" were the distress signals of the \"Titanic.\"",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "L105-L166"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[3].evidence[0]",
-      "doc_id": "BOT-D21-Hayes01",
-      "loc": "L1-L152",
-      "quote": "We go full speed whether there is ice reported or not.",
-      "status": "not_found",
-      "exact": false,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": false,
-      "found_locs": [],
-      "note": ""
-    },
-    {
-      "path": "contradictions[3].evidence[1]",
-      "doc_id": "US-D09-Moore01",
-      "loc": "L1-L169",
-      "quote": "It would be most unwise to go that speed at nighttime.",
-      "status": "not_found",
-      "exact": false,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": false,
-      "found_locs": [],
-      "note": ""
-    },
-    {
-      "path": "contradictions[4].evidence[0]",
-      "doc_id": "BOT-D05-Cavell01",
-      "loc": "L625-L840",
-      "quote": "We took in about sixty, Sir.",
       "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
       "found_locs": [
-        "L407-L624"
+        "L415-L476"
       ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[2]",
+      "doc_id": "BOT-D07-Stone01",
+      "loc": "L205-L363",
+      "quote": "They had the appearance of white rockets bursting in the sky.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L1-L204"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[2].evidence[0]",
+      "doc_id": "BOT-D12-Lightoller01",
+      "loc": "L1-L129",
+      "quote": "I have never known speed to be reduced in any ship I have ever been in in the North Atlantic in clear weather, not on account of ice.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "contradictions[2].evidence[1]",
+      "doc_id": "BOT-D34-Arguments02",
+      "loc": "L1-L27",
+      "quote": "If the speed had been one-half or less than one-half the probability is that this catastrophe would have been averted.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "contradictions[3].evidence[0]",
+      "doc_id": "BOT-D10-Symons01",
+      "loc": "L1-L174",
+      "quote": "From 14 to 20.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L1482-L1602"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[3].evidence[1]",
+      "doc_id": "BOT-D35-Arguments04",
+      "loc": "L1-L56",
+      "quote": "boat was lowered with 12 persons in it instead of 40",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L63-L80"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[3].evidence[2]",
+      "doc_id": "BOT-D10-Duff-Gordon01",
+      "loc": "L428-L439",
+      "quote": "I will give you a fiver each to start a new kit.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L293-L427"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[4].evidence[0]",
+      "doc_id": "BOT-D14-Turnbull04",
+      "loc": "L1-L159",
+      "quote": "Office sent to, M.G.Y.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
       "note": ""
     },
     {
       "path": "contradictions[4].evidence[1]",
-      "doc_id": "BOT-D06-Rule01",
-      "loc": "L546-L710",
-      "quote": "Four or five women and three children.",
-      "status": "verified_exact",
+      "doc_id": "BOT-D14-Turnbull01",
+      "loc": "L427-L587",
+      "quote": "Reply received, thanks.",
+      "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
+      "loc_ok": false,
       "found_locs": [
-        "L546-L710"
+        "L708-L870"
       ],
       "note": ""
     },
     {
+      "path": "contradictions[4].evidence[2]",
+      "doc_id": "BOT-D14-Boxhall01",
+      "loc": "L1-L145",
+      "quote": "I never heard anything of the \"Mesaba's\" message until the night we arrived in New York on the \"Carpathia\"",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
       "path": "contradictions[5].evidence[0]",
-      "doc_id": "BOT-D02-Jewell01",
-      "loc": "L376-L545",
-      "quote": "I know we were the first on our side.",
-      "status": "verified_exact",
+      "doc_id": "BOT-D35-Arguments03",
+      "loc": "L1-L61",
+      "quote": "there were 711 persons saved in the boats",
+      "status": "loc_mismatch",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
+      "loc_ok": false,
       "found_locs": [
-        "L376-L545"
+        "L295-L354"
       ],
       "note": ""
     },
     {
       "path": "contradictions[5].evidence[1]",
-      "doc_id": "BOT-D09-Mackay01",
-      "loc": "L370-L557",
-      "quote": "I beg to differ.",
+      "doc_id": "US-D01-Rostron01",
+      "loc": "L1-L176",
+      "quote": "705 was the number of survivors",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[0].evidence[0]",
+      "doc_id": "BOT-D13-Boxhall01",
+      "loc": "L1-L156",
+      "quote": "I allowed 22 knots, and I thought that was about correct.",
+      "status": "loc_mismatch",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L1148-L1272"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[1].evidence[0]",
+      "doc_id": "BOT-D15-Fleet01",
+      "loc": "L1-L188",
+      "quote": "I struck three bells.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L189-L356"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[1].evidence[1]",
+      "doc_id": "BOT-D03-Hichens01",
+      "loc": "L1-L211",
+      "quote": "Just as she struck I had the order \"Hard-a-starboard\" when she struck.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "L370-L557"
+        "L1-L211"
       ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[2].evidence[0]",
+      "doc_id": "BOT-D03-Barrett01",
+      "loc": "L1-L182",
+      "quote": "Water came pouring in two feet above the stokehold plate; the ship's side was torn from the third stokehold to the foreward end.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L1-L182"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[3].evidence[0]",
+      "doc_id": "BOT-D13-Boxhall01",
+      "loc": "L157-L270",
+      "quote": "I hard-a-starboarded and reversed the engines",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L157-L270"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[4].evidence[0]",
+      "doc_id": "BOT-D03-Hichens01",
+      "loc": "L1-L211",
+      "quote": "Close the emergency doors.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[4].evidence[1]",
+      "doc_id": "BOT-D13-Boxhall01",
+      "loc": "L157-L270",
+      "quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L1-L156"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[5].evidence[0]",
+      "doc_id": "BOT-D03-Barrett01",
+      "loc": "L1-L182",
+      "quote": "Water came pouring in two feet above the stokehold plate; the ship's side was torn from the third stokehold to the foreward end.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L1-L182"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[6].evidence[0]",
+      "doc_id": "BOT-D04-Poingdestre01",
+      "loc": "L216-L407",
+      "quote": "He said about 7 feet, Sir.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L216-L407"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[7].evidence[0]",
+      "doc_id": "BOT-D05-Dillon01",
+      "loc": "L217-L411",
+      "quote": "We lifted up the watertight doors and opened them again.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L1-L216"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[8].evidence[0]",
+      "doc_id": "US-D10-PVMT01",
+      "loc": "L1-L208",
+      "quote": "Titanic sending C.Q.D. Answer him",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L1-L208"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[9].evidence[0]",
+      "doc_id": "BOT-D15-Rowe01",
+      "loc": "L1-L175",
+      "quote": "firing the distress signals until about five and twenty minutes after 1.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[10].evidence[0]",
+      "doc_id": "BOT-D13-Pitman01",
+      "loc": "L1-L163",
+      "quote": "No. 7 was before; it was the first boat launched on the starboard side.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L317-L474"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[11].evidence[0]",
+      "doc_id": "BOT-D35-Arguments04",
+      "loc": "L1-L56",
+      "quote": "boat was lowered with 12 persons in it instead of 40",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L63-L80"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[12].evidence[0]",
+      "doc_id": "US-D10-PVMT01",
+      "loc": "L1-L208",
+      "quote": "M.G.Y. says C.Q.D. engine room flooded.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L1-L208"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[13].evidence[0]",
+      "doc_id": "BOT-D28-Rostron01",
+      "loc": "L144-L288",
+      "quote": "Engine room full up to boilers.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L144-L288"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[14].evidence[0]",
+      "doc_id": "BOT-D09-Bright01",
+      "loc": "L993-L1118",
+      "quote": "The lights went out after we got away.",
+      "status": "doc_mismatch",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": false,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": "quote found in US-D09-Bright01"
+    },
+    {
+      "path": "forensic_replay.keyframes[15].evidence[0]",
+      "doc_id": "BOT-D12-Lightoller01",
+      "loc": "L4054-L4213",
+      "quote": "the forward funnel fell down.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L852-L983"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[15].evidence[1]",
+      "doc_id": "US-D07-Buley01",
+      "loc": "L647-L859",
+      "quote": "she parted in two",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L647-L859"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[15].evidence[2]",
+      "doc_id": "BOT-D12-Lightoller01",
+      "loc": "L984-L1112",
+      "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L852-L983"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[16].evidence[0]",
+      "doc_id": "US-D07-Crowe01",
+      "loc": "L558-L728",
+      "quote": "broke clean in two, probably two-thirds of the length of the ship.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L358-L557"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[16].evidence[1]",
+      "doc_id": "BOT-D12-Lightoller01",
+      "loc": "L984-L1112",
+      "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
+      "status": "loc_mismatch",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [
+        "L852-L983"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[17].evidence[0]",
+      "doc_id": "US-D01-Ismay01",
+      "loc": "L1-L209",
+      "quote": "The ship sank, I am told, at 2:20.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L1-L209"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[17].evidence[1]",
+      "doc_id": "BOT-D13-Lowe01",
+      "loc": "L814-L839",
+      "quote": "She went down head first and inclined at an angle.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
       "note": ""
     }
   ]

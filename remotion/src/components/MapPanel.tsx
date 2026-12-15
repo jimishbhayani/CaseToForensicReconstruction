@@ -14,6 +14,52 @@ interface View {
   h: number;
 }
 
+interface LabelRect {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+const rectsOverlap = (a: LabelRect, b: LabelRect, padding = 0): boolean =>
+  a.x1 < b.x2 + padding && a.x2 > b.x1 - padding && a.y1 < b.y2 + padding && a.y2 > b.y1 - padding;
+
+const rectInsideView = (rect: LabelRect, view: View): boolean =>
+  rect.x1 >= view.minX &&
+  rect.x2 <= view.minX + view.w &&
+  rect.y1 >= -(view.minY + view.h) &&
+  rect.y2 <= -view.minY;
+
+/** Approximate the box of an entity name drawn beside its marker. */
+function entityLabelRect(name: string, x: number, y: number, fontSize: number, anchor: 'start' | 'end' = 'start'): LabelRect {
+  const width = name.length * fontSize * 0.56;
+  const offset = 11 * (fontSize / 13);
+  const x1 = anchor === 'end' ? x - offset - width : x + offset;
+  return {
+    x1,
+    x2: x1 + width,
+    y1: y - 10 * (fontSize / 13) - fontSize * 0.8,
+    y2: y - 10 * (fontSize / 13) + fontSize * 0.2,
+  };
+}
+
+/** Short, concise name used in compact mini-maps. */
+function compactEntityName(name: string): string {
+  const base = name.split(' (')[0].trim();
+  return base.length > 26 ? `${base.slice(0, 25)}…` : base;
+}
+
+/** Approximate the box of a centred monospace event caption. */
+function eventLabelRect(text: string, x: number, y: number, fontSize: number): LabelRect {
+  const width = text.length * fontSize * 0.6;
+  return {
+    x1: x - width / 2,
+    x2: x + width / 2,
+    y1: y - 12 * (fontSize / 11.5) - fontSize * 0.8,
+    y2: y - 12 * (fontSize / 11.5) + fontSize * 0.2,
+  };
+}
+
 interface MapPanelProps {
   scene: SceneGraph;
   simTime: number;
@@ -22,6 +68,10 @@ interface MapPanelProps {
   height: number;
   focus: { x: number; y: number } | null;
   contradictionEventIds: Set<string>;
+  /** Keep the full regional view instead of zooming to the focus point. */
+  macroView?: boolean;
+  /** Hide secondary HUD chrome for small embedded maps. */
+  compact?: boolean;
 }
 
 const clampCenter = (value: number, min: number, max: number, size: number): number => {
@@ -37,12 +87,15 @@ export const MapPanel: React.FC<MapPanelProps> = ({
   height,
   focus,
   contradictionEventIds,
+  macroView = false,
+  compact = false,
 }) => {
   const bounds = scene.map_bounds;
   const boundsW = bounds.max_x - bounds.min_x;
   const boundsH = bounds.max_y - bounds.min_y;
   const innerW = width - 2;
-  const innerH = height - 52;
+  const headerH = compact ? 38 : 52;
+  const innerH = height - headerH;
 
   const aspect = innerW / Math.max(1, innerH);
   const fullW = Math.max(boundsW, boundsH * aspect);
@@ -50,7 +103,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({
   const followW = Math.min(fullW, Math.max(boundsW * 0.44, 5000));
   const followH = Math.min(fullH, followW / aspect);
 
-  const intro = smoothstep(0, 58, frame);
+  const intro = macroView ? 0 : smoothstep(0, 58, frame);
   const viewW = fullW + (followW - fullW) * intro;
   const viewH = fullH + (followH - fullH) * intro;
 
@@ -80,44 +133,84 @@ export const MapPanel: React.FC<MapPanelProps> = ({
 
   const labelPlacements = useMemo(() => placeLandmarkLabels(scene.landmarks, u, view), [scene.landmarks, u, view]);
 
+  // In compact mode only the primary vessel/aircraft label and (when it does
+  // not collide with it) the active event label are drawn, so the mini-map
+  // never stacks text over text around the encounter point.
+  const primaryEntity =
+    scene.entities.find((entity) => entity.kind === 'vessel' || entity.kind === 'aircraft') ??
+    focusEntity ??
+    scene.entities[0];
+  const primaryPose = primaryEntity
+    ? entityPose(primaryEntity, entityPoints.get(primaryEntity.id), simTime)
+    : null;
+  const primaryLabelText = primaryEntity ? (compact ? compactEntityName(primaryEntity.name) : primaryEntity.name) : '';
+  const primaryLabelAnchor: 'start' | 'end' =
+    compact && primaryPose && primaryPose.x > view.minX + view.w * 0.58 ? 'end' : 'start';
+  const primaryLabelRect =
+    compact && primaryEntity && primaryPose
+      ? entityLabelRect(primaryLabelText, primaryPose.x, -primaryPose.y, 13 * u, primaryLabelAnchor)
+      : null;
+  const activeEventLabel = active ? `${formatDuration(active.t)} · ${active.event.kind.replaceAll('_', ' ').toUpperCase()}` : null;
+  const activeEventRect =
+    compact && active && activeEventLabel
+      ? eventLabelRect(activeEventLabel, active.event.x, -active.event.y, 11.5 * u)
+      : null;
+  const showActiveEventLabel =
+    !compact ||
+    (activeEventRect != null &&
+      rectInsideView(activeEventRect, view) &&
+      (primaryLabelRect == null || !rectsOverlap(primaryLabelRect, activeEventRect, 3 * u)));
+
   return (
     <Panel style={{ width, height, display: 'flex', flexDirection: 'column' }}>
       <div
         style={{
-          height: 52,
+          height: headerH,
           flex: 'none',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '0 16px',
+          padding: compact ? '0 10px' : '0 16px',
           borderBottom: `1px solid ${COLORS.border}`,
           backgroundColor: 'rgba(7,16,21,0.6)',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: compact ? 8 : 12, minWidth: 0 }}>
           <span
             style={{
               width: 7,
               height: 7,
+              flex: 'none',
               borderRadius: '50%',
               backgroundColor: COLORS.red,
               boxShadow: `0 0 ${8 + pulse * 8}px ${COLORS.red}`,
               opacity: 0.6 + pulse * 0.4,
             }}
           />
-          <span style={{ fontFamily: FONT_MONO, fontSize: 13, letterSpacing: 2.4, color: COLORS.textDim }}>
-            TACTICAL RECONSTRUCTION
+          <span style={{ fontFamily: FONT_MONO, fontSize: compact ? 11 : 13, letterSpacing: compact ? 1.6 : 2.4, color: COLORS.textDim, whiteSpace: 'nowrap' }}>
+            {compact ? 'REGIONAL RADAR · MACRO' : 'TACTICAL RECONSTRUCTION'}
           </span>
-          <span style={{ fontFamily: FONT_MONO, fontSize: 12, letterSpacing: 1.2, color: COLORS.textFaint }}>
-            {scene.case_meta.case_id} · {scene.map_bounds.units.toUpperCase()}
-          </span>
+          {!compact && (
+            <span style={{ fontFamily: FONT_MONO, fontSize: 12, letterSpacing: 1.2, color: COLORS.textFaint, whiteSpace: 'nowrap' }}>
+              {scene.case_meta.case_id} · {scene.map_bounds.units.toUpperCase()}
+            </span>
+          )}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <span style={{ fontFamily: FONT_MONO, fontSize: 12, letterSpacing: 1.2, color: COLORS.textFaint }}>
-            ORIGIN: {scene.map_bounds.origin_description.slice(0, 64)}
-            {scene.map_bounds.origin_description.length > 64 ? '…' : ''}
+        {!compact && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <span style={{ fontFamily: FONT_MONO, fontSize: 12, letterSpacing: 1.2, color: COLORS.textFaint }}>
+              ORIGIN: {scene.map_bounds.origin_description.slice(0, 64)}
+              {scene.map_bounds.origin_description.length > 64 ? '…' : ''}
+            </span>
+          </div>
+        )}
+        {compact && (
+          <span style={{ fontFamily: FONT_MONO, fontSize: 10, letterSpacing: 1, color: COLORS.textFaint, whiteSpace: 'nowrap' }}>
+            {scene.case_meta.case_id.toUpperCase()}
           </span>
-        </div>
+        )}
       </div>
 
       <div style={{ position: 'relative', flex: 1, overflow: 'hidden' }}>
@@ -150,7 +243,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({
                 key={landmark.id}
                 landmark={landmark}
                 u={u}
-                placement={labelPlacements[index]}
+                placement={compact ? null : labelPlacements[index]}
               />
             ))}
           </g>
@@ -187,6 +280,9 @@ export const MapPanel: React.FC<MapPanelProps> = ({
                 time={simTime}
                 u={u}
                 color={entity.color ?? ENTITY_COLORS[index % ENTITY_COLORS.length]}
+                showLabel={!compact || entity.id === primaryEntity?.id}
+                labelText={entity.id === primaryEntity?.id ? primaryLabelText : undefined}
+                labelAnchor={entity.id === primaryEntity?.id ? primaryLabelAnchor : 'start'}
               />
             ))}
           </g>
@@ -202,6 +298,8 @@ export const MapPanel: React.FC<MapPanelProps> = ({
                 contradiction={contradictionEventIds.has(event.id)}
                 pulse={pulse}
                 index={index}
+                showLabel={active?.event.id !== event.id || showActiveEventLabel}
+                showIndex={!compact}
               />
             ))}
           </g>
@@ -209,39 +307,41 @@ export const MapPanel: React.FC<MapPanelProps> = ({
           <ScaleBar view={view} u={u} />
         </svg>
 
-        <Compass northAxisDeg={bounds.north_axis_deg ?? 0} />
+        <Compass northAxisDeg={bounds.north_axis_deg ?? 0} size={compact ? 64 : 96} />
 
-        <div
-          style={{
-            position: 'absolute',
-            left: 14,
-            bottom: 12,
-            display: 'flex',
-            gap: 18,
-            alignItems: 'baseline',
-            padding: '7px 11px',
-            border: `1px solid ${COLORS.border}`,
-            backgroundColor: 'rgba(4,10,14,0.82)',
-            fontFamily: FONT_MONO,
-            fontSize: 12,
-            letterSpacing: 1,
-            color: COLORS.textDim,
-          }}
-        >
-          <span style={{ color: COLORS.cyan }}>
-            {focusPose ? formatCoordinate(focusPose.x, focusPose.y) : 'E 0 m · N 0 m'}
-          </span>
-          <span>HDG {focusPose ? `${Math.round(focusPose.heading)}°` : '—'}</span>
-          <span>ALT {focusPose?.z != null ? `${Math.round(focusPose.z)} m` : '—'}</span>
-          <span>SPD {focusPose?.speed != null ? `${Math.round(focusPose.speed)} m/s` : '—'}</span>
-        </div>
+        {!compact && (
+          <div
+            style={{
+              position: 'absolute',
+              left: 14,
+              bottom: 12,
+              display: 'flex',
+              gap: 18,
+              alignItems: 'baseline',
+              padding: '7px 11px',
+              border: `1px solid ${COLORS.border}`,
+              backgroundColor: 'rgba(4,10,14,0.82)',
+              fontFamily: FONT_MONO,
+              fontSize: 12,
+              letterSpacing: 1,
+              color: COLORS.textDim,
+            }}
+          >
+            <span style={{ color: COLORS.cyan }}>
+              {focusPose ? formatCoordinate(focusPose.x, focusPose.y) : 'E 0 m · N 0 m'}
+            </span>
+            <span>HDG {focusPose ? `${Math.round(focusPose.heading)}°` : '—'}</span>
+            <span>ALT {focusPose?.z != null ? `${Math.round(focusPose.z)} m` : '—'}</span>
+            <span>SPD {focusPose?.speed != null ? `${Math.round(focusPose.speed)} m/s` : '—'}</span>
+          </div>
+        )}
 
         <div
           style={{
             position: 'absolute',
             left: 14,
             top: 12,
-            display: 'flex',
+            display: compact ? 'none' : 'flex',
             gap: 8,
             flexWrap: 'wrap',
             maxWidth: innerW - 160,
@@ -550,12 +650,18 @@ function EntityNode({
   time,
   u,
   color,
+  showLabel = true,
+  labelText,
+  labelAnchor = 'start',
 }: {
   entity: Entity;
   points: PosePoint[] | undefined;
   time: number;
   u: number;
   color: string;
+  showLabel?: boolean;
+  labelText?: string;
+  labelAnchor?: 'start' | 'end';
 }) {
   const pose = entityPose(entity, points, time);
   if (!pose) return null;
@@ -583,20 +689,23 @@ function EntityNode({
           <EntityGlyph kind={entity.kind} color={color} />
         </g>
       </g>
-      <text
-        x={pose.x + 11 * u}
-        y={-pose.y - 10 * u}
-        fontSize={labelSize}
-        fill={color}
-        opacity={0.95}
-        fontFamily={FONT_SANS}
-        fontWeight={600}
-        paintOrder="stroke"
-        stroke={COLORS.bg}
-        strokeWidth={3.6 * u}
-      >
-        {entity.name}
-      </text>
+      {showLabel && (
+        <text
+          x={labelAnchor === 'end' ? pose.x - 11 * u : pose.x + 11 * u}
+          y={-pose.y - 10 * u}
+          textAnchor={labelAnchor}
+          fontSize={labelSize}
+          fill={color}
+          opacity={0.95}
+          fontFamily={FONT_SANS}
+          fontWeight={600}
+          paintOrder="stroke"
+          stroke={COLORS.bg}
+          strokeWidth={3.6 * u}
+        >
+          {labelText ?? entity.name}
+        </text>
+      )}
     </g>
   );
 }
@@ -833,6 +942,8 @@ function EventNode({
   contradiction,
   pulse,
   index,
+  showLabel = true,
+  showIndex = true,
 }: {
   event: TimelineEvent;
   t: number;
@@ -841,6 +952,8 @@ function EventNode({
   contradiction: boolean;
   pulse: number;
   index: number;
+  showLabel?: boolean;
+  showIndex?: boolean;
 }) {
   const color = eventColor(event.kind);
   const x = event.x;
@@ -867,7 +980,7 @@ function EventNode({
         </>
       )}
       <circle cx={x} cy={y} r={(active ? 4.5 : 3) * u} fill={color} stroke={COLORS.bgDeep} strokeWidth={1.2 * u} />
-      {active && (
+      {active && showLabel && (
         <text
           x={x}
           y={y - 12 * u}
@@ -886,9 +999,11 @@ function EventNode({
         {event.id} · {event.time} · {event.kind}
         {event.description ? ` · ${event.description}` : ''}
       </title>
-      <text x={x} y={y + 14 * u} textAnchor="middle" fontSize={8.5 * u} fill={COLORS.textFaint} fontFamily={FONT_MONO} opacity={0.8}>
-        {String(index + 1).padStart(2, '0')}
-      </text>
+      {showIndex && (
+        <text x={x} y={y + 14 * u} textAnchor="middle" fontSize={8.5 * u} fill={COLORS.textFaint} fontFamily={FONT_MONO} opacity={0.8}>
+          {String(index + 1).padStart(2, '0')}
+        </text>
+      )}
     </g>
   );
 }
@@ -914,20 +1029,20 @@ function ScaleBar({ view, u }: { view: View; u: number }) {
   );
 }
 
-function Compass({ northAxisDeg }: { northAxisDeg: number }) {
+function Compass({ northAxisDeg, size = 96 }: { northAxisDeg: number; size?: number }) {
   return (
     <div
       style={{
         position: 'absolute',
         right: 14,
         top: 12,
-        width: 96,
-        height: 96,
+        width: size,
+        height: size,
         opacity: 0.92,
       }}
       title={`North indicator · +y axis is ${northAxisDeg}° from north`}
     >
-      <svg viewBox="-32 -32 64 64" width="96" height="96">
+      <svg viewBox="-32 -32 64 64" width={size} height={size}>
         <circle r={27} fill="rgba(5,10,14,0.82)" stroke={COLORS.border} strokeWidth="1" />
         {Array.from({ length: 12 }, (_, index) => {
           const angle = (index * 30 * Math.PI) / 180;

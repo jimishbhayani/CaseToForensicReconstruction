@@ -9,6 +9,7 @@ import { activeEventAt, clockAt, entityPosePoints, sceneDuration, timedEvents, t
 import { buildTimeWarp } from '../lib/timewarp';
 import { eventEvidenceResult, verificationRate, verifyResultMap, type VerifyStatus, normalizeStatus } from '../lib/verify';
 import { MapPanel } from './MapPanel';
+import { ForensicStage } from './ForensicStage';
 import { Chip, Kicker, Panel, ProgressBar, SectionLabel } from './ui';
 
 const HEADER_H = 92;
@@ -24,11 +25,25 @@ interface TimedContradiction extends Contradiction {
   surfacedFrame: number;
 }
 
-export const Reconstruction: React.FC<{
+interface ReconstructionProps {
   scene: SceneGraph;
   verify?: VerifyReport | null;
   durationInFrames: number;
-}> = ({ scene, verify, durationInFrames }) => {
+}
+
+/**
+ * Routes to the dual-stage forensic replay when the scene carries keyframes;
+ * otherwise falls back to the original tactical map reconstruction.
+ */
+export const Reconstruction: React.FC<ReconstructionProps> = (props) => {
+  const replay = props.scene.forensic_replay;
+  if (replay && (replay.keyframes?.length ?? 0) > 0) {
+    return <ForensicStage scene={props.scene} verify={props.verify} durationInFrames={props.durationInFrames} />;
+  }
+  return <LegacyReconstruction {...props} />;
+};
+
+const LegacyReconstruction: React.FC<ReconstructionProps> = ({ scene, verify, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 

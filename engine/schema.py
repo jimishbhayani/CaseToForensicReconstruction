@@ -345,6 +345,76 @@ class Contradiction(StrictModel):
     evidence: list[Citation] = Field(default_factory=list)
 
 
+# ---------------------------------------------------------------------------
+# Forensic close-up / side-profile choreography
+# ---------------------------------------------------------------------------
+
+
+HullState = Literal["intact", "splitting", "broken", "collapsed", "ditched"]
+StructureKind = Literal["ship", "aircraft", "bridge_channel"]
+
+
+class CompartmentDef(StrictModel):
+    """One compartment along a hull or span, measured bow-to-stern as a fraction."""
+
+    id: str = Field(pattern=ID_PATTERN, max_length=100)
+    name: str = Field(min_length=1, max_length=300)
+    x_start_frac: float = Field(ge=0, le=1, description="0 = bow/nose, 1 = stern/tail")
+    x_end_frac: float = Field(ge=0, le=1, description="0 = bow/nose, 1 = stern/tail")
+    label: str = Field(min_length=1, max_length=300)
+
+
+class StructureProfile(StrictModel):
+    """Physical dimensions and compartment layout of the structure being replayed."""
+
+    kind: StructureKind
+    length_m: float = Field(gt=0)
+    beam_or_span_m: float = Field(gt=0)
+    height_m: float = Field(gt=0)
+    funnel_or_engine_count: int = Field(ge=0)
+    compartments: list[CompartmentDef] = Field(default_factory=list)
+
+
+class ForensicKeyframe(StrictModel):
+    """One close-up step of the physical sequence (impact, flooding, breakup, ...)."""
+
+    event_id: str | None = Field(default=None, max_length=100)
+    time: str = Field(min_length=1, max_length=100)
+    time_seconds: float | None = None
+    label: str = Field(min_length=1, max_length=300)
+    close_x_m: float = Field(description="Close-up local x in meters (bow-to-stern frame)")
+    close_y_m: float = Field(description="Close-up local y in meters (port-to-starboard frame)")
+    heading_deg: Heading = 0.0
+    pitch_deg: float = Field(default=0.0, description="+ = bow/nose UP, - = bow/nose DOWN")
+    roll_deg: float = Field(default=0.0, description="+ = starboard list, - = port list")
+    altitude_m: float = 0.0
+    hazard_x_m: float | None = Field(default=None, description="Iceberg / bird flock / pier position")
+    hazard_y_m: float | None = None
+    breach_start_frac: float | None = Field(default=None, ge=0, le=1)
+    breach_end_frac: float | None = Field(default=None, ge=0, le=1)
+    flooded_compartments: list[str] = Field(default_factory=list)
+    flood_level_frac: float = Field(default=0.0, ge=0, le=1)
+    lights_on: bool = True
+    funnels_standing: int | None = Field(default=None, ge=0)
+    hull_state: HullState = "intact"
+    break_frac: float | None = Field(default=None, ge=0, le=1)
+    stern_angle_deg: float | None = None
+    alt_track_hull_state: HullState | None = None
+    alt_track_label: str | None = Field(default=None, max_length=300)
+    lifeboats_launched: int = Field(default=0, ge=0)
+    bridge_span_collapsed: bool = False
+    note: str | None = Field(default=None, max_length=2000)
+    evidence: list[Citation] = Field(default_factory=list)
+
+
+class ForensicReplay(StrictModel):
+    """A close-up, physics-accurate replay of the structure through the accident."""
+
+    profile: StructureProfile
+    close_bounds_m: float = Field(default=500.0, gt=0)
+    keyframes: list[ForensicKeyframe] = Field(default_factory=list)
+
+
 class SceneStats(StrictModel):
     landmark_count: int = Field(default=0, ge=0)
     entity_count: int = Field(default=0, ge=0)
@@ -373,6 +443,7 @@ class SceneGraph(StrictModel):
     timeline_events: list[TimelineEvent] = Field(min_length=1)
     narrative_tracks: list[NarrativeTrack] = Field(default_factory=list)
     contradictions: list[Contradiction] = Field(default_factory=list)
+    forensic_replay: ForensicReplay | None = None
     stats: SceneStats = Field(default_factory=SceneStats)
 
     @model_validator(mode="after")
@@ -465,6 +536,9 @@ class SceneGraph(StrictModel):
             yield from track.evidence
         for contradiction in self.contradictions:
             yield from contradiction.evidence
+        if self.forensic_replay is not None:
+            for keyframe in self.forensic_replay.keyframes:
+                yield from keyframe.evidence
 
     def recompute_stats(self, source_tokens: int | None = None) -> "SceneGraph":
         citations = list(self.iter_citations())
@@ -490,10 +564,14 @@ __all__ = [
     "AccountType",
     "CaseMeta",
     "Citation",
+    "CompartmentDef",
     "Contradiction",
     "Entity",
     "EntityKind",
     "EventKind",
+    "ForensicKeyframe",
+    "ForensicReplay",
+    "HullState",
     "Landmark",
     "LandmarkKind",
     "MapBounds",
@@ -503,6 +581,8 @@ __all__ = [
     "Severity",
     "Sightline",
     "SourceKind",
+    "StructureKind",
+    "StructureProfile",
     "TimelineEvent",
     "TrackWaypoint",
     "scene_graph_json_schema",

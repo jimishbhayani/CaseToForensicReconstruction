@@ -4,16 +4,28 @@
   "systemone_url": "https://api.subq.ai/v1/systemone",
   "metrics": {
     "case_id": "flight1549",
-    "title": "US Airways flight 1549 bird strike and Hudson River ditching",
-    "source_tokens": 63279,
+    "title": "US Airways Flight 1549 (Airbus A320-214, N106US) - bird ingestion into both engines and emergency water landing, Hudson River, New York",
+    "source_tokens": 1087203,
     "entities": 4,
-    "events": 13,
-    "sightlines": 0,
+    "events": 17,
+    "sightlines": 1,
     "tracks": 4,
     "contradictions": 3,
-    "citations": 45,
+    "citations": 74,
     "cited_documents": [
-      "NTSB-AAR-1003"
+      "006_Operations_Human_Performance_2A_-_Factual_Report_of_Group_Chairmen.pdf",
+      "007_Operations_Human_Performance_2B_-_Attachment_1_Interviews_with_Flight_Crew.pdf",
+      "040_ATC_3A_-_Factual_Report_of_Group_Chairman.pdf",
+      "046_Survival_Factors_6A_-_Factual_Report_of_Group_Chairman.pdf",
+      "052_Survival_Factors_6G_-_Attachment_6_-_Airbus_Document_Getting_to_Grips_with_Cabin_Safet.pdf",
+      "068_Survival_Factors_6_-_Emergency_Response_Factual_Report_of_Group_Chairman_1_photo_inclu.pdf",
+      "082_Structres_7H_-_A320_Ditchimg_Requirements_Airbus_Substantiation_and_a_Comparative_Asse.pdf",
+      "084_Powerplants_8A_-_Factual_Report_of_Group_Chairman_-_Engines_101_embedded_photos.pdf",
+      "086_Aircraft_Performance_13_-_Factual_Report_of_Group_Chairman.pdf",
+      "100_Cockpit_Voice_Recorder_12_-_Factual_Report_of_Group_Chairman.pdf",
+      "102_Wildlife_Factors_16A_-_Factual_Report_of_Group_Chairman.pdf",
+      "110_Transcript_-_Public_Hearing_Day_1_06_09_09.pdf",
+      "111_Transcript_-_Public_Hearing_Day_2_06_10_09.pdf"
     ],
     "witness_tracks": 1,
     "telemetry_tracks": 1,
@@ -21,31 +33,32 @@
     "reconstructed_tracks": 1
   },
   "verification": {
-    "total": 45,
-    "exact_quote": 43,
-    "normalized_quote": 2,
-    "doc_match": 45,
-    "loc_match": 44,
-    "verified": 44,
-    "verification_rate": 0.9778,
+    "total": 74,
+    "exact_quote": 26,
+    "normalized_quote": 38,
+    "doc_match": 74,
+    "loc_match": 61,
+    "verified": 61,
+    "verification_rate": 0.8243,
     "by_status": {
-      "verified_exact": 42,
-      "verified_normalized": 2,
-      "loc_mismatch": 1
+      "verified_normalized": 35,
+      "verified_exact": 26,
+      "not_found": 10,
+      "loc_mismatch": 3
     }
   },
   "snap": {
     "citations_grounded": {
       "type": "noul",
-      "noul": 0.9999245405197144
+      "noul": 0.9999287128448486
     },
     "competing_accounts_separated": {
       "type": "noul",
-      "noul": 0.9998935461044312
+      "noul": 0.9999269247055054
     },
     "reconstruction_quality": {
       "type": "score",
-      "score": 2.098151821643114,
+      "score": 2.4042894300073385,
       "legend": {
         "0": "Incomplete",
         "1": "Basic",
@@ -53,12 +66,12 @@
         "3": "Courtroom-grade"
       },
       "probabilities": {
-        "0": 0.0020552589558064938,
-        "1": 0.03771989420056343,
-        "2": 0.8202425837516785,
-        "3": 0.13998225331306458
+        "0": 0.001798431621864438,
+        "1": 0.014940088614821434,
+        "2": 0.5604350566864014,
+        "3": 0.4228264093399048
       },
-      "confidence": 0.818187334574759
+      "confidence": 0.5586366388015449
     }
   },
   "snap_status": "ok",
@@ -67,15 +80,15 @@
     "answers": {
       "citations_grounded": {
         "type": "noul",
-        "noul": 0.9999245405197144
+        "noul": 0.9999287128448486
       },
       "competing_accounts_separated": {
         "type": "noul",
-        "noul": 0.9998935461044312
+        "noul": 0.9999269247055054
       },
       "reconstruction_quality": {
         "type": "score",
-        "score": 2.098151821643114,
+        "score": 2.4042894300073385,
         "legend": {
           "0": "Incomplete",
           "1": "Basic",
@@ -83,16 +96,16 @@
           "3": "Courtroom-grade"
         },
         "probabilities": {
-          "0": 0.0020552589558064938,
-          "1": 0.03771989420056343,
-          "2": 0.8202425837516785,
-          "3": 0.13998225331306458
+          "0": 0.001798431621864438,
+          "1": 0.014940088614821434,
+          "2": 0.5604350566864014,
+          "3": 0.4228264093399048
         },
-        "confidence": 0.818187334574759
+        "confidence": 0.5586366388015449
       }
     },
     "usage": {
-      "input_tokens": 11705,
+      "input_tokens": 24777,
       "output_tokens": 0
     }
   }

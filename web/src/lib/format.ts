@@ -117,3 +117,12 @@ export function formatDegrees(value: number): string {
 export function formatSpeed(mps: number): string {
   return `${trimZeros(mps.toFixed(1))} m/s`;
 }
+
+/** Clip text to at most `max` characters on a word boundary. */
+export function truncate(text: string, max: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  return `${cut.slice(0, space > max * 0.6 ? space : max).trimEnd()}…`;
+}

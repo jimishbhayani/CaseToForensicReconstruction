@@ -149,6 +149,16 @@ def fit_map_bounds(payload: dict) -> dict:
     if not positions:
         return payload
 
+    bounds = payload.get("map_bounds")
+    if isinstance(bounds, dict):
+        current = {key: _finite_number(bounds.get(key)) for key in ("min_x", "max_x", "min_y", "max_y")}
+        if all(value is not None for value in current.values()) and all(
+            current["min_x"] <= x <= current["max_x"] and current["min_y"] <= y <= current["max_y"]
+            for x, y in positions
+        ):
+            # Every positioned object already fits: never touch a valid scene.
+            return payload
+
     xs = [x for x, _ in positions]
     ys = [y for _, y in positions]
     data_min_x, data_max_x = min(xs), max(xs)
@@ -185,6 +195,42 @@ def fit_map_bounds(payload: dict) -> dict:
     return payload
 
 
+def normalize_sightlines(payload: dict) -> dict:
+    """Keep exactly one sightline target when a model emits both entity/landmark and x/y."""
+    for event in payload.get("timeline_events") or []:
+        if not isinstance(event, dict):
+            continue
+        for sl in event.get("sightlines") or []:
+            if not isinstance(sl, dict):
+                continue
+            if sl.get("target_entity_id") is not None:
+                sl["target_landmark_id"] = None
+                sl["target_x"] = None
+                sl["target_y"] = None
+            elif sl.get("target_landmark_id") is not None:
+                sl["target_x"] = None
+                sl["target_y"] = None
+    return payload
+
+
+def normalize_sightlines(payload: dict) -> dict:
+    """Keep exactly one sightline target when a model emits both entity/landmark and x/y."""
+    for event in payload.get("timeline_events") or []:
+        if not isinstance(event, dict):
+            continue
+        for sl in event.get("sightlines") or []:
+            if not isinstance(sl, dict):
+                continue
+            if sl.get("target_entity_id") is not None:
+                sl["target_landmark_id"] = None
+                sl["target_x"] = None
+                sl["target_y"] = None
+            elif sl.get("target_landmark_id") is not None:
+                sl["target_x"] = None
+                sl["target_y"] = None
+    return payload
+
+
 # ---------------------------------------------------------------------------
 # Prompt
 # ---------------------------------------------------------------------------
@@ -218,6 +264,34 @@ the competing track ids and, when possible, the time/distance discrepancy.
 leave an optional field null rather than inventing it.
 9. Output exactly one JSON object that validates against the schema below. \
 No markdown, no commentary.
+10. ALWAYS populate forensic_replay, even when the main scene is schematic. \
+Its profile must describe the real structure: kind (ship, aircraft or \
+bridge_channel), length_m, beam_or_span_m, height_m, funnel_or_engine_count, \
+and compartments laid out bow-to-stern (or nose-to-tail) with x_start_frac and \
+x_end_frac running from 0 at the bow/nose to 1 at the stern/tail, each with a \
+stable id, name and label. close_bounds_m is the half-extent of the close-up \
+frame in meters.
+11. Provide 12-18 ForensicKeyframe steps in chronological order that show the \
+physical progression, not just labels: approach, impact or breach, \
+compartment flooding, pitch/roll/altitude changes, lights out, and the final \
+hull state. Use close_x_m and close_y_m for local meters around the structure \
+or impact point, hazard_x_m and hazard_y_m for the iceberg, bird flock or pier, \
+breach_start_frac and breach_end_frac for the damaged hull section, \
+flooded_compartments with profile compartment ids, flood_level_frac, \
+funnels_standing, lifeboats_launched, break_frac and stern_angle_deg when the \
+hull breaks, and bridge_span_collapsed for a bridge strike. hull_state is one \
+of intact, splitting, broken, collapsed or ditched. pitch_deg is positive when \
+the bow or nose points UP and negative when it points DOWN; roll_deg is \
+positive to starboard and negative to port. When a competing account says the \
+structure stayed intact, record it on the same keyframe with \
+alt_track_hull_state and alt_track_label rather than hiding it. For an aircraft \
+show climb, birdstrike, glide and flare; for a ship show breach, flooding and \
+breakup or capsize; for a bridge show span impact and collapse. Every keyframe \
+must carry evidence with verbatim citations supporting its numbers and state \
+changes.
+12. forensic_replay coordinates are a separate close-up frame bounded by \
+close_bounds_m; they are not map_bounds coordinates and must not be mixed with \
+landmark, event or track positions.
 
 The schema (Pydantic v2 JSON schema) is:
 
@@ -484,6 +558,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: could not parse JSON: {exc} (raw reply saved to {raw_path})", file=sys.stderr)
             return 1
 
+    payload = normalize_sightlines(payload)
     payload = fit_map_bounds(payload)
 
     from pydantic import ValidationError

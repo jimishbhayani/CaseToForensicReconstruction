@@ -2,74 +2,58 @@
   "schema_version": "1.0",
   "case_meta": {
     "case_id": "keybridge",
-    "title": "Contact of Containership Dali with Francis Scott Key Bridge and Subsequent Bridge Collapse",
-    "source_corpus": "data/blinded/keybridge.txt",
+    "title": "Contact of Containership Dali with the Francis Scott Key Bridge and Subsequent Bridge Collapse",
+    "source_corpus": "data/blinded/keybridge_full.txt",
     "case_type": "marine",
-    "accident_date": "2024-03-26",
-    "location": "Baltimore, Maryland, Patapsco River, Fort McHenry Channel",
-    "jurisdiction": "NTSB / US Coast Guard",
+    "accident_date": "March 26, 2024",
+    "location": "Baltimore, Maryland",
+    "jurisdiction": "United States / Maryland",
     "compiled_by": "SubQ Savant",
     "model": null,
     "generated_at": null,
     "source_documents": [
-      "NTSB-MIR-2540"
+      "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+      "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "009_2_-_Operations_-_Dali_-_Damage_Report_from_ClassNK.pdf",
+      "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "104_4-_Interview_-_Dali_-_Bosun.pdf",
+      "107_4-_Interview_-_Dali_-_Master.pdf",
+      "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+      "133_5_-_Bridge_Structures_-_Attachment_7_-_2024_SIA_for_the_FSK_Bridge.pdf",
+      "148_7_-_Voyage_Data_Recorder_-_Audio_-_Group_Chairman_s_Factual_Report.pdf",
+      "150_7_-_Voyage_Data_Recorder_and_Other_Electronic_Data_-_Group_Chairman_s_Factual_Report.pdf",
+      "151_VDR_0122_0131_summary.txt",
+      "164_8_-_HAZMAT_-_Factual_Report.pdf"
     ],
-    "notes": "Reconstruction uses only the blinded NTSB MIR-25-40 corpus. Local planar frame is meters; origin is Pier 17 center; +x east, +y north. Pre-impact Dali positions are reconstructed along the reported outbound heading from reported bow-to-bridge distances."
+    "notes": "Schematic local reconstruction. Positions are meters in a local frame centered on Pier 17, with +x east and +y north. The forensic replay uses a separate close-up bow-to-stern frame."
   },
   "map_bounds": {
-    "min_x": -800.0,
-    "max_x": 500.0,
-    "min_y": -300.0,
-    "max_y": 900.0,
+    "min_x": -2600.0,
+    "max_x": 900.0,
+    "min_y": -600.0,
+    "max_y": 2300.0,
     "units": "meters",
-    "origin_description": "Pier 17 center; x east, y north. Dali approach positions lie along the outbound heading toward the origin.",
+    "origin_description": "Pier 17 center; +x east, +y north (meters).",
     "north_axis_deg": 0.0
   },
   "landmarks": [
     {
-      "id": "pier17",
-      "name": "Pier 17",
+      "id": "seagirt_berth4",
+      "name": "Seagirt Marine Terminal, Berth 4",
       "kind": "pier",
-      "x": 0.0,
-      "y": 0.0,
+      "x": -2200.0,
+      "y": 1700.0,
       "z": null,
-      "uncertainty_m": 10.0,
-      "description": "Southern pier supporting the central span; the Dali's starboard bow struck its northwest column.",
+      "uncertainty_m": 200.0,
+      "description": "Departure berth on the Patapsco River harbor side.",
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.25",
-          "verbatim_quote": "the southern pier that supported the central span",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.49",
-          "verbatim_quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "pier18",
-      "name": "Pier 18",
-      "kind": "pier",
-      "x": 264.2,
-      "y": 206.4,
-      "z": null,
-      "uncertainty_m": 30.0,
-      "description": "Opposite pier across the channel; schematic offset one clear span from Pier 17 on the port side of the outbound track.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.69",
-          "verbatim_quote": "The clear space between the two piers was 1,100 feet wide",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+          "loc": "p.6",
+          "verbatim_quote": "The DALI departed the Seagirt Marine Terminal shortly after midnight on March 26.",
+          "source_kind": "other",
+          "witness": "Maryland Transportation Authority submission",
           "note": null
         }
       ]
@@ -78,78 +62,58 @@
       "id": "fort_mchenry_channel",
       "name": "Fort McHenry Channel",
       "kind": "channel",
-      "x": 132.1,
-      "y": 103.2,
+      "x": -1000.0,
+      "y": 900.0,
       "z": null,
-      "uncertainty_m": 50.0,
-      "description": "Federal navigation channel under the Key Bridge, depicted near the midpoint between Piers 17 and 18.",
+      "uncertainty_m": 300.0,
+      "description": "Main navigable channel leading toward the Key Bridge.",
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.109",
-          "verbatim_quote": "The channel was 700 feet wide and 4 miles long",
+          "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+          "loc": "p.73",
+          "verbatim_quote": "Fort McHenry Channel was a 700-foot-wide main navigation channel that passed under the Key Bridge.",
           "source_kind": "official_report",
-          "witness": null,
+          "witness": "NTSB Nautical Operations Group",
           "note": null
         }
       ]
     },
     {
-      "id": "dolphin1",
-      "name": "Dolphin 1",
-      "kind": "other",
-      "x": -149.0,
+      "id": "curtis_bay_channel",
+      "name": "Curtis Bay Channel junction",
+      "kind": "channel",
+      "x": -500.0,
+      "y": 650.0,
+      "z": null,
+      "uncertainty_m": 300.0,
+      "description": "Intersecting channel northwest of the bridge.",
+      "evidence": [
+        {
+          "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+          "loc": "p.73",
+          "verbatim_quote": "Curtis Bay Channel was an intersecting channel northwest of the bridge with a bend of about 50\u00ba",
+          "source_kind": "official_report",
+          "witness": "NTSB Nautical Operations Group",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "pier17",
+      "name": "Pier 17, Francis Scott Key Bridge",
+      "kind": "bridge",
+      "x": 0.0,
       "y": 0.0,
       "z": null,
       "uncertainty_m": 20.0,
-      "description": "Pier-protection dolphin; center placed 489 ft west of Pier 17 center.",
+      "description": "Southern main-span pier struck by the Dali's starboard bow.",
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.69",
-          "verbatim_quote": "The centers of Dolphin 1 and Dolphin 2 were located 489 feet west of the",
+          "doc_id": "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+          "loc": "p.27",
+          "verbatim_quote": "at 1:29:09 AM, a heat signature was visible in the NRP video when the starboard bow of the Dali impacted the northwest column of Pier 17 approximately 20 feet above the waterline.",
           "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "dolphin2",
-      "name": "Dolphin 2",
-      "kind": "other",
-      "x": 115.2,
-      "y": 206.4,
-      "z": null,
-      "uncertainty_m": 20.0,
-      "description": "Pier-protection dolphin; center placed 489 ft west of Pier 18 center.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.69",
-          "verbatim_quote": "The centers of Dolphin 1 and Dolphin 2 were located 489 feet west of the",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "key_bridge_main_span",
-      "name": "Francis Scott Key Bridge main span",
-      "kind": "bridge",
-      "x": 132.1,
-      "y": 103.2,
-      "z": 56.4,
-      "uncertainty_m": 50.0,
-      "description": "Continuous steel through-truss bridge over the channel; vertical clearance about 185 ft.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.62",
-          "verbatim_quote": "continuous steel through-truss bridge",
-          "source_kind": "official_report",
-          "witness": null,
+          "witness": "NTSB Bridge Protection Systems Group",
           "note": null
         }
       ]
@@ -158,31 +122,31 @@
   "entities": [
     {
       "id": "dali",
-      "name": "Dali",
+      "name": "M/V Dali",
       "kind": "vessel",
-      "role": "containership",
-      "description": "Singapore-flagged cargo vessel that lost electrical power, propulsion, and steering before striking Pier 17.",
-      "length_m": 299.9,
+      "role": "container ship",
+      "description": "Singapore-flagged Neopanamax containership, length overall about 300 m, beam about 48 m.",
+      "length_m": 299.92,
       "width_m": 48.2,
-      "height_m": null,
-      "initial_x": -600.4,
-      "initial_y": 768.6,
-      "color": null,
+      "height_m": 60.0,
+      "initial_x": -2200.0,
+      "initial_y": 1700.0,
+      "color": "#1F4E79",
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.80",
-          "verbatim_quote": "Length (overall) 983.9 ft (299.9 m)",
+          "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+          "loc": "p.25",
+          "verbatim_quote": "Length (overall) 299.92 m (983.9 ft)",
           "source_kind": "official_report",
-          "witness": null,
+          "witness": "NTSB Nautical Operations Group",
           "note": null
         },
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.80",
-          "verbatim_quote": "Breadth (max.) 158.1 ft (48.2 m)",
+          "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+          "loc": "p.25",
+          "verbatim_quote": "Breadth (max.) 48.2 m (158.13 ft)",
           "source_kind": "official_report",
-          "witness": null,
+          "witness": "NTSB Nautical Operations Group",
           "note": null
         }
       ]
@@ -191,21 +155,29 @@
       "id": "key_bridge",
       "name": "Francis Scott Key Bridge",
       "kind": "structure",
-      "role": "bridge",
-      "description": "Steel through-truss bridge owned by MDTA; partially collapsed after the vessel strike.",
-      "length_m": null,
-      "width_m": null,
-      "height_m": null,
-      "initial_x": 132.1,
-      "initial_y": 103.2,
-      "color": null,
+      "role": "steel through-truss highway bridge",
+      "description": "Toll bridge carrying I-695 over the Patapsco River; main spans crossed the navigation channel between Piers 16 and 19.",
+      "length_m": 2770.9,
+      "width_m": 18.7,
+      "height_m": 56.4,
+      "initial_x": 0.0,
+      "initial_y": 0.0,
+      "color": "#7F7F7F",
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.62",
-          "verbatim_quote": "continuous steel through-truss bridge",
+          "doc_id": "133_5_-_Bridge_Structures_-_Attachment_7_-_2024_SIA_for_the_FSK_Bridge.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "STRUCTURE LENGTH: 2770.90 M",
           "source_kind": "official_report",
-          "witness": null,
+          "witness": "MDTA Structure Inventory and Appraisal",
+          "note": null
+        },
+        {
+          "doc_id": "133_5_-_Bridge_Structures_-_Attachment_7_-_2024_SIA_for_the_FSK_Bridge.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "DECK WIDTH OUT TO OUT: 18.70 M",
+          "source_kind": "official_report",
+          "witness": "MDTA Structure Inventory and Appraisal",
           "note": null
         }
       ]
@@ -213,371 +185,425 @@
   ],
   "timeline_events": [
     {
-      "id": "E1_blackout_1",
-      "time": "0125:00",
+      "id": "ev_departure",
+      "time": "2024-03-26T00:00:00-04:00",
       "time_seconds": 0.0,
-      "kind": "power_loss",
+      "kind": "other",
       "entity_id": "dali",
-      "landmark_id": null,
-      "x": -600.4,
-      "y": 768.6,
-      "z": null,
-      "heading_deg": 142.0,
+      "landmark_id": "seagirt_berth4",
+      "x": -2200.0,
+      "y": 1700.0,
+      "z": 0.0,
+      "heading_deg": 141.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Initial LV blackout while outbound; Dali was on heading 142° with its bow about 3,200 ft from the Key Bridge.",
+      "description": "Dali departs Seagirt Marine Terminal and proceeds outbound.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.37",
-          "verbatim_quote": "the Dali experienced a loss of low-voltage",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.37",
-          "verbatim_quote": "heading of 142°, and its bow was about 3,200 feet",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+          "loc": "p.6",
+          "verbatim_quote": "The DALI departed the Seagirt Marine Terminal shortly after midnight on March 26.",
+          "source_kind": "other",
+          "witness": "Maryland Transportation Authority submission",
           "note": null
         }
       ]
     },
     {
-      "id": "E2_main_engine_shutdown",
-      "time": "0125:08",
-      "time_seconds": 8.0,
+      "id": "ev_channel",
+      "time": "01:11:19",
+      "time_seconds": 4279.0,
+      "kind": "other",
+      "entity_id": "dali",
+      "landmark_id": "fort_mchenry_channel",
+      "x": -800.0,
+      "y": 650.0,
+      "z": 0.0,
+      "heading_deg": 141.0,
+      "tilt_deg": 0.0,
+      "speed_mps": null,
+      "description": "Vessel steady in Fort McHenry Channel before the blackout sequence.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "151_VDR_0122_0131_summary.txt",
+          "loc": "L128-L188",
+          "verbatim_quote": "01:24:58: COG_MadeSmartAIS=141.0, Longitude_MadeSmartAIS=-76.536079, ROT_MadeSmartAIS=0.7",
+          "source_kind": "telemetry",
+          "witness": "Dali VDR summary",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_blackout1",
+      "time": "01:24:59",
+      "time_seconds": 4499.0,
+      "kind": "power_loss",
+      "entity_id": "dali",
+      "landmark_id": null,
+      "x": -650.0,
+      "y": 500.0,
+      "z": 0.0,
+      "heading_deg": 141.6,
+      "tilt_deg": 0.0,
+      "speed_mps": 4.4,
+      "description": "First underway LV electrical blackout; steering and main-engine auxiliaries lost.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.11",
+          "verbatim_quote": "At 0125, the vessel experienced an unexpected LV electrical blackout.",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_me_shutdown",
+      "time": "01:25:08",
+      "time_seconds": 4508.0,
       "kind": "engine_failure",
       "entity_id": "dali",
       "landmark_id": null,
-      "x": -580.5,
-      "y": 742.9,
-      "z": null,
+      "x": -640.0,
+      "y": 492.0,
+      "z": 0.0,
       "heading_deg": 142.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Main engine shut down and propulsion was lost; position interpolated along the reconstructed track.",
+      "description": "Main engine shuts down on low jacket cooling fresh water pressure.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.40",
-          "verbatim_quote": "at 0125:08 (-4:01), the main engine shut down, and propulsion was lost",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.11",
+          "verbatim_quote": "the main engine to also shut down 8 seconds later.",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
           "note": null
         }
       ]
     },
     {
-      "id": "E3_helm_report",
-      "time": "0125:47",
-      "time_seconds": 47.0,
-      "kind": "loss_of_control",
+      "id": "ev_turn_starboard",
+      "time": "01:25:47",
+      "time_seconds": 4547.0,
+      "kind": "turn",
       "entity_id": "dali",
       "landmark_id": null,
-      "x": -483.5,
-      "y": 618.8,
-      "z": null,
-      "heading_deg": 141.0,
+      "x": -600.0,
+      "y": 460.0,
+      "z": 0.0,
+      "heading_deg": 143.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Helmsman reported the vessel swinging to starboard with the wheel hard over to port; all three steering gear pumps were unpowered after the blackout.",
+      "description": "Vessel begins an unexplained turn to starboard toward Pier 17.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.224",
-          "verbatim_quote": "Swinging to starboard, wheel on hard port sir",
-          "source_kind": "witness_testimony",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.40",
-          "verbatim_quote": "none of the three steering gear pumps were powered",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+          "loc": "p.7",
+          "verbatim_quote": "shortly after the Third Blackout the DALI began an unexplained turn to starboard which put it on a collision course with Pier 17 of the FSK Bridge.",
+          "source_kind": "other",
+          "witness": "Maryland Transportation Authority submission",
           "note": null
         }
       ]
     },
     {
-      "id": "E4_lv_restored",
-      "time": "0125:58",
-      "time_seconds": 58.0,
+      "id": "ev_lv_restore1",
+      "time": "01:25:58",
+      "time_seconds": 4558.0,
       "kind": "power_loss",
       "entity_id": "dali",
       "landmark_id": null,
-      "x": -456.1,
-      "y": 583.7,
-      "z": null,
-      "heading_deg": 141.0,
+      "x": -560.0,
+      "y": 430.0,
+      "z": 0.0,
+      "heading_deg": 144.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Electrician manually closed HR1 and LR1, restoring LV switchboard power; main engine remained off.",
+      "description": "LV power restored manually by the electrical officer.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.41",
-          "verbatim_quote": "restoring power to the LV switchboard",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.12",
+          "verbatim_quote": "About 58 seconds after the blackout (01:25:58), the electrical officer, who was stationed in the ECR, manually closed HR1 and LR1",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
           "note": null
         }
       ]
     },
     {
-      "id": "E5_edg_connected",
-      "time": "0126:10",
-      "time_seconds": 70.0,
+      "id": "ev_edg",
+      "time": "01:26:10",
+      "time_seconds": 4570.0,
       "kind": "power_loss",
       "entity_id": "dali",
       "landmark_id": null,
-      "x": -423.3,
-      "y": 541.8,
-      "z": null,
-      "heading_deg": 141.0,
+      "x": -540.0,
+      "y": 415.0,
+      "z": 0.0,
+      "heading_deg": 145.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Emergency diesel generator connected to the emergency bus 70 seconds after the blackout; position interpolated.",
+      "description": "Emergency generator connected to emergency switchboard, restoring emergency lighting and steering pump no. 3.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.42",
-          "verbatim_quote": "At 0126:10 (-2:59), 70 seconds after the blackout",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.12",
+          "verbatim_quote": "Twelve seconds later, at 0126:10, the emergency generator connected to and powered the emergency switchboard",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
           "note": null
         }
       ]
     },
     {
-      "id": "E6_tug_request",
-      "time": "0126:38",
-      "time_seconds": 98.0,
+      "id": "ev_anchor_order",
+      "time": "01:27:02.7",
+      "time_seconds": 4622.7,
       "kind": "other",
       "entity_id": "dali",
       "landmark_id": null,
-      "x": -347.0,
-      "y": 444.0,
-      "z": null,
-      "heading_deg": 141.0,
+      "x": -430.0,
+      "y": 330.0,
+      "z": 0.0,
+      "heading_deg": 150.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Senior pilot requested tugboat assistance by radio.",
+      "description": "Senior pilot orders the port anchor dropped.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.44",
-          "verbatim_quote": "At 0126:38 (-2:31), the senior pilot requested tugboat assistance by radio.",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "at 0127:02.7, the senior pilot ordered the port anchor dropped",
+          "source_kind": "telemetry",
+          "witness": "NTSB Vehicle Performance Division",
           "note": null
         }
       ]
     },
     {
-      "id": "E7_anchor_ordered",
-      "time": "0127:02",
-      "time_seconds": 122.0,
-      "kind": "other",
-      "entity_id": "dali",
-      "landmark_id": null,
-      "x": -281.5,
-      "y": 360.3,
-      "z": null,
-      "heading_deg": 141.0,
-      "tilt_deg": 0.0,
-      "speed_mps": null,
-      "description": "Senior pilot ordered the port anchor let go; vessel was at 7.9 knots and about 1,500 ft from the bridge.",
-      "sightlines": [],
-      "evidence": [
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.44",
-          "verbatim_quote": "At 0127:02 (-2:07), with the vessel at 7.9 knots (9.1 mph) and about 1,500 feet",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "E8_blackout_2",
-      "time": "0127:04",
-      "time_seconds": 124.0,
+      "id": "ev_blackout2",
+      "time": "01:27:04",
+      "time_seconds": 4624.0,
       "kind": "power_loss",
       "entity_id": "dali",
       "landmark_id": null,
-      "x": -276.7,
-      "y": 354.1,
-      "z": null,
-      "heading_deg": 141.0,
+      "x": -420.0,
+      "y": 320.0,
+      "z": 0.0,
+      "heading_deg": 151.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Second blackout affected both HV and LV switchboards; emergency bus remained powered.",
+      "description": "Second blackout after DG3 and DG4 are disconnected for low fuel pressure.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.44",
-          "verbatim_quote": "The vessel then experienced both an HV and LV switchboard blackout",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.13",
+          "verbatim_quote": "At 01:27:04, about 1 minute and 6 seconds after LV power was restored by the vessel crew",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
           "note": null
         }
       ]
     },
     {
-      "id": "E9_0127_46",
-      "time": "0127:46",
-      "time_seconds": 166.0,
+      "id": "ev_security",
+      "time": "01:27:25",
+      "time_seconds": 4645.0,
+      "kind": "mayday",
+      "entity_id": "dali",
+      "landmark_id": null,
+      "x": -380.0,
+      "y": 290.0,
+      "z": 0.0,
+      "heading_deg": 152.0,
+      "tilt_deg": 0.0,
+      "speed_mps": null,
+      "description": "Training pilot broadcasts security call reporting loss of power approaching the Key Bridge.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "148_7_-_Voyage_Data_Recorder_-_Audio_-_Group_Chairman_s_Factual_Report.pdf",
+          "loc": "p.54",
+          "verbatim_quote": "container ship Dali has lost power. approaching the Key Bridge",
+          "source_kind": "vdr",
+          "witness": "Dali VDR bridge audio",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_lv_restore2",
+      "time": "01:27:36",
+      "time_seconds": 4656.0,
+      "kind": "power_loss",
+      "entity_id": "dali",
+      "landmark_id": null,
+      "x": -300.0,
+      "y": 230.0,
+      "z": 0.0,
+      "heading_deg": 155.0,
+      "tilt_deg": 0.0,
+      "speed_mps": null,
+      "description": "LV power restored a second time by manually closing HR2 and LR2.",
+      "sightlines": [],
+      "evidence": [
+        {
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.14",
+          "verbatim_quote": "restoring LV power to the vessel at 01:27:36",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "ev_flushing",
+      "time": "01:27:55",
+      "time_seconds": 4675.0,
       "kind": "other",
       "entity_id": "dali",
       "landmark_id": null,
-      "x": -176.2,
-      "y": 225.5,
-      "z": null,
-      "heading_deg": 156.6,
+      "x": -250.0,
+      "y": 190.0,
+      "z": 0.0,
+      "heading_deg": 157.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Vessel about 939 ft from the bridge, heading 156.6°, speed 7.5 knots; bow thruster unavailable.",
+      "description": "Crew manually restart the flushing pump supplying DG3 and DG4 fuel.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.48",
-          "verbatim_quote": "At 0127:46 (-1:23), the ship was about 939 feet (less than one ship length)",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.48",
-          "verbatim_quote": "on a heading of 156.6°",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.14",
+          "verbatim_quote": "indicating that the flushing pump had started.",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
           "note": null
         }
       ]
     },
     {
-      "id": "E10_grounding",
-      "time": "0128:10",
-      "time_seconds": 190.0,
+      "id": "ev_grounding",
+      "time": "01:28:10",
+      "time_seconds": 4690.0,
       "kind": "grounding",
       "entity_id": "dali",
-      "landmark_id": "pier17",
-      "x": -123.1,
-      "y": 157.6,
-      "z": null,
-      "heading_deg": 156.6,
+      "landmark_id": null,
+      "x": -60.0,
+      "y": -5.0,
+      "z": 0.0,
+      "heading_deg": 158.3,
       "tilt_deg": 0.0,
-      "speed_mps": null,
-      "description": "Bow crossed out of the charted channel and began grounding in mud near Pier 17, about 656 ft (200 m) from the bridge.",
+      "speed_mps": 3.4,
+      "description": "Starboard bow crosses the channel sounding curve and the vessel begins to ground in mud.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.49",
-          "verbatim_quote": "At 0128:10 (-0:59)",
+          "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+          "loc": "p.22",
+          "verbatim_quote": "At about 0128:10, Dali\u2019s starboard bow crossed the 15.2-meter (49.0-foot) sounding curve serving as the boundary of the Fort McHenry Channel. The vessel began to ground in mud.",
           "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.49",
-          "verbatim_quote": "began to ground in the mud near Pier 17",
-          "source_kind": "official_report",
-          "witness": null,
+          "witness": "NTSB Nautical Operations Group",
           "note": null
         }
       ]
     },
     {
-      "id": "E11_anchor_released",
-      "time": "0128:42",
-      "time_seconds": 222.0,
+      "id": "ev_anchor_chain",
+      "time": "01:28:59.9",
+      "time_seconds": 4739.9,
       "kind": "other",
       "entity_id": "dali",
       "landmark_id": null,
-      "x": -56.3,
-      "y": 72.1,
-      "z": null,
-      "heading_deg": 156.6,
+      "x": -30.0,
+      "y": -3.0,
+      "z": 0.0,
+      "heading_deg": 160.0,
       "tilt_deg": 0.0,
-      "speed_mps": null,
-      "description": "Bosun confirmed the brake was manually released and the anchor let go; position approximate.",
+      "speed_mps": 3.4,
+      "description": "VDR records the sound of the anchor chain running.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.49",
-          "verbatim_quote": "confirmed he had been able to manually release the brake and let go the anchor",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "The VDR recorded the sound of the anchor chain running at 0128:59.9.",
+          "source_kind": "telemetry",
+          "witness": "NTSB Vehicle Performance Division",
           "note": null
         }
       ]
     },
     {
-      "id": "E12_impact",
-      "time": "0129:09",
-      "time_seconds": 249.0,
+      "id": "ev_impact",
+      "time": "01:29:09",
+      "time_seconds": 4749.0,
       "kind": "impact",
       "entity_id": "dali",
       "landmark_id": "pier17",
       "x": 0.0,
       "y": 0.0,
-      "z": null,
-      "heading_deg": 156.6,
+      "z": 0.0,
+      "heading_deg": 159.5,
       "tilt_deg": 0.0,
-      "speed_mps": null,
-      "description": "Dali's starboard bow struck the northwest column of Pier 17 at 6.4 knots; heading shown is the last reported heading.",
+      "speed_mps": 3.3,
+      "description": "Dali's starboard bow contacts Pier 17.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.49",
-          "verbatim_quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
+          "doc_id": "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+          "loc": "p.27",
+          "verbatim_quote": "at 1:29:09 AM, a heat signature was visible in the NRP video when the starboard bow of the Dali impacted the northwest column of Pier 17 approximately 20 feet above the waterline.",
           "source_kind": "official_report",
-          "witness": null,
+          "witness": "NTSB Bridge Protection Systems Group",
+          "note": null
+        },
+        {
+          "doc_id": "150_7_-_Voyage_Data_Recorder_and_Other_Electronic_Data_-_Group_Chairman_s_Factual_Report.pdf",
+          "loc": "p.25",
+          "verbatim_quote": "The Dali contacted the Francis Scott Key Bridge at approximately 01:29:09 EDT. At the time of contact, the speed over ground was 6.4 kts, the engine speed was 0 RPM, the heading was 159.5 degrees",
+          "source_kind": "telemetry",
+          "witness": "NTSB Recorders Group",
           "note": null
         }
       ]
     },
     {
-      "id": "E13_pier17_collapse",
-      "time": "0129:22",
-      "time_seconds": 262.0,
+      "id": "ev_collapse",
+      "time": "01:29:15",
+      "time_seconds": 4755.0,
       "kind": "bridge_collapse",
       "entity_id": "key_bridge",
       "landmark_id": "pier17",
-      "x": 0.0,
-      "y": 0.0,
-      "z": null,
-      "heading_deg": 156.6,
+      "x": 30.0,
+      "y": 20.0,
+      "z": 0.0,
+      "heading_deg": 0.0,
       "tilt_deg": 0.0,
       "speed_mps": null,
-      "description": "Pier 17 collapsed about 13 seconds after initial impact.",
+      "description": "Bridge span collapses onto the vessel bow and into the water.",
       "sightlines": [],
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.50",
-          "verbatim_quote": "At 0129:22, about 13 seconds after the initial impact, Pier 17 collapsed.",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.14",
+          "verbatim_quote": "at 01:29:15, the bridge collapsed onto the vessel\u2019s bow and into the water.",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
           "note": null
         }
       ]
@@ -585,246 +611,220 @@
   ],
   "narrative_tracks": [
     {
-      "id": "official_ntsb",
-      "label": "NTSB reconstructed sequence",
-      "account_type": "official",
-      "source_name": "NTSB MIR-25-40",
-      "entity_id": "dali",
-      "confidence": 0.95,
-      "waypoints": [
-        {
-          "time": "0125:00",
-          "time_seconds": 0.0,
-          "x": -600.4,
-          "y": 768.6,
-          "heading_deg": 142.0,
-          "tilt_deg": 0.0,
-          "speed_mps": null,
-          "note": "LV blackout; bow about 3,200 ft from bridge"
-        },
-        {
-          "time": "0125:51",
-          "time_seconds": 51.0,
-          "x": -470.1,
-          "y": 601.6,
-          "heading_deg": 143.0,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "Heading 143.0°, course 141.7°"
-        },
-        {
-          "time": "0125:58",
-          "time_seconds": 58.0,
-          "x": -456.1,
-          "y": 583.7,
-          "heading_deg": 141.0,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "LV power restored"
-        },
-        {
-          "time": "0127:02",
-          "time_seconds": 122.0,
-          "x": -281.5,
-          "y": 360.3,
-          "heading_deg": 141.0,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "Port anchor ordered; about 1,500 ft from bridge"
-        },
-        {
-          "time": "0127:46",
-          "time_seconds": 166.0,
-          "x": -176.2,
-          "y": 225.5,
-          "heading_deg": 156.6,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "About 939 ft from bridge"
-        },
-        {
-          "time": "0128:10",
-          "time_seconds": 190.0,
-          "x": -123.1,
-          "y": 157.6,
-          "heading_deg": 156.6,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "Grounding begins near Pier 17"
-        },
-        {
-          "time": "0129:09",
-          "time_seconds": 249.0,
-          "x": 0.0,
-          "y": 0.0,
-          "heading_deg": 156.6,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "Impact with Pier 17"
-        }
-      ],
-      "summary": "Official reconstructed sequence from departure through blackouts, anchor attempt, grounding, and Pier 17 impact.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.37",
-          "verbatim_quote": "heading of 142°, and its bow was about 3,200 feet",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.48",
-          "verbatim_quote": "At 0127:46 (-1:23), the ship was about 939 feet (less than one ship length)",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.49",
-          "verbatim_quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "bridge_team",
-      "label": "Bridge team/helmsman reports",
-      "account_type": "witness",
-      "source_name": "Dali bridge team as recorded on VDR",
-      "entity_id": "dali",
-      "confidence": 0.6,
-      "waypoints": [
-        {
-          "time": "0125:16",
-          "time_seconds": 16.0,
-          "x": -560.6,
-          "y": 717.5,
-          "heading_deg": 142.0,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "Second mate reported steering available"
-        },
-        {
-          "time": "0125:47",
-          "time_seconds": 47.0,
-          "x": -483.5,
-          "y": 618.8,
-          "heading_deg": 141.0,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "Helmsman reported swinging to starboard, wheel hard port"
-        },
-        {
-          "time": "0126:12",
-          "time_seconds": 72.0,
-          "x": -417.9,
-          "y": 534.8,
-          "heading_deg": 141.0,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "Port 20° rudder ordered"
-        }
-      ],
-      "summary": "Bridge-team reports reflect what the crew perceived and reported; they do not establish hydraulic steering authority after the blackout.",
-      "evidence": [
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.223",
-          "verbatim_quote": "We have steering.",
-          "source_kind": "witness_testimony",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.224",
-          "verbatim_quote": "Swinging to starboard, wheel on hard port sir",
-          "source_kind": "witness_testimony",
-          "witness": null,
-          "note": null
-        }
-      ]
-    },
-    {
-      "id": "vessel_telemetry",
-      "label": "AIS/VDR parametric record",
+      "id": "track_vdr_reconstructed",
+      "label": "VDR and engineering reconstructed track",
       "account_type": "telemetry",
-      "source_name": "Dali AIS and VDR",
+      "source_name": "Dali VDR, AIS and NTSB Engineering Group data",
       "entity_id": "dali",
       "confidence": 0.9,
       "waypoints": [
         {
-          "time": "0125:00",
+          "time": "00:00",
           "time_seconds": 0.0,
-          "x": -600.4,
-          "y": 768.6,
-          "heading_deg": 142.0,
-          "tilt_deg": null,
+          "x": -2200.0,
+          "y": 1700.0,
+          "heading_deg": 141.0,
+          "tilt_deg": 0.0,
           "speed_mps": null,
-          "note": "Blackout onset"
+          "note": "departure"
         },
         {
-          "time": "0125:03",
-          "time_seconds": 3.0,
-          "x": -592.8,
-          "y": 758.8,
-          "heading_deg": 142.0,
-          "tilt_deg": null,
+          "time": "01:05",
+          "time_seconds": 3900.0,
+          "x": -1500.0,
+          "y": 1150.0,
+          "heading_deg": 141.0,
+          "tilt_deg": 0.0,
           "speed_mps": null,
-          "note": "VDR stopped recording parametric data"
+          "note": "outbound channel"
         },
         {
-          "time": "0125:51",
-          "time_seconds": 51.0,
-          "x": -470.1,
-          "y": 601.6,
-          "heading_deg": 143.0,
-          "tilt_deg": null,
+          "time": "01:20",
+          "time_seconds": 4800.0,
+          "x": -800.0,
+          "y": 650.0,
+          "heading_deg": 141.0,
+          "tilt_deg": 0.0,
           "speed_mps": null,
-          "note": "AIS position, speed, heading, course, and rate of turn"
+          "note": "steady in channel"
         },
         {
-          "time": "0127:46",
-          "time_seconds": 166.0,
-          "x": -176.2,
-          "y": 225.5,
-          "heading_deg": 156.6,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "AIS-derived position and heading"
+          "time": "01:24:59",
+          "time_seconds": 4499.0,
+          "x": -650.0,
+          "y": 500.0,
+          "heading_deg": 141.6,
+          "tilt_deg": 0.0,
+          "speed_mps": 4.4,
+          "note": "first blackout"
         },
         {
-          "time": "0129:09",
-          "time_seconds": 249.0,
+          "time": "01:25:58",
+          "time_seconds": 4558.0,
+          "x": -560.0,
+          "y": 430.0,
+          "heading_deg": 144.0,
+          "tilt_deg": 0.0,
+          "speed_mps": null,
+          "note": "LV restored"
+        },
+        {
+          "time": "01:27:04",
+          "time_seconds": 4624.0,
+          "x": -420.0,
+          "y": 320.0,
+          "heading_deg": 151.0,
+          "tilt_deg": 0.0,
+          "speed_mps": null,
+          "note": "second blackout"
+        },
+        {
+          "time": "01:27:36",
+          "time_seconds": 4656.0,
+          "x": -300.0,
+          "y": 230.0,
+          "heading_deg": 155.0,
+          "tilt_deg": 0.0,
+          "speed_mps": null,
+          "note": "LV restored again"
+        },
+        {
+          "time": "01:29:09",
+          "time_seconds": 4749.0,
           "x": 0.0,
           "y": 0.0,
-          "heading_deg": 156.6,
-          "tilt_deg": null,
-          "speed_mps": null,
-          "note": "Impact"
+          "heading_deg": 159.5,
+          "tilt_deg": 0.0,
+          "speed_mps": 3.3,
+          "note": "Pier 17 impact"
         }
       ],
-      "summary": "AIS continued transmitting location, speed, heading, course, and rate of turn after VDR parametric recording stopped.",
+      "summary": "Reconstructed outbound track from Seagirt toward Pier 17. Positions are schematic but ordered by recorded times and headings.",
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.39",
-          "verbatim_quote": "stopped recording parametric data",
+          "doc_id": "151_VDR_0122_0131_summary.txt",
+          "loc": "L128-L188",
+          "verbatim_quote": "01:24:58: COG_MadeSmartAIS=141.0, Longitude_MadeSmartAIS=-76.536079, ROT_MadeSmartAIS=0.7",
           "source_kind": "telemetry",
-          "witness": null,
+          "witness": "Dali VDR summary",
           "note": null
         },
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.39",
-          "verbatim_quote": "continued to transmit location, speed, heading, course, and rate of turn data",
+          "doc_id": "150_7_-_Voyage_Data_Recorder_and_Other_Electronic_Data_-_Group_Chairman_s_Factual_Report.pdf",
+          "loc": "p.25",
+          "verbatim_quote": "The Dali contacted the Francis Scott Key Bridge at approximately 01:29:09 EDT.",
           "source_kind": "telemetry",
-          "witness": null,
+          "witness": "NTSB Recorders Group",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "track_master_witness",
+      "label": "Master's bridge account",
+      "account_type": "witness",
+      "source_name": "Master Chandrashekar Sabhapathy",
+      "entity_id": "dali",
+      "confidence": 0.6,
+      "waypoints": [
+        {
+          "time": "01:24:59",
+          "time_seconds": 4499.0,
+          "x": -650.0,
+          "y": 500.0,
+          "heading_deg": 142.0,
+          "tilt_deg": null,
+          "speed_mps": null,
+          "note": "blackout and alarms"
+        },
+        {
+          "time": "01:26:00",
+          "time_seconds": 4560.0,
+          "x": -500.0,
+          "y": 380.0,
+          "heading_deg": 145.0,
+          "tilt_deg": null,
+          "speed_mps": null,
+          "note": "no power recalled"
+        },
+        {
+          "time": "01:27:04",
+          "time_seconds": 4624.0,
+          "x": -420.0,
+          "y": 320.0,
+          "heading_deg": 150.0,
+          "tilt_deg": null,
+          "speed_mps": null,
+          "note": "starboard drift"
+        },
+        {
+          "time": "01:29:09",
+          "time_seconds": 4749.0,
+          "x": 0.0,
+          "y": 0.0,
+          "heading_deg": 159.5,
+          "tilt_deg": null,
+          "speed_mps": null,
+          "note": "impact"
+        }
+      ],
+      "summary": "Master recalled a blackout sequence with no restoration of effective power before impact and unsuccessful helm, anchor and bow-thruster efforts.",
+      "evidence": [
+        {
+          "doc_id": "107_4-_Interview_-_Dali_-_Master.pdf",
+          "loc": "p.45",
+          "verbatim_quote": "As far from my recollection we never had power again.",
+          "source_kind": "witness_testimony",
+          "witness": "Master Chandrashekar Sabhapathy",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "track_bosun_witness",
+      "label": "Bosun forward-station account",
+      "account_type": "witness",
+      "source_name": "Bosun Charles Vaz",
+      "entity_id": "dali",
+      "confidence": 0.7,
+      "waypoints": [
+        {
+          "time": "01:27:02",
+          "time_seconds": 4622.0,
+          "x": -430.0,
+          "y": 330.0,
+          "heading_deg": 150.0,
+          "tilt_deg": null,
+          "speed_mps": null,
+          "note": "anchor order received"
+        },
+        {
+          "time": "01:28:59",
+          "time_seconds": 4739.0,
+          "x": -30.0,
+          "y": -3.0,
+          "heading_deg": 160.0,
+          "tilt_deg": null,
+          "speed_mps": null,
+          "note": "chain observed running"
+        }
+      ],
+      "summary": "Forward station reported difficulty opening the anchor brake; chain was observed running only near the end.",
+      "evidence": [
+        {
+          "doc_id": "107_4-_Interview_-_Dali_-_Master.pdf",
+          "loc": "p.51",
+          "verbatim_quote": "He said I have some trouble in letting go.",
+          "source_kind": "witness_testimony",
+          "witness": "Master Chandrashekar Sabhapathy relaying forward station",
+          "note": null
+        },
+        {
+          "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "The VDR recorded the sound of the anchor chain running at 0128:59.9.",
+          "source_kind": "telemetry",
+          "witness": "NTSB Vehicle Performance Division",
           "note": null
         }
       ]
@@ -832,99 +832,783 @@
   ],
   "contradictions": [
     {
-      "id": "C1_steering_available",
-      "topic": "Steering availability after the initial blackout",
-      "description": "At 0125:16 the bridge team reported that steering was available, and at 0125:47 the helmsman reported counter-rudder action. The NTSB reconstruction found that all three steering gear pumps were unpowered after the blackout and the midships rudder could not be moved.",
+      "id": "c_power_restore",
+      "topic": "Power restoration before bridge contact",
+      "description": "VDR and engineering data show LV power was restored at 01:25:58 and again at 01:27:36, but the Master recalled that the vessel never had power again before impact. The LV restorations did not restore propulsion.",
       "track_ids": [
-        "bridge_team",
-        "official_ntsb"
+        "track_vdr_reconstructed",
+        "track_master_witness"
       ],
       "event_ids": [
-        "E3_helm_report"
+        "ev_lv_restore1",
+        "ev_lv_restore2",
+        "ev_impact"
       ],
-      "discrepancy_time_s": null,
+      "discrepancy_time_s": 93.0,
       "discrepancy_distance_m": null,
       "severity": "high",
-      "resolution": "NTSB reconstruction is supported by the electrical configuration: the bridge-team reports reflect helm orders and perceived response, not hydraulic steering authority.",
+      "resolution": "Telemetry indicates LV switchboard restoration; bridge team reports no effective propulsion and no successful main-engine restart.",
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.223",
-          "verbatim_quote": "We have steering.",
+          "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+          "loc": "p.14",
+          "verbatim_quote": "restoring LV power to the vessel at 01:27:36",
+          "source_kind": "telemetry",
+          "witness": "NTSB Engineering Group",
+          "note": null
+        },
+        {
+          "doc_id": "107_4-_Interview_-_Dali_-_Master.pdf",
+          "loc": "p.45",
+          "verbatim_quote": "As far from my recollection we never had power again.",
           "source_kind": "witness_testimony",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.40",
-          "verbatim_quote": "none of the three steering gear pumps were powered",
-          "source_kind": "official_report",
-          "witness": null,
-          "note": null
-        },
-        {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.41",
-          "verbatim_quote": "rudder, which was midships at the time of the blackout, could not be moved",
-          "source_kind": "official_report",
-          "witness": null,
+          "witness": "Master Chandrashekar Sabhapathy",
           "note": null
         }
       ]
     },
     {
-      "id": "C2_edg_start_time",
-      "topic": "Emergency diesel generator start time versus design criterion",
-      "description": "The observed EDG connection occurred 70 seconds after the blackout, while the EDG was designed to start automatically and be fully powered within 45 seconds. The discrepancy is about 25 seconds.",
+      "id": "c_anchor_release",
+      "topic": "Anchor release timing",
+      "description": "The port anchor was ordered at 01:27:02.7, but the VDR recorded chain running at 01:28:59.9, about 117 seconds later. The Master relayed that the forward station had trouble letting go.",
       "track_ids": [
-        "vessel_telemetry",
-        "official_ntsb"
+        "track_vdr_reconstructed",
+        "track_bosun_witness"
       ],
       "event_ids": [
-        "E5_edg_connected"
+        "ev_anchor_order",
+        "ev_anchor_chain"
       ],
-      "discrepancy_time_s": 25.0,
+      "discrepancy_time_s": 117.2,
       "discrepancy_distance_m": null,
-      "severity": "medium",
-      "resolution": "A postaccident test had the EDG start and connect in less than 45 seconds; the report also notes that partially open radiator dampers can delay or prevent automatic EDG start.",
+      "severity": "high",
+      "resolution": "The hydraulic brake release was inoperative; the crew used a manual handwheel. The anchor was deployed too late to affect the allision.",
       "evidence": [
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.42",
-          "verbatim_quote": "At 0126:10 (-2:59), 70 seconds after the blackout",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "at 0127:02.7, the senior pilot ordered the port anchor dropped",
+          "source_kind": "telemetry",
+          "witness": "NTSB Vehicle Performance Division",
           "note": null
         },
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.85",
-          "verbatim_quote": "within 45 seconds of the loss of power",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+          "loc": "p.3",
+          "verbatim_quote": "The VDR recorded the sound of the anchor chain running at 0128:59.9.",
+          "source_kind": "telemetry",
+          "witness": "NTSB Vehicle Performance Division",
           "note": null
         },
         {
-          "doc_id": "NTSB-MIR-2540",
-          "loc": "p.85",
-          "verbatim_quote": "During testing, the EDG successfully started and connected to the emergency bus in less than 45 seconds.",
-          "source_kind": "official_report",
-          "witness": null,
+          "doc_id": "107_4-_Interview_-_Dali_-_Master.pdf",
+          "loc": "p.51",
+          "verbatim_quote": "He said I have some trouble in letting go.",
+          "source_kind": "witness_testimony",
+          "witness": "Master Chandrashekar Sabhapathy relaying forward station",
           "note": null
         }
       ]
     }
   ],
+  "forensic_replay": {
+    "profile": {
+      "kind": "bridge_channel",
+      "length_m": 300.0,
+      "beam_or_span_m": 48.0,
+      "height_m": 60.0,
+      "funnel_or_engine_count": 1,
+      "compartments": [
+        {
+          "id": "forepeak",
+          "name": "Forepeak / bow void",
+          "x_start_frac": 0.0,
+          "x_end_frac": 0.08,
+          "label": "Forepeak, bosun store and forward void spaces"
+        },
+        {
+          "id": "cargo_bays_fwd",
+          "name": "Forward cargo bays",
+          "x_start_frac": 0.08,
+          "x_end_frac": 0.42,
+          "label": "Forward cargo holds and bays"
+        },
+        {
+          "id": "cargo_bays_aft",
+          "name": "Aft cargo bays",
+          "x_start_frac": 0.42,
+          "x_end_frac": 0.75,
+          "label": "Aft cargo holds and bays"
+        },
+        {
+          "id": "engine_room_edg",
+          "name": "Engine room and emergency generator",
+          "x_start_frac": 0.75,
+          "x_end_frac": 0.9,
+          "label": "Engine room, ECR and emergency generator space"
+        },
+        {
+          "id": "steering_bridge",
+          "name": "Steering gear and aft bridge",
+          "x_start_frac": 0.9,
+          "x_end_frac": 1.0,
+          "label": "Steering gear flat and aft mooring station"
+        }
+      ]
+    },
+    "close_bounds_m": 500.0,
+    "keyframes": [
+      {
+        "event_id": null,
+        "time": "00:00",
+        "time_seconds": 0.0,
+        "label": "Departure from Seagirt",
+        "close_x_m": -300.0,
+        "close_y_m": -40.0,
+        "heading_deg": 141.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Vessel clears the berth and proceeds outbound.",
+        "evidence": [
+          {
+            "doc_id": "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+            "loc": "p.6",
+            "verbatim_quote": "The DALI departed the Seagirt Marine Terminal shortly after midnight on March 26.",
+            "source_kind": "other",
+            "witness": "Maryland Transportation Authority submission",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:20",
+        "time_seconds": 4200.0,
+        "label": "Pre-blackout channel transit",
+        "close_x_m": -260.0,
+        "close_y_m": -30.0,
+        "heading_deg": 141.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Steady on the channel heading before power loss.",
+        "evidence": [
+          {
+            "doc_id": "151_VDR_0122_0131_summary.txt",
+            "loc": "L128-L188",
+            "verbatim_quote": "01:24:58: COG_MadeSmartAIS=141.0, Longitude_MadeSmartAIS=-76.536079, ROT_MadeSmartAIS=0.7",
+            "source_kind": "telemetry",
+            "witness": "Dali VDR summary",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:24:59",
+        "time_seconds": 4499.0,
+        "label": "First electrical blackout; lights out",
+        "close_x_m": -220.0,
+        "close_y_m": -25.0,
+        "heading_deg": 141.6,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": false,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "LV blackout; steering pumps and main-engine auxiliaries stop.",
+        "evidence": [
+          {
+            "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+            "loc": "p.11",
+            "verbatim_quote": "At 0125, the vessel experienced an unexpected LV electrical blackout.",
+            "source_kind": "telemetry",
+            "witness": "NTSB Engineering Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:25:08",
+        "time_seconds": 4508.0,
+        "label": "Main engine shuts down",
+        "close_x_m": -215.0,
+        "close_y_m": -24.0,
+        "heading_deg": 142.0,
+        "pitch_deg": -1.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": false,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Loss of jacket cooling water pressure trips the main engine.",
+        "evidence": [
+          {
+            "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+            "loc": "p.11",
+            "verbatim_quote": "the main engine to also shut down 8 seconds later.",
+            "source_kind": "telemetry",
+            "witness": "NTSB Engineering Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:25:58",
+        "time_seconds": 4558.0,
+        "label": "LV power restored manually",
+        "close_x_m": -190.0,
+        "close_y_m": -20.0,
+        "heading_deg": 143.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "HR1/LR1 closed manually; propulsion not restored.",
+        "evidence": [
+          {
+            "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+            "loc": "p.12",
+            "verbatim_quote": "About 58 seconds after the blackout (01:25:58), the electrical officer, who was stationed in the ECR, manually closed HR1 and LR1",
+            "source_kind": "telemetry",
+            "witness": "NTSB Engineering Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:26:10",
+        "time_seconds": 4570.0,
+        "label": "Emergency generator powers emergency switchboard",
+        "close_x_m": -180.0,
+        "close_y_m": -18.0,
+        "heading_deg": 144.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Emergency lighting and steering pump no. 3 available.",
+        "evidence": [
+          {
+            "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+            "loc": "p.12",
+            "verbatim_quote": "Twelve seconds later, at 0126:10, the emergency generator connected to and powered the emergency switchboard",
+            "source_kind": "telemetry",
+            "witness": "NTSB Engineering Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:27:02.7",
+        "time_seconds": 4622.7,
+        "label": "Port anchor ordered",
+        "close_x_m": -160.0,
+        "close_y_m": -16.0,
+        "heading_deg": 150.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Senior pilot orders port anchor dropped.",
+        "evidence": [
+          {
+            "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+            "loc": "p.3",
+            "verbatim_quote": "at 0127:02.7, the senior pilot ordered the port anchor dropped",
+            "source_kind": "telemetry",
+            "witness": "NTSB Vehicle Performance Division",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:27:04",
+        "time_seconds": 4624.0,
+        "label": "Second blackout",
+        "close_x_m": -150.0,
+        "close_y_m": -15.0,
+        "heading_deg": 151.0,
+        "pitch_deg": -1.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": false,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "DG3 and DG4 disconnect after fuel starvation.",
+        "evidence": [
+          {
+            "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+            "loc": "p.13",
+            "verbatim_quote": "At 01:27:04, about 1 minute and 6 seconds after LV power was restored by the vessel crew",
+            "source_kind": "telemetry",
+            "witness": "NTSB Engineering Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:27:36",
+        "time_seconds": 4656.0,
+        "label": "LV restored again on TR2",
+        "close_x_m": -120.0,
+        "close_y_m": -12.0,
+        "heading_deg": 155.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "HR2/LR2 closed manually; main engine remains stopped.",
+        "evidence": [
+          {
+            "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+            "loc": "p.14",
+            "verbatim_quote": "restoring LV power to the vessel at 01:27:36",
+            "source_kind": "telemetry",
+            "witness": "NTSB Engineering Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:27:55",
+        "time_seconds": 4675.0,
+        "label": "Flushing pump manually restarted",
+        "close_x_m": -100.0,
+        "close_y_m": -10.0,
+        "heading_deg": 157.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Fuel pressure returns to DG3/DG4.",
+        "evidence": [
+          {
+            "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+            "loc": "p.14",
+            "verbatim_quote": "indicating that the flushing pump had started.",
+            "source_kind": "telemetry",
+            "witness": "NTSB Engineering Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:28:10",
+        "time_seconds": 4690.0,
+        "label": "Bow crosses channel edge and grounds",
+        "close_x_m": -60.0,
+        "close_y_m": -5.0,
+        "heading_deg": 158.3,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Soft grounding in mud outside the channel boundary.",
+        "evidence": [
+          {
+            "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+            "loc": "p.22",
+            "verbatim_quote": "At about 0128:10, Dali\u2019s starboard bow crossed the 15.2-meter (49.0-foot) sounding curve serving as the boundary of the Fort McHenry Channel. The vessel began to ground in mud.",
+            "source_kind": "official_report",
+            "witness": "NTSB Nautical Operations Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:28:59.9",
+        "time_seconds": 4739.9,
+        "label": "Anchor chain runs",
+        "close_x_m": -30.0,
+        "close_y_m": -3.0,
+        "heading_deg": 160.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": null,
+        "breach_end_frac": null,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": null,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Port anchor chain observed running about 9 seconds before impact.",
+        "evidence": [
+          {
+            "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+            "loc": "p.3",
+            "verbatim_quote": "The VDR recorded the sound of the anchor chain running at 0128:59.9.",
+            "source_kind": "telemetry",
+            "witness": "NTSB Vehicle Performance Division",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:29:09",
+        "time_seconds": 4749.0,
+        "label": "Starboard bow impacts Pier 17",
+        "close_x_m": 0.0,
+        "close_y_m": 0.0,
+        "heading_deg": 159.5,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": 0.0,
+        "breach_end_frac": 0.12,
+        "flooded_compartments": [],
+        "flood_level_frac": 0.0,
+        "lights_on": true,
+        "funnels_standing": 1,
+        "hull_state": "intact",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": false,
+        "note": "Initial bow contact with northwest column of Pier 17.",
+        "evidence": [
+          {
+            "doc_id": "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+            "loc": "p.27",
+            "verbatim_quote": "at 1:29:09 AM, a heat signature was visible in the NRP video when the starboard bow of the Dali impacted the northwest column of Pier 17 approximately 20 feet above the waterline.",
+            "source_kind": "official_report",
+            "witness": "NTSB Bridge Protection Systems Group",
+            "note": null
+          },
+          {
+            "doc_id": "150_7_-_Voyage_Data_Recorder_and_Other_Electronic_Data_-_Group_Chairman_s_Factual_Report.pdf",
+            "loc": "p.25",
+            "verbatim_quote": "The Dali contacted the Francis Scott Key Bridge at approximately 01:29:09 EDT.",
+            "source_kind": "telemetry",
+            "witness": "NTSB Recorders Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:29:15",
+        "time_seconds": 4755.0,
+        "label": "Bridge span collapses onto the bow",
+        "close_x_m": 10.0,
+        "close_y_m": 5.0,
+        "heading_deg": 159.5,
+        "pitch_deg": -2.0,
+        "roll_deg": -5.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": 0.0,
+        "breach_end_frac": 0.12,
+        "flooded_compartments": [
+          "forepeak"
+        ],
+        "flood_level_frac": 0.2,
+        "lights_on": false,
+        "funnels_standing": 1,
+        "hull_state": "collapsed",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": true,
+        "note": "Span and deck debris fall onto the forward deck; bow structure is crushed.",
+        "evidence": [
+          {
+            "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+            "loc": "p.14",
+            "verbatim_quote": "at 01:29:15, the bridge collapsed onto the vessel\u2019s bow and into the water.",
+            "source_kind": "telemetry",
+            "witness": "NTSB Engineering Group",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:29:22",
+        "time_seconds": 4762.0,
+        "label": "Pier 17 and adjacent spans collapse",
+        "close_x_m": 20.0,
+        "close_y_m": 10.0,
+        "heading_deg": 158.0,
+        "pitch_deg": -3.0,
+        "roll_deg": -8.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": 0.0,
+        "breach_end_frac": 0.12,
+        "flooded_compartments": [
+          "forepeak",
+          "cargo_bays_fwd"
+        ],
+        "flood_level_frac": 0.35,
+        "lights_on": false,
+        "funnels_standing": 1,
+        "hull_state": "collapsed",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": true,
+        "note": "Pier 17 has collapsed; Span 17 and Span 18 collapse; forward hull damage and hold flooding follow.",
+        "evidence": [
+          {
+            "doc_id": "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+            "loc": "p.31",
+            "verbatim_quote": "at 1:29:22 AM, Pier 17 has collapsed [A], Span 17 [B] and Span 18 [C] have collapsed",
+            "source_kind": "official_report",
+            "witness": "NTSB Bridge Protection Systems Group",
+            "note": null
+          },
+          {
+            "doc_id": "009_2_-_Operations_-_Dali_-_Damage_Report_from_ClassNK.pdf",
+            "loc": "p.2",
+            "verbatim_quote": "Starboard side shell plating with internal members, between Upper Dk. and Forecastle Dk. at around from Fr. 123 to Fr. 143, in way of the Bos'n Store, has been largely holed, teared, partly lost and dented.",
+            "source_kind": "physical_evidence",
+            "witness": "ClassNK survey record",
+            "note": null
+          }
+        ]
+      },
+      {
+        "event_id": null,
+        "time": "01:30",
+        "time_seconds": 4800.0,
+        "label": "Post-impact flooding and final rest",
+        "close_x_m": 30.0,
+        "close_y_m": -20.0,
+        "heading_deg": 152.0,
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "altitude_m": 0.0,
+        "hazard_x_m": 0.0,
+        "hazard_y_m": 0.0,
+        "breach_start_frac": 0.0,
+        "breach_end_frac": 0.12,
+        "flooded_compartments": [
+          "forepeak",
+          "cargo_bays_fwd"
+        ],
+        "flood_level_frac": 0.4,
+        "lights_on": false,
+        "funnels_standing": 1,
+        "hull_state": "collapsed",
+        "break_frac": null,
+        "stern_angle_deg": null,
+        "alt_track_hull_state": null,
+        "alt_track_label": null,
+        "lifeboats_launched": 0,
+        "bridge_span_collapsed": true,
+        "note": "Vessel settles aground on heading about 152 degrees; cargo hold liquids accumulate forward.",
+        "evidence": [
+          {
+            "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+            "loc": "p.22",
+            "verbatim_quote": "The Dali settled on a heading of 152.0\u00b0, with nearly the entire hull aground",
+            "source_kind": "official_report",
+            "witness": "NTSB Nautical Operations Group",
+            "note": null
+          },
+          {
+            "doc_id": "164_8_-_HAZMAT_-_Factual_Report.pdf",
+            "loc": "p.37",
+            "verbatim_quote": "Hazardous and non-hazardous liquids released from damaged containers, along with contaminated rainwater, had accumulated in Dali\u2019s Cargo Hold 1 (Bays 6 and 10).",
+            "source_kind": "official_report",
+            "witness": "NTSB Hazardous Materials Group",
+            "note": null
+          }
+        ]
+      }
+    ]
+  },
   "stats": {
-    "landmark_count": 6,
+    "landmark_count": 4,
     "entity_count": 2,
-    "timeline_event_count": 13,
+    "timeline_event_count": 16,
     "sightline_count": 0,
     "narrative_track_count": 3,
     "contradiction_count": 2,
-    "citation_count": 40,
-    "source_documents": 1,
-    "source_tokens": 67553
+    "citation_count": 54,
+    "source_documents": 12,
+    "source_tokens": 1505530
   }
 }

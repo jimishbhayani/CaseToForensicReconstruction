@@ -4,77 +4,82 @@
   "systemone_url": "https://api.subq.ai/v1/systemone",
   "metrics": {
     "case_id": "titanic",
-    "title": "Loss of the SS Titanic, 14-15 April 1912",
+    "title": "SS Titanic ice collision and foundering, North Atlantic, 14-15 April 1912",
     "source_tokens": 3089852,
-    "entities": 4,
-    "events": 16,
+    "entities": 3,
+    "events": 19,
     "sightlines": 5,
-    "tracks": 12,
+    "tracks": 7,
     "contradictions": 6,
-    "citations": 55,
+    "citations": 87,
     "cited_documents": [
       "BOT-D01-Order",
-      "BOT-D02",
-      "BOT-D02-Jewell01",
-      "BOT-D02-Scarrott01",
+      "BOT-D03-Barrett01",
       "BOT-D03-Hichens01",
-      "BOT-D05-Cavell01",
-      "BOT-D06-Rule01",
-      "BOT-D07-Lord01",
+      "BOT-D04-Poingdestre01",
+      "BOT-D05-Dillon01",
       "BOT-D07-Stone01",
-      "BOT-D09-Mackay01",
-      "BOT-D10-Barr01",
+      "BOT-D08-Groves01",
+      "BOT-D09-Bright01",
+      "BOT-D10-Duff-Gordon01",
+      "BOT-D10-Symons01",
       "BOT-D12-Lightoller01",
       "BOT-D13-Boxhall01",
       "BOT-D13-Lowe01",
       "BOT-D13-Pitman01",
-      "BOT-D15-Hendrickson01",
-      "BOT-D21-Hayes01",
-      "BOT-D30-Arguments01",
-      "BOT-D36-Arguments03",
+      "BOT-D14-Boxhall01",
+      "BOT-D14-Turnbull01",
+      "BOT-D14-Turnbull04",
+      "BOT-D15-Fleet01",
+      "BOT-D15-Rowe01",
+      "BOT-D28-Rostron01",
+      "BOT-D34-Arguments02",
+      "BOT-D35-Arguments03",
+      "BOT-D35-Arguments04",
+      "BOT-D36-Arguments02",
+      "US-D01-Ismay01",
       "US-D01-Rostron01",
-      "US-D02-Bride01",
-      "US-D05-Rowe01",
+      "US-D03-Boxhall01",
+      "US-D05-Fleet01",
       "US-D07-Buley01",
+      "US-D07-Crowe01",
+      "US-D08-EvansCF01",
       "US-D08-Lord01",
-      "US-D09-Moore01",
       "US-D10-PVMT01",
-      "US-D17-KnappMemo01",
-      "US-D17-KnappMemo03"
+      "US-D17-KnappMemo02"
     ],
-    "witness_tracks": 8,
+    "witness_tracks": 4,
     "telemetry_tracks": 1,
-    "official_tracks": 0,
-    "reconstructed_tracks": 3
+    "official_tracks": 1,
+    "reconstructed_tracks": 1
   },
   "verification": {
-    "total": 55,
-    "exact_quote": 47,
-    "normalized_quote": 1,
-    "doc_match": 52,
-    "loc_match": 34,
-    "verified": 34,
-    "verification_rate": 0.6182,
+    "total": 87,
+    "exact_quote": 67,
+    "normalized_quote": 3,
+    "doc_match": 84,
+    "loc_match": 27,
+    "verified": 27,
+    "verification_rate": 0.3103,
     "by_status": {
-      "verified_exact": 33,
-      "loc_mismatch": 14,
-      "doc_mismatch": 3,
-      "verified_normalized": 1,
-      "not_found": 4
+      "verified_exact": 27,
+      "loc_mismatch": 43,
+      "not_found": 14,
+      "doc_mismatch": 3
     }
   },
   "snap": {
     "citations_grounded": {
       "type": "noul",
-      "noul": 0.9996569156646729
+      "noul": 0.9994004964828491
     },
     "competing_accounts_separated": {
       "type": "noul",
-      "noul": 0.9998341798782349
+      "noul": 0.9998559951782227
     },
     "reconstruction_quality": {
       "type": "score",
-      "score": 2.2015260830521584,
+      "score": 2.234323512762785,
       "legend": {
         "0": "Incomplete",
         "1": "Basic",
@@ -82,12 +87,12 @@
         "3": "Courtroom-grade"
       },
       "probabilities": {
-        "0": 0.002821047557517886,
-        "1": 0.042371176183223724,
-        "2": 0.7052683234214783,
-        "3": 0.24953942000865936
+        "0": 0.003374279011040926,
+        "1": 0.041104745119810104,
+        "2": 0.6733438372612,
+        "3": 0.28217703104019165
       },
-      "confidence": 0.7024473086930811
+      "confidence": 0.6699696658179164
     }
   },
   "snap_status": "ok",
@@ -96,15 +101,15 @@
     "answers": {
       "citations_grounded": {
         "type": "noul",
-        "noul": 0.9996569156646729
+        "noul": 0.9994004964828491
       },
       "competing_accounts_separated": {
         "type": "noul",
-        "noul": 0.9998341798782349
+        "noul": 0.9998559951782227
       },
       "reconstruction_quality": {
         "type": "score",
-        "score": 2.2015260830521584,
+        "score": 2.234323512762785,
         "legend": {
           "0": "Incomplete",
           "1": "Basic",
@@ -112,16 +117,16 @@
           "3": "Courtroom-grade"
         },
         "probabilities": {
-          "0": 0.002821047557517886,
-          "1": 0.042371176183223724,
-          "2": 0.7052683234214783,
-          "3": 0.24953942000865936
+          "0": 0.003374279011040926,
+          "1": 0.041104745119810104,
+          "2": 0.6733438372612,
+          "3": 0.28217703104019165
         },
-        "confidence": 0.7024473086930811
+        "confidence": 0.6699696658179164
       }
     },
     "usage": {
-      "input_tokens": 18657,
+      "input_tokens": 27482,
       "output_tokens": 0
     }
   }

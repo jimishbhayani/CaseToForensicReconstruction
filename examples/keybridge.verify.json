@@ -1,620 +1,796 @@
 {
   "scene": "examples/keybridge.scene.json",
-  "corpus": "data/blinded/keybridge.txt",
+  "corpus": "data/blinded/keybridge_full.txt",
   "summary": {
-    "total": 40,
-    "exact_quote": 37,
-    "normalized_quote": 3,
-    "doc_match": 40,
+    "total": 54,
+    "exact_quote": 15,
+    "normalized_quote": 21,
+    "doc_match": 54,
     "loc_match": 36,
     "verified": 36,
-    "verification_rate": 0.9,
+    "verification_rate": 0.6667,
     "by_status": {
-      "verified_exact": 33,
-      "verified_normalized": 3,
-      "loc_mismatch": 4
+      "verified_normalized": 21,
+      "not_found": 18,
+      "verified_exact": 15
     }
   },
   "results": [
     {
       "path": "landmarks[0].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.25",
-      "quote": "the southern pier that supported the central span",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
+      "doc_id": "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+      "loc": "p.6",
+      "quote": "The DALI departed the Seagirt Marine Terminal shortly after midnight on March 26.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.25",
-        "p.231"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[0].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.49",
-      "quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.49"
+        "p.6"
       ],
       "note": ""
     },
     {
       "path": "landmarks[1].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.69",
-      "quote": "The clear space between the two piers was 1,100 feet wide",
+      "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "loc": "p.73",
+      "quote": "Fort McHenry Channel was a 700-foot-wide main navigation channel that passed under the Key Bridge.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "landmarks[2].evidence[0]",
+      "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "loc": "p.73",
+      "quote": "Curtis Bay Channel was an intersecting channel northwest of the bridge with a bend of about 50º",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "landmarks[3].evidence[0]",
+      "doc_id": "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+      "loc": "p.27",
+      "quote": "at 1:29:09 AM, a heat signature was visible in the NRP video when the starboard bow of the Dali impacted the northwest column of Pier 17 approximately 20 feet above the waterline.",
       "status": "verified_normalized",
       "exact": false,
       "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.69"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[2].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.109",
-      "quote": "The channel was 700 feet wide and 4 miles long",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.109"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[3].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.69",
-      "quote": "The centers of Dolphin 1 and Dolphin 2 were located 489 feet west of the",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.69"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[4].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.69",
-      "quote": "The centers of Dolphin 1 and Dolphin 2 were located 489 feet west of the",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.69"
-      ],
-      "note": ""
-    },
-    {
-      "path": "landmarks[5].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.62",
-      "quote": "continuous steel through-truss bridge",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.62"
+        "p.27"
       ],
       "note": ""
     },
     {
       "path": "entities[0].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.80",
-      "quote": "Length (overall) 983.9 ft (299.9 m)",
+      "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "loc": "p.25",
+      "quote": "Length (overall) 299.92 m (983.9 ft)",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.80"
+        "p.25"
       ],
       "note": ""
     },
     {
       "path": "entities[0].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.80",
-      "quote": "Breadth (max.) 158.1 ft (48.2 m)",
+      "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "loc": "p.25",
+      "quote": "Breadth (max.) 48.2 m (158.13 ft)",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.80"
+        "p.25"
       ],
       "note": ""
     },
     {
       "path": "entities[1].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.62",
-      "quote": "continuous steel through-truss bridge",
+      "doc_id": "133_5_-_Bridge_Structures_-_Attachment_7_-_2024_SIA_for_the_FSK_Bridge.pdf",
+      "loc": "p.3",
+      "quote": "STRUCTURE LENGTH: 2770.90 M",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.62"
+        "p.3"
+      ],
+      "note": ""
+    },
+    {
+      "path": "entities[1].evidence[1]",
+      "doc_id": "133_5_-_Bridge_Structures_-_Attachment_7_-_2024_SIA_for_the_FSK_Bridge.pdf",
+      "loc": "p.3",
+      "quote": "DECK WIDTH OUT TO OUT: 18.70 M",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.3"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[0].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.37",
-      "quote": "the Dali experienced a loss of low-voltage",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.37"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[0].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.37",
-      "quote": "heading of 142°, and its bow was about 3,200 feet",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.37"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[1].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.40",
-      "quote": "at 0125:08 (-4:01), the main engine shut down, and propulsion was lost",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.40"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[2].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.224",
-      "quote": "Swinging to starboard, wheel on hard port sir",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.224"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[2].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.40",
-      "quote": "none of the three steering gear pumps were powered",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.40"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[3].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.41",
-      "quote": "restoring power to the LV switchboard",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.41"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[4].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.42",
-      "quote": "At 0126:10 (-2:59), 70 seconds after the blackout",
-      "status": "loc_mismatch",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": false,
-      "found_locs": [
-        "p.43"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[5].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.44",
-      "quote": "At 0126:38 (-2:31), the senior pilot requested tugboat assistance by radio.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.44"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[6].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.44",
-      "quote": "At 0127:02 (-2:07), with the vessel at 7.9 knots (9.1 mph) and about 1,500 feet",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.44"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[7].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.44",
-      "quote": "The vessel then experienced both an HV and LV switchboard blackout",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.44"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[8].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.48",
-      "quote": "At 0127:46 (-1:23), the ship was about 939 feet (less than one ship length)",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.48"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[8].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.48",
-      "quote": "on a heading of 156.6°",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.48"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[9].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.49",
-      "quote": "At 0128:10 (-0:59)",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.49"
-      ],
-      "note": ""
-    },
-    {
-      "path": "timeline_events[9].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.49",
-      "quote": "began to ground in the mud near Pier 17",
+      "doc_id": "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+      "loc": "p.6",
+      "quote": "The DALI departed the Seagirt Marine Terminal shortly after midnight on March 26.",
       "status": "verified_normalized",
       "exact": false,
       "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.49"
+        "p.6"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[1].evidence[0]",
+      "doc_id": "151_VDR_0122_0131_summary.txt",
+      "loc": "L128-L188",
+      "quote": "01:24:58: COG_MadeSmartAIS=141.0, Longitude_MadeSmartAIS=-76.536079, ROT_MadeSmartAIS=0.7",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L128-L188"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[2].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.11",
+      "quote": "At 0125, the vessel experienced an unexpected LV electrical blackout.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.11"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[3].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.11",
+      "quote": "the main engine to also shut down 8 seconds later.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[4].evidence[0]",
+      "doc_id": "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+      "loc": "p.7",
+      "quote": "shortly after the Third Blackout the DALI began an unexplained turn to starboard which put it on a collision course with Pier 17 of the FSK Bridge.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.7"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[5].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.12",
+      "quote": "About 58 seconds after the blackout (01:25:58), the electrical officer, who was stationed in the ECR, manually closed HR1 and LR1",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[6].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.12",
+      "quote": "Twelve seconds later, at 0126:10, the emergency generator connected to and powered the emergency switchboard",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[7].evidence[0]",
+      "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "loc": "p.3",
+      "quote": "at 0127:02.7, the senior pilot ordered the port anchor dropped",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.3"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[8].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.13",
+      "quote": "At 01:27:04, about 1 minute and 6 seconds after LV power was restored by the vessel crew",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[9].evidence[0]",
+      "doc_id": "148_7_-_Voyage_Data_Recorder_-_Audio_-_Group_Chairman_s_Factual_Report.pdf",
+      "loc": "p.54",
+      "quote": "container ship Dali has lost power. approaching the Key Bridge",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.54"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[10].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.49",
-      "quote": "confirmed he had been able to manually release the brake and let go the anchor",
-      "status": "verified_exact",
-      "exact": true,
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.14",
+      "quote": "restoring LV power to the vessel at 01:27:36",
+      "status": "not_found",
+      "exact": false,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.49"
-      ],
+      "loc_ok": false,
+      "found_locs": [],
       "note": ""
     },
     {
       "path": "timeline_events[11].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.49",
-      "quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.14",
+      "quote": "indicating that the flushing pump had started.",
       "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.49"
+        "p.14"
       ],
       "note": ""
     },
     {
       "path": "timeline_events[12].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.50",
-      "quote": "At 0129:22, about 13 seconds after the initial impact, Pier 17 collapsed.",
-      "status": "loc_mismatch",
-      "exact": true,
+      "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "loc": "p.22",
+      "quote": "At about 0128:10, Dali’s starboard bow crossed the 15.2-meter (49.0-foot) sounding curve serving as the boundary of the Fort McHenry Channel. The vessel began to ground in mud.",
+      "status": "not_found",
+      "exact": false,
       "normalized": false,
       "doc_ok": true,
       "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[13].evidence[0]",
+      "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "loc": "p.3",
+      "quote": "The VDR recorded the sound of the anchor chain running at 0128:59.9.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.3",
+        "p.13"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[14].evidence[0]",
+      "doc_id": "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+      "loc": "p.27",
+      "quote": "at 1:29:09 AM, a heat signature was visible in the NRP video when the starboard bow of the Dali impacted the northwest column of Pier 17 approximately 20 feet above the waterline.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.27"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[14].evidence[1]",
+      "doc_id": "150_7_-_Voyage_Data_Recorder_and_Other_Electronic_Data_-_Group_Chairman_s_Factual_Report.pdf",
+      "loc": "p.25",
+      "quote": "The Dali contacted the Francis Scott Key Bridge at approximately 01:29:09 EDT. At the time of contact, the speed over ground was 6.4 kts, the engine speed was 0 RPM, the heading was 159.5 degrees",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.25"
+      ],
+      "note": ""
+    },
+    {
+      "path": "timeline_events[15].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.14",
+      "quote": "at 01:29:15, the bridge collapsed onto the vessel’s bow and into the water.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[0].evidence[0]",
+      "doc_id": "151_VDR_0122_0131_summary.txt",
+      "loc": "L128-L188",
+      "quote": "01:24:58: COG_MadeSmartAIS=141.0, Longitude_MadeSmartAIS=-76.536079, ROT_MadeSmartAIS=0.7",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L128-L188"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[0].evidence[1]",
+      "doc_id": "150_7_-_Voyage_Data_Recorder_and_Other_Electronic_Data_-_Group_Chairman_s_Factual_Report.pdf",
+      "loc": "p.25",
+      "quote": "The Dali contacted the Francis Scott Key Bridge at approximately 01:29:09 EDT.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.25"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[1].evidence[0]",
+      "doc_id": "107_4-_Interview_-_Dali_-_Master.pdf",
+      "loc": "p.45",
+      "quote": "As far from my recollection we never had power again.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.45"
+      ],
+      "note": ""
+    },
+    {
+      "path": "narrative_tracks[2].evidence[0]",
+      "doc_id": "107_4-_Interview_-_Dali_-_Master.pdf",
+      "loc": "p.51",
+      "quote": "He said I have some trouble in letting go.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
       "found_locs": [
         "p.51"
       ],
       "note": ""
     },
     {
-      "path": "narrative_tracks[0].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.37",
-      "quote": "heading of 142°, and its bow was about 3,200 feet",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.37"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[0].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.48",
-      "quote": "At 0127:46 (-1:23), the ship was about 939 feet (less than one ship length)",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.48"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[0].evidence[2]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.49",
-      "quote": "starboard bow struck the northwest column of Pier 17 of the Key Bridge",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.49"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[1].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.223",
-      "quote": "We have steering.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.223"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[1].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.224",
-      "quote": "Swinging to starboard, wheel on hard port sir",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.224"
-      ],
-      "note": ""
-    },
-    {
-      "path": "narrative_tracks[2].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.39",
-      "quote": "stopped recording parametric data",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.39",
-        "p.223"
-      ],
-      "note": ""
-    },
-    {
       "path": "narrative_tracks[2].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.39",
-      "quote": "continued to transmit location, speed, heading, course, and rate of turn data",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.39"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[0].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.223",
-      "quote": "We have steering.",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.223"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[0].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.40",
-      "quote": "none of the three steering gear pumps were powered",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.40"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[0].evidence[2]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.41",
-      "quote": "rudder, which was midships at the time of the blackout, could not be moved",
-      "status": "verified_exact",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": true,
-      "found_locs": [
-        "p.41"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[1].evidence[0]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.42",
-      "quote": "At 0126:10 (-2:59), 70 seconds after the blackout",
-      "status": "loc_mismatch",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": false,
-      "found_locs": [
-        "p.43"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[1].evidence[1]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.85",
-      "quote": "within 45 seconds of the loss of power",
-      "status": "loc_mismatch",
-      "exact": true,
-      "normalized": false,
-      "doc_ok": true,
-      "loc_ok": false,
-      "found_locs": [
-        "p.84"
-      ],
-      "note": ""
-    },
-    {
-      "path": "contradictions[1].evidence[2]",
-      "doc_id": "NTSB-MIR-2540",
-      "loc": "p.85",
-      "quote": "During testing, the EDG successfully started and connected to the emergency bus in less than 45 seconds.",
+      "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "loc": "p.3",
+      "quote": "The VDR recorded the sound of the anchor chain running at 0128:59.9.",
       "status": "verified_normalized",
       "exact": false,
       "normalized": true,
       "doc_ok": true,
       "loc_ok": true,
       "found_locs": [
-        "p.85"
+        "p.3",
+        "p.13"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.14",
+      "quote": "restoring LV power to the vessel at 01:27:36",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "contradictions[0].evidence[1]",
+      "doc_id": "107_4-_Interview_-_Dali_-_Master.pdf",
+      "loc": "p.45",
+      "quote": "As far from my recollection we never had power again.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.45"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[0]",
+      "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "loc": "p.3",
+      "quote": "at 0127:02.7, the senior pilot ordered the port anchor dropped",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.3"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[1]",
+      "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "loc": "p.3",
+      "quote": "The VDR recorded the sound of the anchor chain running at 0128:59.9.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.3",
+        "p.13"
+      ],
+      "note": ""
+    },
+    {
+      "path": "contradictions[1].evidence[2]",
+      "doc_id": "107_4-_Interview_-_Dali_-_Master.pdf",
+      "loc": "p.51",
+      "quote": "He said I have some trouble in letting go.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.51"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[0].evidence[0]",
+      "doc_id": "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+      "loc": "p.6",
+      "quote": "The DALI departed the Seagirt Marine Terminal shortly after midnight on March 26.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.6"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[1].evidence[0]",
+      "doc_id": "151_VDR_0122_0131_summary.txt",
+      "loc": "L128-L188",
+      "quote": "01:24:58: COG_MadeSmartAIS=141.0, Longitude_MadeSmartAIS=-76.536079, ROT_MadeSmartAIS=0.7",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "L128-L188"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[2].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.11",
+      "quote": "At 0125, the vessel experienced an unexpected LV electrical blackout.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.11"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[3].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.11",
+      "quote": "the main engine to also shut down 8 seconds later.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[4].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.12",
+      "quote": "About 58 seconds after the blackout (01:25:58), the electrical officer, who was stationed in the ECR, manually closed HR1 and LR1",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[5].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.12",
+      "quote": "Twelve seconds later, at 0126:10, the emergency generator connected to and powered the emergency switchboard",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[6].evidence[0]",
+      "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "loc": "p.3",
+      "quote": "at 0127:02.7, the senior pilot ordered the port anchor dropped",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.3"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[7].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.13",
+      "quote": "At 01:27:04, about 1 minute and 6 seconds after LV power was restored by the vessel crew",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[8].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.14",
+      "quote": "restoring LV power to the vessel at 01:27:36",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[9].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.14",
+      "quote": "indicating that the flushing pump had started.",
+      "status": "verified_exact",
+      "exact": true,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.14"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[10].evidence[0]",
+      "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "loc": "p.22",
+      "quote": "At about 0128:10, Dali’s starboard bow crossed the 15.2-meter (49.0-foot) sounding curve serving as the boundary of the Fort McHenry Channel. The vessel began to ground in mud.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[11].evidence[0]",
+      "doc_id": "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "loc": "p.3",
+      "quote": "The VDR recorded the sound of the anchor chain running at 0128:59.9.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.3",
+        "p.13"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[12].evidence[0]",
+      "doc_id": "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+      "loc": "p.27",
+      "quote": "at 1:29:09 AM, a heat signature was visible in the NRP video when the starboard bow of the Dali impacted the northwest column of Pier 17 approximately 20 feet above the waterline.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.27"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[12].evidence[1]",
+      "doc_id": "150_7_-_Voyage_Data_Recorder_and_Other_Electronic_Data_-_Group_Chairman_s_Factual_Report.pdf",
+      "loc": "p.25",
+      "quote": "The Dali contacted the Francis Scott Key Bridge at approximately 01:29:09 EDT.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.25"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[13].evidence[0]",
+      "doc_id": "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "loc": "p.14",
+      "quote": "at 01:29:15, the bridge collapsed onto the vessel’s bow and into the water.",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[14].evidence[0]",
+      "doc_id": "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+      "loc": "p.31",
+      "quote": "at 1:29:22 AM, Pier 17 has collapsed [A], Span 17 [B] and Span 18 [C] have collapsed",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.31"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[14].evidence[1]",
+      "doc_id": "009_2_-_Operations_-_Dali_-_Damage_Report_from_ClassNK.pdf",
+      "loc": "p.2",
+      "quote": "Starboard side shell plating with internal members, between Upper Dk. and Forecastle Dk. at around from Fr. 123 to Fr. 143, in way of the Bos'n Store, has been largely holed, teared, partly lost and dented.",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.2"
+      ],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[15].evidence[0]",
+      "doc_id": "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "loc": "p.22",
+      "quote": "The Dali settled on a heading of 152.0°, with nearly the entire hull aground",
+      "status": "not_found",
+      "exact": false,
+      "normalized": false,
+      "doc_ok": true,
+      "loc_ok": false,
+      "found_locs": [],
+      "note": ""
+    },
+    {
+      "path": "forensic_replay.keyframes[15].evidence[1]",
+      "doc_id": "164_8_-_HAZMAT_-_Factual_Report.pdf",
+      "loc": "p.37",
+      "quote": "Hazardous and non-hazardous liquids released from damaged containers, along with contaminated rainwater, had accumulated in Dali’s Cargo Hold 1 (Bays 6 and 10).",
+      "status": "verified_normalized",
+      "exact": false,
+      "normalized": true,
+      "doc_ok": true,
+      "loc_ok": true,
+      "found_locs": [
+        "p.37"
       ],
       "note": ""
     }

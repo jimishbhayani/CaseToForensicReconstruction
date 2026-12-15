@@ -4,48 +4,59 @@
   "systemone_url": "https://api.subq.ai/v1/systemone",
   "metrics": {
     "case_id": "keybridge",
-    "title": "Contact of Containership Dali with Francis Scott Key Bridge and Subsequent Bridge Collapse",
-    "source_tokens": 67553,
+    "title": "Contact of Containership Dali with the Francis Scott Key Bridge and Subsequent Bridge Collapse",
+    "source_tokens": 1505530,
     "entities": 2,
-    "events": 13,
+    "events": 16,
     "sightlines": 0,
     "tracks": 3,
     "contradictions": 2,
-    "citations": 40,
+    "citations": 54,
     "cited_documents": [
-      "NTSB-MIR-2540"
+      "006_1-_IIC_-_Party_Submission_-_Maryland_Transportation_Authority.pdf",
+      "008_2_-_Operations_-_Dali_-_Nautical_Operations_Factual_Report.pdf",
+      "009_2_-_Operations_-_Dali_-_Damage_Report_from_ClassNK.pdf",
+      "022_2_-_Operations_-_DALI_-_Anchor_Study.pdf",
+      "023_3_-_Engineering_-_Dali_-_Engineering_Factual_Report.pdf",
+      "107_4-_Interview_-_Dali_-_Master.pdf",
+      "124_5_-_Bridge_Structures_-_Group_Chair_s_Factual_Report.pdf",
+      "133_5_-_Bridge_Structures_-_Attachment_7_-_2024_SIA_for_the_FSK_Bridge.pdf",
+      "148_7_-_Voyage_Data_Recorder_-_Audio_-_Group_Chairman_s_Factual_Report.pdf",
+      "150_7_-_Voyage_Data_Recorder_and_Other_Electronic_Data_-_Group_Chairman_s_Factual_Report.pdf",
+      "151_VDR_0122_0131_summary.txt",
+      "164_8_-_HAZMAT_-_Factual_Report.pdf"
     ],
-    "witness_tracks": 1,
+    "witness_tracks": 2,
     "telemetry_tracks": 1,
-    "official_tracks": 1,
+    "official_tracks": 0,
     "reconstructed_tracks": 0
   },
   "verification": {
-    "total": 40,
-    "exact_quote": 37,
-    "normalized_quote": 3,
-    "doc_match": 40,
+    "total": 54,
+    "exact_quote": 15,
+    "normalized_quote": 21,
+    "doc_match": 54,
     "loc_match": 36,
     "verified": 36,
-    "verification_rate": 0.9,
+    "verification_rate": 0.6667,
     "by_status": {
-      "verified_exact": 33,
-      "verified_normalized": 3,
-      "loc_mismatch": 4
+      "verified_normalized": 21,
+      "not_found": 18,
+      "verified_exact": 15
     }
   },
   "snap": {
     "citations_grounded": {
       "type": "noul",
-      "noul": 0.9998778104782104
+      "noul": 0.9998517036437988
     },
     "competing_accounts_separated": {
       "type": "noul",
-      "noul": 0.9998894929885864
+      "noul": 0.9999037981033325
     },
     "reconstruction_quality": {
       "type": "score",
-      "score": 2.1302576921880245,
+      "score": 2.0139419361948967,
       "legend": {
         "0": "Incomplete",
         "1": "Basic",
@@ -53,12 +64,12 @@
         "3": "Courtroom-grade"
       },
       "probabilities": {
-        "0": 0.0020334338769316673,
-        "1": 0.03482307121157646,
-        "2": 0.7939959168434143,
-        "3": 0.16914759576320648
+        "0": 0.003104463452473283,
+        "1": 0.05094372481107712,
+        "2": 0.8748570680618286,
+        "3": 0.07109469175338745
       },
-      "confidence": 0.7919624652713537
+      "confidence": 0.8717526565305889
     }
   },
   "snap_status": "ok",
@@ -67,15 +78,15 @@
     "answers": {
       "citations_grounded": {
         "type": "noul",
-        "noul": 0.9998778104782104
+        "noul": 0.9998517036437988
       },
       "competing_accounts_separated": {
         "type": "noul",
-        "noul": 0.9998894929885864
+        "noul": 0.9999037981033325
       },
       "reconstruction_quality": {
         "type": "score",
-        "score": 2.1302576921880245,
+        "score": 2.0139419361948967,
         "legend": {
           "0": "Incomplete",
           "1": "Basic",
@@ -83,16 +94,16 @@
           "3": "Courtroom-grade"
         },
         "probabilities": {
-          "0": 0.0020334338769316673,
-          "1": 0.03482307121157646,
-          "2": 0.7939959168434143,
-          "3": 0.16914759576320648
+          "0": 0.003104463452473283,
+          "1": 0.05094372481107712,
+          "2": 0.8748570680618286,
+          "3": 0.07109469175338745
         },
-        "confidence": 0.7919624652713537
+        "confidence": 0.8717526565305889
       }
     },
     "usage": {
-      "input_tokens": 10370,
+      "input_tokens": 19330,
       "output_tokens": 0
     }
   }

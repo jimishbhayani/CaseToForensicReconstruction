@@ -133,6 +133,70 @@ export interface Contradiction {
   evidence: Citation[];
 }
 
+/* ------------------------------------------------------------------ */
+/* Forensic close-up / side-profile choreography (mirrors schema.py)   */
+/* ------------------------------------------------------------------ */
+
+export type HullState = 'intact' | 'splitting' | 'broken' | 'collapsed' | 'ditched';
+export type StructureKind = 'ship' | 'aircraft' | 'bridge_channel';
+
+/** One compartment along a hull or span, measured bow-to-stern as a fraction. */
+export interface CompartmentDef {
+  id: string;
+  name: string;
+  x_start_frac: number;
+  x_end_frac: number;
+  label: string;
+}
+
+/** Physical dimensions and compartment layout of the structure being replayed. */
+export interface StructureProfile {
+  kind: StructureKind;
+  length_m: number;
+  beam_or_span_m: number;
+  height_m: number;
+  funnel_or_engine_count: number;
+  compartments: CompartmentDef[];
+}
+
+/** One close-up step of the physical sequence (impact, flooding, breakup, ...). */
+export interface ForensicKeyframe {
+  event_id?: string | null;
+  time: string;
+  time_seconds?: number | null;
+  label: string;
+  close_x_m: number;
+  close_y_m: number;
+  heading_deg?: number;
+  pitch_deg?: number;
+  roll_deg?: number;
+  altitude_m?: number;
+  hazard_x_m?: number | null;
+  hazard_y_m?: number | null;
+  breach_start_frac?: number | null;
+  breach_end_frac?: number | null;
+  flooded_compartments?: string[];
+  flood_level_frac?: number;
+  lights_on?: boolean;
+  funnels_standing?: number | null;
+  hull_state?: HullState;
+  break_frac?: number | null;
+  stern_angle_deg?: number | null;
+  alt_track_hull_state?: HullState | null;
+  alt_track_label?: string | null;
+  lifeboats_launched?: number;
+  bridge_span_collapsed?: boolean;
+  note?: string | null;
+  evidence?: Citation[];
+}
+
+/** A close-up, physics-accurate replay of the structure through the accident. */
+export interface ForensicReplay {
+  profile: StructureProfile;
+  close_bounds_m?: number;
+  keyframes?: ForensicKeyframe[];
+}
+
 export interface SceneStats {
   landmark_count?: number;
   entity_count?: number;
@@ -154,6 +218,7 @@ export interface SceneGraph {
   timeline_events: TimelineEvent[];
   narrative_tracks: NarrativeTrack[];
   contradictions: Contradiction[];
+  forensic_replay?: ForensicReplay | null;
   stats: SceneStats;
 }
 

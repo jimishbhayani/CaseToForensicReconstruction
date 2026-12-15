@@ -1,7 +1,8 @@
 /** Time normalisation and pose sampling across scene events / narrative tracks. */
 
-import type { NarrativeTrack, SceneGraph, TimelineEvent } from '../types';
+import type { ForensicReplay, NarrativeTrack, SceneGraph, TimelineEvent } from '../types';
 import { formatClockOfDay, parseTimeLabel } from './format';
+import { forensicClockAt, forensicDuration } from './forensicInterp';
 import type { PosePoint } from './interpolate';
 
 export interface TimedEvent {
@@ -72,6 +73,15 @@ export function sceneDuration(scene: SceneGraph): number {
     ...timedEvents(scene).map((item) => item.t),
     ...scene.narrative_tracks.flatMap((track) => trackTimes(track)),
   ];
+  // A forensic replay can run well past the last timeline event (e.g. Titanic's
+  // foundering at 02:20 vs. the last event at 01:10), and it is the authoritative
+  // clock for the whole accident, so it defines the scrub range whenever one is
+  // present. Without one the old behaviour holds.
+  const replayDuration =
+    scene.forensic_replay && (scene.forensic_replay.keyframes?.length ?? 0) > 0
+      ? forensicDuration(scene.forensic_replay)
+      : 0;
+  if (replayDuration > 0) return Math.max(1, replayDuration);
   if (!times.length) return 1;
   return Math.max(1, Math.max(...times));
 }
@@ -108,8 +118,16 @@ export function activeEventAt(events: TimedEvent[], t: number): TimedEvent | nul
   return found ?? events[0];
 }
 
-/** Wall-clock label interpolated from the first event's time string. */
-export function clockAt(events: TimedEvent[], t: number): string {
+/**
+ * Wall-clock label at time `t`. A forensic replay carries its own unwrapped
+ * clock (which may cross midnight), so it wins when present; otherwise the
+ * label is interpolated from the first event's time string.
+ */
+export function clockAt(events: TimedEvent[], t: number, forensic?: ForensicReplay | null): string {
+  if (forensic && (forensic.keyframes?.length ?? 0) > 0) {
+    const label = forensicClockAt(forensic, t);
+    if (label != null) return label;
+  }
   const first = events[0];
   if (!first) return '--:--:--';
   const base = parseTimeLabel(first.event.time);

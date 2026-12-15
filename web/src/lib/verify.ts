@@ -5,7 +5,7 @@ import type { Citation, SceneGraph, VerifyReport, VerifyResult, VerifyStatus } f
 export interface CitationEntry {
   path: string;
   citation: Citation;
-  ownerKind: 'landmark' | 'entity' | 'event' | 'sightline' | 'track' | 'contradiction';
+  ownerKind: 'landmark' | 'entity' | 'event' | 'sightline' | 'track' | 'contradiction' | 'forensic';
   ownerId: string;
   ownerLabel: string;
   eventId: string | null;
@@ -116,6 +116,19 @@ export function citationEntries(scene: SceneGraph): CitationEntry[] {
         ownerId: contradiction.id,
         ownerLabel: `Contradiction · ${contradiction.topic}`,
         eventId: null,
+      });
+    });
+  });
+
+  (scene.forensic_replay?.keyframes ?? []).forEach((keyframe, i) => {
+    (keyframe.evidence ?? []).forEach((citation, j) => {
+      entries.push({
+        path: `forensic_replay.keyframes[${i}].evidence[${j}]`,
+        citation,
+        ownerKind: 'forensic',
+        ownerId: `forensic:${i}`,
+        ownerLabel: `Forensic step · ${keyframe.label}`,
+        eventId: keyframe.event_id ?? null,
       });
     });
   });

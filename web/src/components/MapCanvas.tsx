@@ -82,7 +82,7 @@ export function MapCanvas({ scene, time, visibleTrackIds, onSeek, onDropFile }: 
   );
 
   const active = activeEventAt(events, time);
-  const clock = clockAt(events, time);
+  const clock = clockAt(events, time, scene.forensic_replay);
   const u = view.w / 1000;
 
   const focus = useMemo(() => {

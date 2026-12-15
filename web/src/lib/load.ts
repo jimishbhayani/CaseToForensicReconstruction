@@ -1,7 +1,94 @@
-import type { CaseMeta, MapBounds, SceneGraph } from '../types';
+import type {
+  CaseMeta,
+  CompartmentDef,
+  ForensicKeyframe,
+  ForensicReplay,
+  MapBounds,
+  SceneGraph,
+  StructureKind,
+  StructureProfile,
+} from '../types';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function finiteNumber(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+const STRUCTURE_KINDS: StructureKind[] = ['ship', 'aircraft', 'bridge_channel'];
+
+/**
+ * Forensic replays are optional and newer than the base schema, so tolerate a
+ * missing/malformed block (return null) and fill the per-keyframe collections
+ * that the renderer assumes exist.
+ */
+function normalizeForensicReplay(value: unknown): ForensicReplay | null {
+  if (!isRecord(value) || !isRecord(value.profile)) return null;
+  const rawProfile = value.profile;
+  const kind = STRUCTURE_KINDS.includes(rawProfile.kind as StructureKind)
+    ? (rawProfile.kind as StructureKind)
+    : null;
+  const length = finiteNumber(rawProfile.length_m);
+  const beam = finiteNumber(rawProfile.beam_or_span_m);
+  const height = finiteNumber(rawProfile.height_m);
+  if (!kind || length == null || beam == null || height == null || length <= 0 || beam <= 0 || height <= 0) {
+    return null;
+  }
+
+  const compartments: CompartmentDef[] = Array.isArray(rawProfile.compartments)
+    ? rawProfile.compartments.filter(isRecord).flatMap((item, index) => {
+        const start = finiteNumber(item.x_start_frac);
+        const end = finiteNumber(item.x_end_frac);
+        if (start == null || end == null) return [];
+        return [
+          {
+            id: typeof item.id === 'string' ? item.id : `compartment_${index}`,
+            name: typeof item.name === 'string' ? item.name : `Compartment ${index + 1}`,
+            x_start_frac: start,
+            x_end_frac: end,
+            label: typeof item.label === 'string' ? item.label : '',
+          },
+        ];
+      })
+    : [];
+
+  const profile: StructureProfile = {
+    kind,
+    length_m: length,
+    beam_or_span_m: beam,
+    height_m: height,
+    funnel_or_engine_count: Math.max(0, Math.round(finiteNumber(rawProfile.funnel_or_engine_count) ?? 0)),
+    compartments,
+  };
+
+  const keyframes: ForensicKeyframe[] = Array.isArray(value.keyframes)
+    ? value.keyframes.filter(isRecord).flatMap((item) => {
+        const closeX = finiteNumber(item.close_x_m);
+        const closeY = finiteNumber(item.close_y_m);
+        if (closeX == null || closeY == null) return [];
+        return [
+          {
+            ...(item as unknown as ForensicKeyframe),
+            close_x_m: closeX,
+            close_y_m: closeY,
+            time: typeof item.time === 'string' ? item.time : '',
+            label: typeof item.label === 'string' ? item.label : 'Forensic step',
+            flooded_compartments: Array.isArray(item.flooded_compartments)
+              ? item.flooded_compartments.filter((id): id is string => typeof id === 'string')
+              : [],
+            evidence: Array.isArray(item.evidence) ? (item.evidence as ForensicKeyframe['evidence']) : [],
+          },
+        ];
+      })
+    : [];
+
+  return {
+    profile,
+    close_bounds_m: finiteNumber(value.close_bounds_m) ?? undefined,
+    keyframes,
+  };
 }
 
 /**
@@ -90,6 +177,7 @@ export function normalizeScene(value: unknown): SceneGraph {
           evidence: Array.isArray(contradiction.evidence) ? contradiction.evidence : [],
         }))
       : [],
+    forensic_replay: normalizeForensicReplay(value.forensic_replay),
     stats: isRecord(value.stats) ? (value.stats as SceneGraph['stats']) : {},
   };
 }

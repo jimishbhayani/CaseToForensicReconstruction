@@ -2,6 +2,13 @@ import type { Contradiction } from '../types';
 import { formatDuration } from '../lib/format';
 import type { TimedEvent } from '../lib/timeline';
 
+interface ForensicTick {
+  id: string;
+  t: number;
+  label: string;
+  eventId?: string;
+}
+
 interface PlaybackBarProps {
   time: number;
   duration: number;
@@ -10,6 +17,7 @@ interface PlaybackBarProps {
   events: TimedEvent[];
   contradictions: Contradiction[];
   eventTimes: Map<string, number>;
+  forensicTicks?: ForensicTick[];
   onToggle: () => void;
   onReset: () => void;
   onSpeed: (speed: number) => void;
@@ -26,6 +34,7 @@ export function PlaybackBar({
   events,
   contradictions,
   eventTimes,
+  forensicTicks,
   onToggle,
   onReset,
   onSpeed,
@@ -72,6 +81,17 @@ export function PlaybackBar({
             title={`${formatDuration(t)} · ${event.id} · ${event.kind}`}
             onClick={() => onSeek(t, event.id)}
             aria-label={`Seek to ${event.id}`}
+          />
+        ))}
+        {forensicTicks?.map((tick) => (
+          <button
+            key={tick.id}
+            type="button"
+            className="scrubber-tick forensic"
+            style={{ left: `${pct(tick.t)}%` }}
+            title={`${formatDuration(tick.t)} · ${tick.label}`}
+            onClick={() => onSeek(tick.t, tick.eventId)}
+            aria-label={`Seek to forensic step ${tick.label}`}
           />
         ))}
         {contradictions.map((contradiction) => {
