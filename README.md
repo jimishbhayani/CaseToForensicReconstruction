@@ -2,6 +2,11 @@
 
 **One evidentiary record in, one defensible reconstruction out.**
 
+- **Live Interactive Demo:** https://jimishbhayani.github.io/CaseToForensicReconstruction/
+  ([Flight 1549](https://jimishbhayani.github.io/CaseToForensicReconstruction/?case=flight1549) ·
+  [Titanic](https://jimishbhayani.github.io/CaseToForensicReconstruction/?case=titanic) ·
+  [Key Bridge](https://jimishbhayani.github.io/CaseToForensicReconstruction/?case=keybridge))
+
 CaseToForensicReconstruction turns a complete accident or inquiry record into a
 courtroom-ready `SceneGraph`: the people, vessels and structures involved; where
 they were and when; what each witness could see; which accounts contradict each
@@ -70,11 +75,11 @@ attorney. None can replace the others.
 
 | Case | Blinded corpus | Docs / chunks | SceneGraph | Citation verification | Snap quality |
 | --- | ---: | ---: | --- | ---: | ---: |
-| **Titanic** (flagship) | **3,051,146 content tokens** (3,089,852 anchored) | 353 / 2,085 | 3 entities · 19 events · 7 tracks · 6 contradictions · 87 citations · 18 keyframes | 27/87 (31.0%) | 2.234 / 3 |
+| **Titanic** (flagship) | **3,051,146 content tokens** (3,089,852 anchored) | 353 / 2,085 | 3 entities · 19 events · 7 tracks · 6 contradictions · 87 citations · 18 keyframes | 27/87 (31.0%) | 2.273 / 3 |
 | Flight 1549 | 1,007,983 content tokens (1,087,203 anchored) | 110 / 2,403 | 4 entities · 17 events · 4 tracks · 3 contradictions · 74 citations · 18 keyframes | 61/74 (82.4%) | 2.404 / 3 |
 | Key Bridge | 1,382,981 content tokens (1,505,530 anchored) | 119 / 3,584 | 2 entities · 16 events · 3 tracks · 2 contradictions · 54 citations · 16 keyframes | 36/54 (66.7%) | 2.014 / 3 |
 
-Across all three cases Snap 1.3's `citations_grounded` is 0.9994-0.9999 and
+Across all three cases Snap 1.3's `citations_grounded` is 0.9996-0.9999 and
 `competing_accounts_separated` is 0.9999; the benchmark scorecard carries the
 exact per-case values.
 

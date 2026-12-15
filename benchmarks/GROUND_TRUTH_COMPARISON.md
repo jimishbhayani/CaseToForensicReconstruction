@@ -44,10 +44,10 @@ repository.
 | Cited source documents | 34 of 353 | 13 of 110 | 12 of 119 |
 | `forensic_replay` keyframes | 18 | 18 | 16 |
 | Citations fully verified | 27/87 (31.03%) | 61/74 (82.43%) | 36/54 (66.67%) |
-| Snap `citations_grounded` | 0.999400 | 0.999929 | 0.999852 |
-| Snap `competing_accounts_separated` | 0.999856 | 0.999927 | 0.999904 |
-| Snap `reconstruction_quality` (score, 0-3) | 2.2343 | 2.4043 | 2.0139 |
-| Snap quality confidence | 0.6700 | 0.5586 | 0.8718 |
+| Snap `citations_grounded` | 0.999626 | 0.999929 | 0.999852 |
+| Snap `competing_accounts_separated` | 0.999887 | 0.999927 | 0.999904 |
+| Snap `reconstruction_quality` (score, 0-3) | 2.2728 | 2.4043 | 2.0139 |
+| Snap quality confidence | 0.6476 | 0.5586 | 0.8718 |
 
 The `source_tokens` values exceed the manifest totals by 38,706 (+1.27%),
 79,220 (+7.86%) and 122,549 (+8.86%) respectively because the SceneGraph counts
@@ -164,10 +164,10 @@ reverse sightline declares 30,000 m against 31.39 km.
 
 ### 1.7 Snap judgment
 
-`citations_grounded` 0.999400, `competing_accounts_separated` 0.999856,
-`reconstruction_quality` 2.2343. Quality distribution: Incomplete 0.0034,
-Basic 0.0411, Solid 0.6733, Courtroom-grade 0.2822; confidence 0.6700. This is
-the middle quality score (2.2343), the middle confidence (0.6700) and the
+`citations_grounded` 0.999626, `competing_accounts_separated` 0.999887,
+`reconstruction_quality` 2.2728. Quality distribution: Incomplete 0.0029,
+Basic 0.0340, Solid 0.6505, Courtroom-grade 0.3126; confidence 0.6476. This is
+the middle quality score (2.2728), the middle confidence (0.6476) and the
 lowest deterministic citation rate (31.03%) of the three cases.
 
 ---
@@ -375,13 +375,13 @@ the lowest quality score and the highest confidence of the three.
    separately.
 
 3. **Snap's `noul` answers are saturated and do not rank the cases.**
-   `citations_grounded` spans 0.999400-0.999929 (spread 0.000528) and
-   `competing_accounts_separated` spans 0.999856-0.999927 (spread 0.000071),
+   `citations_grounded` spans 0.999626-0.999929 (spread 0.000303) and
+   `competing_accounts_separated` spans 0.999887-0.999927 (spread 0.000040),
    while deterministic verification spans 51.4 percentage points (31.03 to
    82.43). The `reconstruction_quality` score spans 2.0139-2.4043 (spread
-   0.3903), with "Solid" the mode in all three (0.6733, 0.5604, 0.8749).
+   0.3903), with "Solid" the mode in all three (0.6505, 0.5604, 0.8749).
    Quality confidence is lowest for Flight 1549 (0.5586), middle for Titanic
-   (0.6700) and highest for Key Bridge (0.8718) - the inverse of the quality
+   (0.6476) and highest for Key Bridge (0.8718) - the inverse of the quality
    ranking.
 
 4. **Contradictions are cross-account in every case.** Titanic has 6 across 7
