@@ -491,7 +491,7 @@ function Iceberg({ x, y, size, u, frame }: { x: number; y: number; size: number;
       <polygon points={points} fill="#bfdae8" fillOpacity={0.92} stroke="#e8f7ff" strokeWidth={u * 1.2} />
       <polygon points={points} fill="url(#iceGradient)" opacity={0.85} />
       <path d={`M ${-size * 0.7} 0 L ${size * 0.1} ${-size * 0.5} L ${size * 0.55} ${size * 0.15}`} fill="none" stroke="#ffffff" strokeOpacity={0.4} strokeWidth={u * 0.8} />
-      <text y={-size * 1.18} textAnchor="middle" fontSize={u * 12} fill={COLORS.cyan} fontFamily={FONT_MONO} letterSpacing="0.06em">
+      <text y={u * 4} textAnchor="middle" fontSize={u * 10.5} fontWeight={700} fill="#082430" fontFamily={FONT_MONO} letterSpacing="0.06em">
         ICEBERG
       </text>
     </g>

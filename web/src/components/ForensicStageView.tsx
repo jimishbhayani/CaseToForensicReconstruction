@@ -557,7 +557,7 @@ function Iceberg({ x, y, size, u }: { x: number; y: number; size: number; u: num
         strokeOpacity={0.4}
         strokeWidth={u * 0.8}
       />
-      <text y={-size * 1.18} textAnchor="middle" fontSize={u * 12} fill={C.cyan} fontFamily={MONO} letterSpacing="0.06em">
+      <text y={u * 4} textAnchor="middle" fontSize={u * 10.5} fontWeight={700} fill="#082430" fontFamily={MONO} letterSpacing="0.06em">
         ICEBERG
       </text>
     </g>
