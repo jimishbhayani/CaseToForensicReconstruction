@@ -18,6 +18,7 @@ import type {
 } from '../types';
 import {
   firstFloodPoint,
+  forensicCompressedXFrac,
   forensicKeyPoints,
   forensicStateAt,
   forensicTrail,
@@ -1509,15 +1510,13 @@ function AircraftSideProfile({
   const u = viewH / Math.max(1, height);
   const trackLeft = viewW * 0.06;
   const trackWidth = viewW * 0.88;
-  const t0 = keypoints[0]?.t ?? 0;
-  const span = Math.max(1e-3, (keypoints[keypoints.length - 1]?.t ?? t0) - t0);
-  const timeFrac = span > 0 ? clamp((state.t - t0) / span, 0, 1) : 0;
-  const planeX = trackLeft + timeFrac * trackWidth;
+  const xAtTime = (timestamp: number) => trackLeft + forensicCompressedXFrac(keypoints, timestamp) * trackWidth;
+  const planeX = xAtTime(state.t);
   const planeY = -state.altitude_m;
   const planeScale = Math.max(2.5, (viewW * 0.07) / L);
   const past = keypoints
     .filter((point) => point.t <= state.t)
-    .map((point) => ({ x: trackLeft + ((point.t - t0) / span) * trackWidth, alt: point.altitude_m ?? 0 }));
+    .map((point) => ({ x: xAtTime(point.t), alt: point.altitude_m ?? 0 }));
   past.push({ x: planeX, alt: state.altitude_m });
   const trail = past.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${-point.alt}`).join(' ');
   const pitch = state.pitch_deg;
@@ -1578,7 +1577,7 @@ function AircraftSideProfile({
       <path
         d={keypoints
           .map((point, index) => {
-            const x = trackLeft + ((point.t - t0) / span) * trackWidth;
+            const x = xAtTime(point.t);
             const y = -(point.altitude_m ?? 0);
             return `${index === 0 ? 'M' : 'L'} ${x} ${y}`;
           })
@@ -1591,7 +1590,7 @@ function AircraftSideProfile({
       />
       {/* keyframe nodes along the altitude curve */}
       {keypoints.map((point, index) => {
-        const x = trackLeft + ((point.t - t0) / span) * trackWidth;
+        const x = xAtTime(point.t);
         const y = -(point.altitude_m ?? 0);
         const passed = point.t <= state.t + 1e-6;
         return (

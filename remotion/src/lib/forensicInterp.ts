@@ -241,6 +241,47 @@ export function forensicStateAt(replay: ForensicReplay, t: number): ForensicStat
   };
 }
 
+/**
+ * Map a timeline timestamp `t` onto `[0, 1]` using capped inter-keyframe gap
+ * weights so dense active phases retain true proportional spacing while sparse
+ * post-incident tails do not squash them.
+ */
+export function forensicCompressedXFrac(points: ForensicKeyPoint[], t: number): number {
+  if (points.length <= 1) return 0;
+  const gaps: number[] = [];
+  for (let i = 1; i < points.length; i++) {
+    const dt = points[i].t - points[i - 1].t;
+    if (dt > 0) gaps.push(dt);
+  }
+  if (!gaps.length) return 0;
+  const sorted = [...gaps].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  const cap = Math.max(median * 2.5, 1e-3);
+
+  const cum: number[] = [0];
+  let total = 0;
+  for (let i = 1; i < points.length; i++) {
+    const dt = Math.max(0, points[i].t - points[i - 1].t);
+    total += Math.min(dt, cap);
+    cum.push(total);
+  }
+  if (total <= 0) return 0;
+
+  if (t <= points[0].t) return 0;
+  const last = points.length - 1;
+  if (t >= points[last].t) return 1;
+
+  for (let i = 1; i < points.length; i++) {
+    if (t <= points[i].t) {
+      const dt = points[i].t - points[i - 1].t;
+      const frac = dt > 0 ? (t - points[i - 1].t) / dt : 0;
+      const w = cum[i - 1] + frac * (cum[i] - cum[i - 1]);
+      return w / total;
+    }
+  }
+  return 1;
+}
+
 /** Full keyframe positions up to `t`, for drawing trajectory trails. */
 export function forensicTrail(replay: ForensicReplay, t: number): Array<{ x: number; y: number }> {
   const points = forensicKeyPoints(replay);

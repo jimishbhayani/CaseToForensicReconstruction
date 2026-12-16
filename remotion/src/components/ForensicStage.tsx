@@ -9,6 +9,7 @@ import type {
   VerifyReport,
 } from '../lib/types';
 import {
+  forensicCompressedXFrac,
   forensicDuration,
   forensicKeyPoints,
   forensicStateAt,
@@ -1482,14 +1483,13 @@ function AircraftSideProfile({
   const u = viewH / Math.max(1, height);
   const trackLeft = viewW * 0.06;
   const trackWidth = viewW * 0.88;
-  const planeX = trackLeft + state.progress * trackWidth;
+  const xAtTime = (timestamp: number) => trackLeft + forensicCompressedXFrac(keypoints, timestamp) * trackWidth;
+  const planeX = xAtTime(state.t);
   const planeY = -state.altitude_m;
   const planeScale = Math.max(2.5, (viewW * 0.07) / L);
-  const t0 = keypoints[0]?.t ?? 0;
-  const span = Math.max(1e-3, (keypoints[keypoints.length - 1]?.t ?? t0) - t0);
   const past = keypoints
     .filter((point) => point.t <= state.t)
-    .map((point) => ({ x: trackLeft + ((point.t - t0) / span) * trackWidth, alt: point.altitude_m ?? 0 }));
+    .map((point) => ({ x: xAtTime(point.t), alt: point.altitude_m ?? 0 }));
   past.push({ x: planeX, alt: state.altitude_m });
   const trail = past.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${-point.alt}`).join(' ');
   const pitch = state.pitch_deg;
