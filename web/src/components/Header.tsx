@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { CaseIndexEntry, SceneGraph, VerifyReport } from '../types';
 import { formatPercent, formatTokens } from '../lib/format';
-import { verificationRate, verificationTone } from '../lib/verify';
+import { quoteMatchRate, verificationRate, verificationTone } from '../lib/verify';
 
 interface HeaderProps {
   cases: CaseIndexEntry[];
@@ -24,7 +24,12 @@ export function Header({
 }: HeaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const rate = verificationRate(verify);
-  const tone = verificationTone(rate);
+  const quoteRate = quoteMatchRate(verify);
+  const tone = verificationTone(rate, quoteRate);
+  const showSplit = rate != null && quoteRate != null && quoteRate - rate >= 0.15;
+  const verifyTooltip = verify
+    ? `${verify.summary.exact_quote + verify.summary.normalized_quote}/${verify.summary.total} quotes matched verbatim in cited doc (${formatPercent(quoteRate)}); ${verify.summary.verified}/${verify.summary.total} matched exact chunk location (${formatPercent(rate)})`
+    : 'Share of citations verified against the blinded corpus';
 
   return (
     <header className="app-header">
@@ -76,9 +81,13 @@ export function Header({
         <span className="badge" title="Compiled in a single model pass with no retrieval augmentation">
           1 Single-Pass Request · 0 RAG
         </span>
-        <span className={`badge badge-${tone}`} title="Share of citations verified against the blinded corpus">
+        <span className={`badge badge-${tone}`} title={verifyTooltip}>
           <span className="badge-dot" aria-hidden="true" />
-          {rate == null ? 'Verification N/A' : `${formatPercent(rate)} citations verified`}
+          {rate == null
+            ? 'Verification N/A'
+            : showSplit
+              ? `${formatPercent(quoteRate)} quotes (${formatPercent(rate)} loc)`
+              : `${formatPercent(rate)} citations verified`}
         </span>
       </div>
 

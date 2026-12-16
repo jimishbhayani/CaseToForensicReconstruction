@@ -13,6 +13,7 @@ import {
   forensicKeyPoints,
   forensicStateAt,
   forensicTrail,
+  resolveHazardLabel,
   type ForensicState,
 } from '../lib/forensicInterp';
 import { buildTimeWarp } from '../lib/timewarp';
@@ -74,6 +75,10 @@ export const ForensicStage: React.FC<ForensicStageProps> = ({ scene, verify, dur
   const overall = maxT > 0 ? clamp((simTime - warp.minTime) / maxT, 0, 1) : 0;
   const opacity = smoothstep(0, 14, frame) * (1 - smoothstep(durationInFrames - 18, durationInFrames, frame));
   const closeBounds = replay.close_bounds_m ?? 500;
+  const hazardLabel = useMemo(
+    () => resolveHazardLabel(scene, replay.profile, state),
+    [scene, replay.profile, state],
+  );
 
   return (
     <AbsoluteFill style={{ opacity, fontFamily: FONT_SANS }}>
@@ -147,6 +152,7 @@ export const ForensicStage: React.FC<ForensicStageProps> = ({ scene, verify, dur
             frame={frame}
             closeBounds={closeBounds}
             trail={trail}
+            hazardLabel={hazardLabel}
           />
         </StagePanel>
       </div>
@@ -168,6 +174,7 @@ export const ForensicStage: React.FC<ForensicStageProps> = ({ scene, verify, dur
             width={LEFT_W}
             height={BOTTOM_H - PANEL_HEADER_H}
             frame={frame}
+            hazardLabel={hazardLabel}
           />
         </StagePanel>
       </div>
@@ -374,6 +381,7 @@ function TopDownStage({
   frame,
   closeBounds,
   trail,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -382,6 +390,7 @@ function TopDownStage({
   frame: number;
   closeBounds: number;
   trail: Array<{ x: number; y: number }>;
+  hazardLabel: string;
 }) {
   if (profile.kind === 'aircraft') {
     return (
@@ -393,13 +402,34 @@ function TopDownStage({
         frame={frame}
         closeBounds={closeBounds}
         trail={trail}
+        hazardLabel={hazardLabel}
       />
     );
   }
   if (profile.kind === 'bridge_channel') {
-    return <BridgeTopDown state={state} profile={profile} width={width} height={height} frame={frame} closeBounds={closeBounds} />;
+    return (
+      <BridgeTopDown
+        state={state}
+        profile={profile}
+        width={width}
+        height={height}
+        frame={frame}
+        closeBounds={closeBounds}
+        hazardLabel={hazardLabel}
+      />
+    );
   }
-  return <ShipTopDown state={state} profile={profile} width={width} height={height} frame={frame} closeBounds={closeBounds} />;
+  return (
+    <ShipTopDown
+      state={state}
+      profile={profile}
+      width={width}
+      height={height}
+      frame={frame}
+      closeBounds={closeBounds}
+      hazardLabel={hazardLabel}
+    />
+  );
 }
 
 function SeaBackdrop({ view, u, rings = true }: { view: CloseView; u: number; rings?: boolean }) {
@@ -467,7 +497,21 @@ function shipHullPath(L: number, B: number): string {
   ].join(' ');
 }
 
-function Iceberg({ x, y, size, u, frame }: { x: number; y: number; size: number; u: number; frame: number }) {
+function Iceberg({
+  x,
+  y,
+  size,
+  u,
+  frame,
+  label,
+}: {
+  x: number;
+  y: number;
+  size: number;
+  u: number;
+  frame: number;
+  label: string;
+}) {
   const radii = [0.92, 1.24, 0.7, 1.36, 0.82, 1.12, 0.62, 1.28, 0.78, 1.05];
   const points = radii
     .map((radius, index) => {
@@ -492,7 +536,7 @@ function Iceberg({ x, y, size, u, frame }: { x: number; y: number; size: number;
       <polygon points={points} fill="url(#iceGradient)" opacity={0.85} />
       <path d={`M ${-size * 0.7} 0 L ${size * 0.1} ${-size * 0.5} L ${size * 0.55} ${size * 0.15}`} fill="none" stroke="#ffffff" strokeOpacity={0.4} strokeWidth={u * 0.8} />
       <text y={u * 4} textAnchor="middle" fontSize={u * 10.5} fontWeight={700} fill="#082430" fontFamily={FONT_MONO} letterSpacing="0.06em">
-        ICEBERG
+        {label}
       </text>
     </g>
   );
@@ -505,6 +549,7 @@ function ShipTopDown({
   height,
   frame,
   closeBounds,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -512,6 +557,7 @@ function ShipTopDown({
   height: number;
   frame: number;
   closeBounds: number;
+  hazardLabel: string;
 }) {
   const L = profile.length_m;
   const B = profile.beam_or_span_m;
@@ -703,9 +749,9 @@ function ShipTopDown({
         })}
       </g>
 
-      {/* iceberg in the absolute close-up frame */}
+      {/* hazard in the absolute close-up frame */}
       {state.hazard_x_m != null && state.hazard_y_m != null && (
-        <Iceberg x={state.hazard_x_m} y={state.hazard_y_m} size={Math.max(B * 0.76, 21)} u={u} frame={frame} />
+        <Iceberg x={state.hazard_x_m} y={state.hazard_y_m} size={Math.max(B * 0.76, 21)} u={u} frame={frame} label={hazardLabel} />
       )}
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
@@ -732,6 +778,7 @@ function AircraftTopDown({
   frame,
   closeBounds,
   trail,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -740,6 +787,7 @@ function AircraftTopDown({
   frame: number;
   closeBounds: number;
   trail: Array<{ x: number; y: number }>;
+  hazardLabel: string;
 }) {
   const L = profile.length_m;
   const B = profile.beam_or_span_m;
@@ -863,7 +911,7 @@ function AircraftTopDown({
             );
           })}
           <text y={-Math.max(view.w * 0.055, B * 0.9)} textAnchor="middle" fontSize={u * 12} fill={COLORS.amber} fontFamily={FONT_MONO}>
-            BIRD FLOCK
+            {hazardLabel}
           </text>
         </g>
       )}
@@ -884,6 +932,7 @@ function BridgeTopDown({
   height,
   frame,
   closeBounds,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -891,6 +940,7 @@ function BridgeTopDown({
   height: number;
   frame: number;
   closeBounds: number;
+  hazardLabel: string;
 }) {
   const L = profile.length_m;
   const B = profile.beam_or_span_m;
@@ -993,12 +1043,12 @@ function BridgeTopDown({
         )}
       </g>
 
-      {/* Pier 17 */}
+      {/* bridge pier */}
       <g transform={`translate(${pierX} ${-(pierY)})`}>
         <rect x={-B * 0.12} y={-B * 0.5} width={B * 0.24} height={B} fill="#4a3f31" stroke="#8a7354" strokeWidth={u * 1} />
         <rect x={-B * 0.22} y={-B * 0.55} width={B * 0.44} height={B * 0.12} fill="#6d5b42" stroke="#a89070" strokeWidth={u * 0.8} />
         <text y={B * 0.72} textAnchor="middle" fontSize={u * 12} fill="#c9a45f" fontFamily={FONT_MONO}>
-          PIER 17
+          {hazardLabel}
         </text>
       </g>
 
@@ -1073,6 +1123,7 @@ function SideProfile({
   width,
   height,
   frame,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -1080,12 +1131,22 @@ function SideProfile({
   width: number;
   height: number;
   frame: number;
+  hazardLabel: string;
 }) {
   if (profile.kind === 'aircraft') {
     return <AircraftSideProfile state={state} profile={profile} replay={replay} width={width} height={height} frame={frame} />;
   }
   if (profile.kind === 'bridge_channel') {
-    return <BridgeSideProfile state={state} profile={profile} width={width} height={height} frame={frame} />;
+    return (
+      <BridgeSideProfile
+        state={state}
+        profile={profile}
+        width={width}
+        height={height}
+        frame={frame}
+        hazardLabel={hazardLabel}
+      />
+    );
   }
   return <ShipSideProfile state={state} profile={profile} width={width} height={height} frame={frame} />;
 }
@@ -1502,12 +1563,14 @@ function BridgeSideProfile({
   width,
   height,
   frame,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
   width: number;
   height: number;
   frame: number;
+  hazardLabel: string;
 }) {
   const L = profile.length_m;
   const H = Math.max(10, profile.height_m);
@@ -1552,7 +1615,7 @@ function BridgeSideProfile({
         <rect x={pierX - H * 0.12} y={waterLine - H * 0.2} width={H * 0.24} height={H * 1.2} fill="#4a3f31" stroke="#8a7354" strokeWidth={u * 1} />
         <rect x={pierX - H * 0.2} y={spanY - H * 0.12} width={H * 0.4} height={H * 0.3} fill="#6d5b42" stroke="#a89070" strokeWidth={u * 0.8} />
         <text x={pierX} y={waterLine + H * 0.55} textAnchor="middle" fontSize={u * 11.5} fill="#c9a45f" fontFamily={FONT_MONO}>
-          PIER 17
+          {hazardLabel}
         </text>
 
         {!collapsed ? (

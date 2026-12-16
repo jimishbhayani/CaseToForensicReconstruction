@@ -38,6 +38,7 @@ export interface ForensicState {
   altitude_m: number;
   hazard_x_m: number | null;
   hazard_y_m: number | null;
+  hazard_label: string | null;
   breach_start_frac: number | null;
   breach_end_frac: number | null;
 
@@ -146,6 +147,7 @@ export function forensicStateAt(replay: ForensicReplay, t: number): ForensicStat
       altitude_m: 0,
       hazard_x_m: null,
       hazard_y_m: null,
+      hazard_label: replay.profile.hazard_label ?? null,
       breach_start_frac: null,
       breach_end_frac: null,
       flooded_compartments: [],
@@ -207,6 +209,7 @@ export function forensicStateAt(replay: ForensicReplay, t: number): ForensicStat
     altitude_m: lerp(a.altitude_m ?? 0, b.altitude_m ?? 0, f),
     hazard_x_m: lerpNullable(a.hazard_x_m, b.hazard_x_m, f),
     hazard_y_m: lerpNullable(a.hazard_y_m, b.hazard_y_m, f),
+    hazard_label: a.hazard_label ?? replay.profile.hazard_label ?? null,
     breach_start_frac: lerpNullable(a.breach_start_frac, b.breach_start_frac, f),
     breach_end_frac: lerpNullable(a.breach_end_frac, b.breach_end_frac, f),
 
@@ -241,3 +244,49 @@ export function forensicTrail(replay: ForensicReplay, t: number): Array<{ x: num
   }
   return trail;
 }
+
+function cleanShortLabel(raw: string, stripPrefix?: RegExp): string {
+  let text = raw.trim();
+  if (stripPrefix) text = text.replace(stripPrefix, '').trim();
+  text = text.split(/[,(–—-]/)[0]?.trim() || text;
+  if (text.length > 22) text = `${text.slice(0, 21).trimEnd()}…`;
+  return text.toUpperCase();
+}
+
+export function resolveHazardLabel(
+  scene: { entities?: Array<{ id?: string; name: string; kind: string; role?: string | null }>; landmarks?: Array<{ id?: string; name: string; kind: string }> },
+  profile: { kind: string; hazard_label?: string | null },
+  state: { hazard_label?: string | null },
+): string {
+  const explicit = state.hazard_label?.trim() || profile.hazard_label?.trim();
+  if (explicit) return explicit.toUpperCase();
+
+  if (profile.kind === 'bridge_channel') {
+    const landmarks = scene.landmarks ?? [];
+    const pier =
+      landmarks.find((lm) => /\b(pier|pylon|abutment|tower)\b/i.test(`${lm.id ?? ''} ${lm.name}`)) ??
+      landmarks.find((lm) => lm.kind === 'bridge') ??
+      landmarks.find((lm) => lm.kind === 'pier');
+    if (pier?.name) return cleanShortLabel(pier.name);
+    return 'BRIDGE PIER';
+  }
+
+  if (profile.kind === 'aircraft') {
+    const hazard = (scene.entities ?? []).find(
+      (ent) =>
+        ent.kind === 'wildlife' ||
+        /\b(hazard|bird|flock|strike|drone|terrain|weather)\b/i.test(`${ent.role ?? ''} ${ent.name}`),
+    );
+    if (hazard?.name) return cleanShortLabel(hazard.name, /^flock of\s+/i);
+    return 'HAZARD';
+  }
+
+  const hazard = (scene.entities ?? []).find(
+    (ent) =>
+      /\b(hazard|ice|berg|reef|shoal|rock|obstacle|collision|allision)\b/i.test(`${ent.role ?? ''} ${ent.name}`) ||
+      ent.kind === 'other',
+  );
+  if (hazard?.name) return cleanShortLabel(hazard.name);
+  return 'HAZARD';
+}
+

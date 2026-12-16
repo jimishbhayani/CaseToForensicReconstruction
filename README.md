@@ -49,10 +49,11 @@ that matter are relations *between* passages:
   chunk-and-summarise pipeline makes. The SceneGraph keeps them as distinct
   `narrative_tracks` and logs each disagreement as a `contradiction`.
 
-## The SubQ stack - and Contextmaxxing compliance
+## The SubQ stack — built for Contextmaxxing
 
-**Contextmaxxing rules explicitly require this three-part pattern**, and this
-repository implements it end to end:
+This repository uses **SubQ Savant** for its core single-pass long-context
+reconstruction (the heart of the Contextmaxxing challenge) and pairs it with
+**SubQ Snap 1.3** and a deterministic citation verifier for independent audit:
 
 1. **SubQ Savant** (`subq-savant-latest`) does the reconstruction. It accepts
    **up to 4M prompt tokens in one pass**. The complete anchored corpus - all
@@ -111,10 +112,10 @@ The project targets Python 3.12. To create the environment:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install pydantic requests tiktoken pypdf beautifulsoup4 openai
+.venv/bin/pip install -r requirements.txt
 ```
 
-Set `SUBQ_API_KEY` (or put it in `/home/ubuntu/.hermes/.env`; every engine
+Set `SUBQ_API_KEY` in your environment or a local `.env` file (every engine
 command accepts `--api-key-env` and `--env-file`). The default API base is
 `https://api.subq.ai/v1` (`--base-url` overrides it).
 

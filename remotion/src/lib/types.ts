@@ -156,6 +156,7 @@ export interface StructureProfile {
   beam_or_span_m: number;
   height_m: number;
   funnel_or_engine_count: number;
+  hazard_label?: string | null;
   compartments: CompartmentDef[];
 }
 
@@ -173,6 +174,7 @@ export interface ForensicKeyframe {
   altitude_m?: number;
   hazard_x_m?: number | null;
   hazard_y_m?: number | null;
+  hazard_label?: string | null;
   breach_start_frac?: number | null;
   breach_end_frac?: number | null;
   flooded_compartments?: string[];

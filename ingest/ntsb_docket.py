@@ -20,7 +20,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Iterable
 
-from bs4 import BeautifulSoup
 
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -67,6 +66,8 @@ def fetch_docket_items(ntsb_number: str, timeout: int = 45) -> list[dict]:
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         html = resp.read().decode("utf-8", errors="replace")
+
+    from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(html, "html.parser")
     script = soup.find("script", id="ssrDocketData")
@@ -168,10 +169,11 @@ def summarize_vdr_csv(
     csv_path: Path,
     out_path: Path,
     *,
-    start_utc: str = "01:22:00",
-    end_utc: str = "01:31:00",
+    start_utc: str | None = None,
+    end_utc: str | None = None,
+    max_rows: int = 2000,
 ) -> int:
-    """Distill a multi-column VDR CSV to compact 1-second lines within [start_utc, end_utc]."""
+    """Distill a multi-column VDR CSV to compact lines, optionally windowed by [start_utc, end_utc]."""
     kept_lines: list[str] = []
     with csv_path.open("r", encoding="utf-8", errors="replace", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -184,11 +186,21 @@ def summarize_vdr_csv(
         ]
         if "UTC Time" not in cols:
             cols = reader.fieldnames[:8]
+        start_key = start_utc.strip() if start_utc else None
+        end_key = end_utc.strip() if end_utc else None
+        use_full_ts = bool((start_key and " " in start_key) or (end_key and " " in end_key))
         for row in reader:
             ts = (row.get("UTC Time") or row.get(cols[0]) or "").strip()
             hhmmss = ts.split()[-1] if ts else ""
-            if start_utc <= hhmmss <= end_utc:
-                kept_lines.append(" | ".join(f"{c}={row.get(c, '').strip()}" for c in cols if row.get(c)))
+            cmp_val = ts if use_full_ts else hhmmss
+            if start_key and cmp_val < start_key:
+                continue
+            if end_key and cmp_val > end_key:
+                continue
+            kept_lines.append(" | ".join(f"{c}={row.get(c, '').strip()}" for c in cols if row.get(c)))
+    if max_rows > 0 and len(kept_lines) > max_rows:
+        step = max(1, len(kept_lines) // max_rows)
+        kept_lines = kept_lines[::step][:max_rows]
     out_path.write_text("\n".join(kept_lines) + ("\n" if kept_lines else ""), encoding="utf-8")
     return len(kept_lines)
 
@@ -200,6 +212,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--raw-dir", help="Custom output folder for downloaded docket files")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--include-final-reports", action="store_true")
+    parser.add_argument("--summarize-vdr", action="store_true", help="Generate compact *_summary.txt files for downloaded CSVs")
+    parser.add_argument("--vdr-start", default=None, help="Optional UTC start HH:MM:SS for VDR CSV summarization")
+    parser.add_argument("--vdr-end", default=None, help="Optional UTC end HH:MM:SS for VDR CSV summarization")
     args = parser.parse_args(argv)
 
     if args.ntsb_number:
@@ -221,6 +236,11 @@ def main(argv: list[str] | None = None) -> int:
             include_final_reports=args.include_final_reports,
         )
         print(f"[{label}] summary: {counts}")
+        if args.summarize_vdr:
+            for csv_file in sorted(raw_dir.glob("*.csv")):
+                out_txt = csv_file.with_name(f"{csv_file.stem}_summary.txt")
+                rows = summarize_vdr_csv(csv_file, out_txt, start_utc=args.vdr_start, end_utc=args.vdr_end)
+                print(f"[{label}] summarized {csv_file.name} -> {out_txt.name} ({rows} rows)")
     return 0
 
 

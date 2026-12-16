@@ -1,0 +1,5 @@
+{
+  "name": "Forensic Scene Reconstruction",
+  "description": "Interactive forensic scene reconstruction viewer for CaseToForensicReconstruction scene graphs.",
+  "requestFramePermissions": []
+}

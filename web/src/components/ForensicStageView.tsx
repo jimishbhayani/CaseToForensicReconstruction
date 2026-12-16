@@ -21,6 +21,8 @@ import {
   forensicKeyPoints,
   forensicStateAt,
   forensicTrail,
+  resolveHazardLabel,
+  resolveVesselLabel,
   type ForensicState,
 } from '../lib/forensicInterp';
 import { formatMeters, formatPercent } from '../lib/format';
@@ -123,6 +125,11 @@ function ForensicStageInner({
   };
 
   const showAlt = accountMode === 'compare' && state.alt_track_hull_state != null;
+  const hazardLabel = useMemo(
+    () => resolveHazardLabel(scene, replay.profile, state),
+    [scene, replay.profile, state],
+  );
+  const vesselLabel = useMemo(() => resolveVesselLabel(scene), [scene]);
 
   return (
     <div
@@ -192,6 +199,7 @@ function ForensicStageInner({
                   height={height}
                   closeBounds={replay.close_bounds_m ?? 500}
                   trail={trail}
+                  hazardLabel={hazardLabel}
                 />
               )}
             </StageSurface>
@@ -216,6 +224,8 @@ function ForensicStageInner({
                   showAlt={showAlt}
                   selectedCompartment={selectedCompartment}
                   onCompartment={handleCompartment}
+                  hazardLabel={hazardLabel}
+                  vesselLabel={vesselLabel}
                 />
               )}
             </StageSurface>
@@ -486,6 +496,7 @@ function TopDownStage({
   height,
   closeBounds,
   trail,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -493,6 +504,7 @@ function TopDownStage({
   height: number;
   closeBounds: number;
   trail: Array<{ x: number; y: number }>;
+  hazardLabel: string;
 }) {
   if (profile.kind === 'aircraft') {
     return (
@@ -503,13 +515,32 @@ function TopDownStage({
         height={height}
         closeBounds={closeBounds}
         trail={trail}
+        hazardLabel={hazardLabel}
       />
     );
   }
   if (profile.kind === 'bridge_channel') {
-    return <BridgeTopDown state={state} profile={profile} width={width} height={height} closeBounds={closeBounds} />;
+    return (
+      <BridgeTopDown
+        state={state}
+        profile={profile}
+        width={width}
+        height={height}
+        closeBounds={closeBounds}
+        hazardLabel={hazardLabel}
+      />
+    );
   }
-  return <ShipTopDown state={state} profile={profile} width={width} height={height} closeBounds={closeBounds} />;
+  return (
+    <ShipTopDown
+      state={state}
+      profile={profile}
+      width={width}
+      height={height}
+      closeBounds={closeBounds}
+      hazardLabel={hazardLabel}
+    />
+  );
 }
 
 function shipHullPath(L: number, B: number): string {
@@ -528,7 +559,20 @@ function shipHullPath(L: number, B: number): string {
   ].join(' ');
 }
 
-function Iceberg({ x, y, size, u }: { x: number; y: number; size: number; u: number; phase?: number }) {
+function Iceberg({
+  x,
+  y,
+  size,
+  u,
+  label,
+}: {
+  x: number;
+  y: number;
+  size: number;
+  u: number;
+  label: string;
+  phase?: number;
+}) {
   const radii = [0.92, 1.24, 0.7, 1.36, 0.82, 1.12, 0.62, 1.28, 0.78, 1.05];
   const points = radii
     .map((radius, index) => {
@@ -558,7 +602,7 @@ function Iceberg({ x, y, size, u }: { x: number; y: number; size: number; u: num
         strokeWidth={u * 0.8}
       />
       <text y={u * 4} textAnchor="middle" fontSize={u * 10.5} fontWeight={700} fill="#082430" fontFamily={MONO} letterSpacing="0.06em">
-        ICEBERG
+        {label}
       </text>
     </g>
   );
@@ -570,12 +614,14 @@ function ShipTopDown({
   width,
   height,
   closeBounds,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
   width: number;
   height: number;
   closeBounds: number;
+  hazardLabel: string;
 }) {
   const L = profile.length_m;
   const B = profile.beam_or_span_m;
@@ -703,7 +749,7 @@ function ShipTopDown({
       </g>
 
       {state.hazard_x_m != null && state.hazard_y_m != null && (
-        <Iceberg x={state.hazard_x_m} y={state.hazard_y_m} size={Math.max(B * 0.76, 21)} u={u} />
+        <Iceberg x={state.hazard_x_m} y={state.hazard_y_m} size={Math.max(B * 0.76, 21)} u={u} label={hazardLabel} />
       )}
 
       <CompassRose x={view.minX + view.w - u * 52} y={-(view.minY + view.h) + u * 52} r={u * 30} />
@@ -722,6 +768,7 @@ function AircraftTopDown({
   height,
   closeBounds,
   trail,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -729,6 +776,7 @@ function AircraftTopDown({
   height: number;
   closeBounds: number;
   trail: Array<{ x: number; y: number }>;
+  hazardLabel: string;
 }) {
   const L = profile.length_m;
   const B = profile.beam_or_span_m;
@@ -833,7 +881,7 @@ function AircraftTopDown({
             );
           })}
           <text y={-Math.max(view.w * 0.055, B * 0.9)} textAnchor="middle" fontSize={u * 12} fill={C.amber} fontFamily={MONO}>
-            BIRD FLOCK
+            {hazardLabel}
           </text>
         </g>
       )}
@@ -853,12 +901,14 @@ function BridgeTopDown({
   width,
   height,
   closeBounds,
+  hazardLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
   width: number;
   height: number;
   closeBounds: number;
+  hazardLabel: string;
 }) {
   const L = profile.length_m;
   const B = profile.beam_or_span_m;
@@ -908,7 +958,7 @@ function BridgeTopDown({
       viewBox={`${view.minX} ${-(view.minY + view.h)} ${view.w} ${view.h}`}
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label="Top-down close-up of the container ship and Pier 17"
+      aria-label={`Top-down close-up of the vessel and ${hazardLabel}`}
     >
       <Defs prefix="a" />
       <defs>
@@ -952,7 +1002,7 @@ function BridgeTopDown({
         <rect x={-B * 0.12} y={-B * 0.5} width={B * 0.24} height={B} fill="#4a3f31" stroke="#8a7354" strokeWidth={u} />
         <rect x={-B * 0.22} y={-B * 0.55} width={B * 0.44} height={B * 0.12} fill="#6d5b42" stroke="#a89070" strokeWidth={u * 0.8} />
         <text y={B * 0.72} textAnchor="middle" fontSize={u * 12} fill="#c9a45f" fontFamily={MONO}>
-          PIER 17
+          {hazardLabel}
         </text>
       </g>
 
@@ -1001,6 +1051,8 @@ function SideProfile({
   showAlt,
   selectedCompartment,
   onCompartment,
+  hazardLabel,
+  vesselLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -1010,6 +1062,8 @@ function SideProfile({
   showAlt: boolean;
   selectedCompartment: string | null;
   onCompartment: (id: string) => void;
+  hazardLabel: string;
+  vesselLabel: string;
 }) {
   if (profile.kind === 'aircraft') {
     return (
@@ -1034,6 +1088,8 @@ function SideProfile({
         height={height}
         selectedCompartment={selectedCompartment}
         onCompartment={onCompartment}
+        hazardLabel={hazardLabel}
+        vesselLabel={vesselLabel}
       />
     );
   }
@@ -1672,6 +1728,8 @@ function BridgeSideProfile({
   height,
   selectedCompartment,
   onCompartment,
+  hazardLabel,
+  vesselLabel,
 }: {
   state: ForensicState;
   profile: StructureProfile;
@@ -1679,6 +1737,8 @@ function BridgeSideProfile({
   height: number;
   selectedCompartment: string | null;
   onCompartment: (id: string) => void;
+  hazardLabel: string;
+  vesselLabel: string;
 }) {
   const L = profile.length_m;
   const H = Math.max(10, profile.height_m);
@@ -1737,7 +1797,7 @@ function BridgeSideProfile({
         <rect x={pierX - H * 0.12} y={waterLine - H * 0.2} width={H * 0.24} height={H * 1.2} fill="#4a3f31" stroke="#8a7354" strokeWidth={u} />
         <rect x={pierX - H * 0.2} y={spanY - H * 0.12} width={H * 0.4} height={H * 0.3} fill="#6d5b42" stroke="#a89070" strokeWidth={u * 0.8} />
         <text x={pierX} y={waterLine + H * 0.55} textAnchor="middle" fontSize={u * 11.5} fill="#c9a45f" fontFamily={MONO}>
-          PIER 17
+          {hazardLabel}
         </text>
 
         {!collapsed ? (
@@ -1791,12 +1851,12 @@ function BridgeSideProfile({
         {collapsed && <circle cx={shipBowX} cy={-H * 0.25} r={H * (0.32 + pulse * 0.1)} fill="url(#b-impactGlowSide)" opacity={0.9} />}
       </g>
 
-      {/* compartment cutaway inset for the Dali's hull */}
+      {/* compartment cutaway inset for the vessel hull */}
       <g>
         <svg x={minX + u * 10} y={top + u * 34} width={viewW * 0.34} height={viewH * 0.2} viewBox="0 0 220 48" preserveAspectRatio="xMidYMid meet">
           <rect x={0} y={0} width={220} height={48} fill="rgba(4,10,14,0.82)" stroke={C.border} strokeWidth={0.6} />
           <text x={5} y={8} fontSize={6.2} fill={C.textFaint} fontFamily={MONO} letterSpacing="0.04em">
-            DALI HULL · COMPARTMENTS
+            {vesselLabel} HULL · COMPARTMENTS
           </text>
           <path d="M 8 26 L 14 20 L 200 20 Q 212 20 212 26 L 212 32 Q 212 38 200 38 L 14 38 Z" fill="#101c22" stroke="#415a66" strokeWidth={0.7} />
           {profile.compartments.map((compartment) => {

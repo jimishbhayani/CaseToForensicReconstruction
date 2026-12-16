@@ -42,23 +42,40 @@ DEFAULT_SYSTEMONE_PATH = "/systemone"
 QUESTIONS: dict[str, dict] = {
     "citations_grounded": {
         "type": "noul",
-        "instructions": "Are factual claims anchored to specific doc/loc citations?",
+        "instructions": (
+            "Considering both the scene citations AND the deterministic verification summary, "
+            "are claims well-grounded with verified verbatim doc_id/loc citations?"
+        ),
         "criteria": {
-            "true": "Claims cite concrete doc_id/loc/quotes",
-            "false": "Uncited or generic claims",
+            "true": "High deterministic verification_rate (>=0.70) with verbatim quotes anchored to real doc_id/loc pairs",
+            "false": "Low deterministic verification_rate, frequent not_found/doc_mismatch citations, or uncited claims",
         },
     },
     "competing_accounts_separated": {
         "type": "noul",
-        "instructions": "Are incompatible witness/telemetry accounts kept as separate narrative tracks?",
+        "instructions": (
+            "Are incompatible witness, telemetry, and official accounts preserved as distinct narrative tracks "
+            "with quantified, cross-cited contradictions rather than merged?"
+        ),
         "criteria": {
-            "true": "Competing accounts separated and contradictions logged",
-            "false": "Merged or ignored",
+            "true": "Multiple distinct account_types preserved as separate tracks and disagreements quantified in contradictions",
+            "false": "Single merged account, missing official/telemetry contrast, or unquantified contradictions",
         },
+    },
+    "spatial_temporal_rigor": {
+        "type": "score",
+        "instructions": (
+            "Rate kinematic and spatial-temporal consistency: do positions, speeds, headings, "
+            "timestamps, and sightlines agree quantitatively rather than being purely schematic?"
+        ),
+        "criteria": ["Inconsistent", "Schematic", "Coherent", "Rigorous"],
     },
     "reconstruction_quality": {
         "type": "score",
-        "instructions": "Rate the overall forensic reconstruction completeness and spatial-temporal coherence.",
+        "instructions": (
+            "Rate the overall forensic reconstruction completeness, citation audit rate, "
+            "and spatial-temporal coherence."
+        ),
         "criteria": ["Incomplete", "Basic", "Solid", "Courtroom-grade"],
     },
 }
@@ -130,6 +147,51 @@ def compute_verify_summary(scene: SceneGraph, corpus_path: str | Path) -> dict:
     citations = walk_citations(scene.model_dump(mode="json"))
     results = [verify_citation(path, citation, documents) for path, citation in citations]
     return summarise(results)
+
+
+def extract_cited_corpus_excerpts(
+    scene: SceneGraph,
+    corpus_path: str | Path,
+    *,
+    max_chars: int = 12000,
+    max_chunks: int = 10,
+) -> str:
+    """Pull targeted anchored chunks actually cited by the scene for spot-checking."""
+    from .verify_citations import find_document, parse_corpus, parse_loc
+
+    documents = parse_corpus(Path(corpus_path))
+    selected: list[str] = []
+    seen_keys: set[tuple[str, str]] = set()
+    used_chars = 0
+
+    for citation in scene.iter_citations():
+        if len(selected) >= max_chunks or used_chars >= max_chars:
+            break
+        doc = find_document(documents, citation.doc_id)
+        if doc is None or not doc.chunks:
+            continue
+        cited_loc = parse_loc(citation.loc)
+        chosen = None
+        for chunk in doc.chunks:
+            if cited_loc.overlaps(parse_loc(chunk.loc)) is True or chunk.loc.casefold() == citation.loc.casefold():
+                chosen = chunk
+                break
+        if chosen is None:
+            chosen = doc.chunks[0]
+        key = (doc.doc_id, chosen.loc)
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+        header = f"=== DOC: {doc.doc_id} | LOC: {chosen.loc} ===\n"
+        remaining = max_chars - used_chars - len(header)
+        if remaining <= 100:
+            break
+        snippet = chosen.text[: min(remaining, 1400)]
+        block = header + snippet
+        selected.append(block)
+        used_chars += len(block) + 2
+
+    return "\n\n".join(selected)
 
 
 # ---------------------------------------------------------------------------
@@ -229,8 +291,7 @@ def main(argv: list[str] | None = None) -> int:
 
     excerpt = None
     if args.corpus:
-        corpus = Path(args.corpus).read_text(encoding="utf-8", errors="replace")
-        excerpt = corpus[:6000]
+        excerpt = extract_cited_corpus_excerpts(scene, args.corpus)
 
     payload = build_payload(scene, args.model, metrics, verify_summary, excerpt)
     url = args.base_url.rstrip("/") + "/" + args.systemone_path.lstrip("/")

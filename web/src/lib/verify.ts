@@ -172,9 +172,18 @@ export function verificationRate(report: VerifyReport | null): number | null {
   return report.summary.verification_rate ?? null;
 }
 
-export function verificationTone(rate: number | null): 'green' | 'amber' | 'red' | 'neutral' {
+export function quoteMatchRate(report: VerifyReport | null): number | null {
+  if (!report || !report.summary.total) return null;
+  const matched = (report.summary.exact_quote ?? 0) + (report.summary.normalized_quote ?? 0);
+  return Math.min(1, matched / report.summary.total);
+}
+
+export function verificationTone(
+  rate: number | null,
+  quoteRate?: number | null,
+): 'green' | 'amber' | 'red' | 'neutral' {
   if (rate == null) return 'neutral';
   if (rate >= 0.95) return 'green';
-  if (rate >= 0.8) return 'amber';
+  if (rate >= 0.8 || (quoteRate != null && quoteRate >= 0.75)) return 'amber';
   return 'red';
 }

@@ -60,6 +60,7 @@ function normalizeForensicReplay(value: unknown): ForensicReplay | null {
     beam_or_span_m: beam,
     height_m: height,
     funnel_or_engine_count: Math.max(0, Math.round(finiteNumber(rawProfile.funnel_or_engine_count) ?? 0)),
+    hazard_label: typeof rawProfile.hazard_label === 'string' ? rawProfile.hazard_label : null,
     compartments,
   };
 

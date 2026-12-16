@@ -5,9 +5,13 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   server: {
-    port: 5173,
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
+    hmr: process.env.DISABLE_HMR !== 'true',
   },
   preview: {
-    port: 4173,
+    host: '0.0.0.0',
+    port: 3000,
   },
 });

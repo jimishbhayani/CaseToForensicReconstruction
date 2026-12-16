@@ -43,10 +43,10 @@ export function VerificationTab({ scene, report, onSeek, eventTimes }: Verificat
           {report ? (
             <>
               <span>
-                <b>{report.summary.verified}</b> / {report.summary.total} verified
+                <b>{report.summary.verified}</b> / {report.summary.total} strict verified
               </span>
               <span>
-                doc match <b>{report.summary.doc_match}</b> · loc match <b>{report.summary.loc_match}</b>
+                quotes <b>{report.summary.exact_quote + report.summary.normalized_quote}</b> · doc <b>{report.summary.doc_match}</b> · loc <b>{report.summary.loc_match}</b>
               </span>
               <span className="verify-corpus" title="Blinded corpus checked against">
                 {report.corpus}

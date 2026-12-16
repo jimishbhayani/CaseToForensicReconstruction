@@ -26,7 +26,7 @@ from .schema import SceneGraph, scene_graph_json_schema
 
 DEFAULT_BASE_URL = "https://api.subq.ai/v1"
 DEFAULT_MODEL = "subq-savant-latest"
-DEFAULT_ENV_FILE = "/home/ubuntu/.hermes/.env"
+DEFAULT_ENV_FILE = ".env"
 DEFAULT_REASONING_EFFORT = "high"
 
 
@@ -213,22 +213,89 @@ def normalize_sightlines(payload: dict) -> dict:
     return payload
 
 
-def normalize_sightlines(payload: dict) -> dict:
-    """Keep exactly one sightline target when a model emits both entity/landmark and x/y."""
-    for event in payload.get("timeline_events") or []:
-        if not isinstance(event, dict):
+def normalize_forensic_replay(payload: dict) -> dict:
+    """Normalise minor forensic_replay slips before strict schema validation.
+
+    Fixes reversed fraction ranges, deduplicates compartment ids, drops unknown
+    flooded_compartments ids, and clears invalid keyframe event_id pointers so
+    an expensive single-pass compile is not discarded over a minor reference slip.
+    """
+    replay = payload.get("forensic_replay")
+    if not isinstance(replay, dict):
+        return payload
+
+    profile = replay.get("profile")
+    if not isinstance(profile, dict):
+        return payload
+
+    valid_comp_ids: set[str] = set()
+    cleaned_compartments: list[dict] = []
+    for comp in profile.get("compartments") or []:
+        if not isinstance(comp, dict):
             continue
-        for sl in event.get("sightlines") or []:
-            if not isinstance(sl, dict):
-                continue
-            if sl.get("target_entity_id") is not None:
-                sl["target_landmark_id"] = None
-                sl["target_x"] = None
-                sl["target_y"] = None
-            elif sl.get("target_landmark_id") is not None:
-                sl["target_x"] = None
-                sl["target_y"] = None
+        cid = comp.get("id")
+        if not isinstance(cid, str) or not cid or cid in valid_comp_ids:
+            continue
+        start = _finite_number(comp.get("x_start_frac"))
+        end = _finite_number(comp.get("x_end_frac"))
+        if start is not None and end is not None:
+            if start > end:
+                comp["x_start_frac"], comp["x_end_frac"] = end, start
+            elif start == end:
+                comp["x_end_frac"] = min(1.0, start + 0.01)
+                if comp["x_end_frac"] <= start:
+                    comp["x_start_frac"] = max(0.0, end - 0.01)
+        valid_comp_ids.add(cid)
+        cleaned_compartments.append(comp)
+    profile["compartments"] = cleaned_compartments
+
+    valid_event_ids = {
+        ev.get("id")
+        for ev in (payload.get("timeline_events") or [])
+        if isinstance(ev, dict) and isinstance(ev.get("id"), str)
+    }
+
+    for kf in replay.get("keyframes") or []:
+        if not isinstance(kf, dict):
+            continue
+        event_id = kf.get("event_id")
+        if event_id is not None and event_id not in valid_event_ids:
+            kf["event_id"] = None
+        b_start = _finite_number(kf.get("breach_start_frac"))
+        b_end = _finite_number(kf.get("breach_end_frac"))
+        if b_start is not None and b_end is not None and b_start > b_end:
+            kf["breach_start_frac"], kf["breach_end_frac"] = b_end, b_start
+        flooded = kf.get("flooded_compartments")
+        if isinstance(flooded, list):
+            seen_flooded: set[str] = set()
+            cleaned_flooded: list[str] = []
+            for cid in flooded:
+                if isinstance(cid, str) and cid in valid_comp_ids and cid not in seen_flooded:
+                    seen_flooded.add(cid)
+                    cleaned_flooded.append(cid)
+            kf["flooded_compartments"] = cleaned_flooded
+
     return payload
+
+
+def reconcile_citation_locs(payload: dict, corpus_path: Path) -> int:
+    """Deterministically snap unambiguous chunk-loc mismatches against the corpus.
+
+    When a citation's verbatim_quote occurs (exact or normalised) inside the
+    already-cited doc_id at exactly one chunk location and the cited loc does
+    not overlap it, update ``loc`` to that verified chunk anchor. Never alters
+    quotes or doc_ids. Returns the number of reconciled locations.
+    """
+    from .verify_citations import parse_corpus, verify_citation, walk_citations
+
+    documents = parse_corpus(corpus_path)
+    reconciled = 0
+    for path, citation in walk_citations(payload):
+        res = verify_citation(path, citation, documents)
+        if res.status == "loc_mismatch" and res.doc_ok and len(res.found_locs) == 1:
+            citation["loc"] = res.found_locs[0]
+            reconciled += 1
+    return reconciled
 
 
 # ---------------------------------------------------------------------------
@@ -264,31 +331,35 @@ the competing track ids and, when possible, the time/distance discrepancy.
 leave an optional field null rather than inventing it.
 9. Output exactly one JSON object that validates against the schema below. \
 No markdown, no commentary.
-10. ALWAYS populate forensic_replay, even when the main scene is schematic. \
-Its profile must describe the real structure: kind (ship, aircraft or \
+10. Populate forensic_replay whenever the incident centres on a ship, aircraft \
+or bridge_channel (vessel striking a bridge/pier). For other incident domains \
+(such as rail derailments, road collisions, industrial/structural accidents) \
+where none of those three cutaway templates fits, set forensic_replay to null \
+so the tactical map reconstruction stands on its own. When populated, its \
+profile must describe the real structure: kind (ship, aircraft or \
 bridge_channel), length_m, beam_or_span_m, height_m, funnel_or_engine_count, \
-and compartments laid out bow-to-stern (or nose-to-tail) with x_start_frac and \
-x_end_frac running from 0 at the bow/nose to 1 at the stern/tail, each with a \
-stable id, name and label. close_bounds_m is the half-extent of the close-up \
-frame in meters.
-11. Provide 12-18 ForensicKeyframe steps in chronological order that show the \
-physical progression, not just labels: approach, impact or breach, \
-compartment flooding, pitch/roll/altitude changes, lights out, and the final \
-hull state. Use close_x_m and close_y_m for local meters around the structure \
-or impact point, hazard_x_m and hazard_y_m for the iceberg, bird flock or pier, \
+hazard_label (a short uppercase label for the specific hazard or target, e.g. \
+'ICEBERG', 'BIRD FLOCK', 'PIER 17', 'SHOAL', 'TERRAIN'), and compartments laid \
+out bow-to-stern (or nose-to-tail) with x_start_frac < x_end_frac running from \
+0 at the bow/nose to 1 at the stern/tail, each with a unique id, name and label. \
+close_bounds_m is the half-extent of the close-up frame in meters.
+11. When forensic_replay is populated, provide 12-18 ForensicKeyframe steps in \
+chronological order that show the physical progression, not just labels: \
+approach, impact or breach, compartment flooding, pitch/roll/altitude changes, \
+lights out, and the final hull state. Use close_x_m and close_y_m for local \
+meters around the structure or impact point, hazard_x_m and hazard_y_m for the \
+hazard or target, hazard_label when overriding the profile hazard label, \
 breach_start_frac and breach_end_frac for the damaged hull section, \
-flooded_compartments with profile compartment ids, flood_level_frac, \
-funnels_standing, lifeboats_launched, break_frac and stern_angle_deg when the \
-hull breaks, and bridge_span_collapsed for a bridge strike. hull_state is one \
-of intact, splitting, broken, collapsed or ditched. pitch_deg is positive when \
-the bow or nose points UP and negative when it points DOWN; roll_deg is \
-positive to starboard and negative to port. When a competing account says the \
-structure stayed intact, record it on the same keyframe with \
-alt_track_hull_state and alt_track_label rather than hiding it. For an aircraft \
-show climb, birdstrike, glide and flare; for a ship show breach, flooding and \
-breakup or capsize; for a bridge show span impact and collapse. Every keyframe \
-must carry evidence with verbatim citations supporting its numbers and state \
-changes.
+flooded_compartments using ONLY ids defined in profile.compartments, \
+flood_level_frac, funnels_standing, lifeboats_launched, break_frac and \
+stern_angle_deg when the hull breaks, and bridge_span_collapsed for a bridge \
+strike. hull_state is one of intact, splitting, broken, collapsed or ditched. \
+pitch_deg is positive when the bow or nose points UP and negative when it \
+points DOWN; roll_deg is positive to starboard and negative to port. When a \
+competing account says the structure stayed intact, record it on the same \
+keyframe with alt_track_hull_state and alt_track_label rather than hiding it. \
+Every keyframe must carry evidence with verbatim citations supporting its \
+numbers and state changes.
 12. forensic_replay coordinates are a separate close-up frame bounded by \
 close_bounds_m; they are not map_bounds coordinates and must not be mixed with \
 landmark, event or track positions.
@@ -471,6 +542,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-stream", dest="stream", action="store_false", default=True,
                         help="disable streaming (streaming keeps long requests alive)")
     parser.add_argument("--timeout", type=float, default=1800.0, help="request timeout in seconds")
+    parser.add_argument("--repair-attempts", type=int, default=1,
+                        help="compact schema-repair turns if initial JSON fails Pydantic validation (default 1)")
+    parser.add_argument("--reconcile-locs", action="store_true",
+                        help="deterministically snap unambiguous loc_mismatch anchors against the corpus")
     parser.add_argument("--dry-run", action="store_true", help="build and print the request without calling the API")
     args = parser.parse_args(argv)
 
@@ -558,16 +633,76 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: could not parse JSON: {exc} (raw reply saved to {raw_path})", file=sys.stderr)
             return 1
 
-    payload = normalize_sightlines(payload)
-    payload = fit_map_bounds(payload)
+    def _normalise_payload(raw_payload: dict) -> dict:
+        raw_payload = normalize_sightlines(raw_payload)
+        raw_payload = normalize_forensic_replay(raw_payload)
+        raw_payload = fit_map_bounds(raw_payload)
+        return raw_payload
+
+    payload = _normalise_payload(payload)
 
     from pydantic import ValidationError
 
-    try:
-        scene = SceneGraph.model_validate(payload)
-    except ValidationError as exc:
-        print(f"ERROR: scene failed schema validation ({exc.error_count()} errors):", file=sys.stderr)
-        for error in exc.errors()[:25]:
+    scene = None
+    last_exc: ValidationError | None = None
+    attempts_left = 0 if args.from_raw else max(0, args.repair_attempts)
+
+    while True:
+        try:
+            scene = SceneGraph.model_validate(payload)
+            break
+        except ValidationError as exc:
+            last_exc = exc
+            if attempts_left <= 0:
+                break
+            attempts_left -= 1
+            error_lines = [
+                f"- {'.'.join(str(part) for part in err['loc'])}: {err['msg']}"
+                for err in exc.errors()[:30]
+            ]
+            print(
+                f"validation failed ({exc.error_count()} errors); requesting compact schema repair ...",
+                file=sys.stderr,
+            )
+            repair_messages = [
+                {
+                    "role": "system",
+                    "content": (
+                        "Fix ONLY the Pydantic schema validation errors in the provided SceneGraph JSON object. "
+                        "Do NOT invent new facts or alter verbatim_quote text. Output only the repaired JSON object."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        "Validation errors:\n"
+                        + "\n".join(error_lines)
+                        + "\n\nCurrent JSON:\n"
+                        + json.dumps(payload, ensure_ascii=False)
+                    ),
+                },
+            ]
+            repair_resp = call_savant(
+                repair_messages,
+                api_key=api_key,
+                base_url=args.base_url,
+                model=args.model,
+                reasoning_effort="medium",
+                json_mode=args.json_mode,
+                max_output_tokens=args.max_output_tokens,
+                timeout=args.timeout,
+                stream=args.stream,
+            )
+            print("repair " + usage_line(repair_resp), file=sys.stderr)
+            try:
+                payload = _normalise_payload(extract_json(response_text(repair_resp)))
+            except ValueError as repair_exc:
+                print(f"ERROR: repair reply was not valid JSON: {repair_exc}", file=sys.stderr)
+                break
+
+    if scene is None and last_exc is not None:
+        print(f"ERROR: scene failed schema validation ({last_exc.error_count()} errors):", file=sys.stderr)
+        for error in last_exc.errors()[:25]:
             location = ".".join(str(part) for part in error["loc"])
             print(f"  - {location}: {error['msg']}", file=sys.stderr)
         if not args.from_raw:
@@ -576,6 +711,13 @@ def main(argv: list[str] | None = None) -> int:
             raw_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
             print(f"raw payload saved to {raw_path}", file=sys.stderr)
         return 1
+
+    if args.reconcile_locs:
+        reconciled_payload = scene.model_dump(mode="json")
+        fixed = reconcile_citation_locs(reconciled_payload, corpus_path)
+        if fixed:
+            print(f"reconciled {fixed} unambiguous chunk location(s) against {corpus_path}", file=sys.stderr)
+            scene = SceneGraph.model_validate(reconciled_payload)
 
     scene = scene.recompute_stats(source_tokens=input_tokens)
     scene = SceneGraph.model_validate(scene.model_dump())

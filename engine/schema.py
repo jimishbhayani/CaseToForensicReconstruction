@@ -363,6 +363,14 @@ class CompartmentDef(StrictModel):
     x_end_frac: float = Field(ge=0, le=1, description="0 = bow/nose, 1 = stern/tail")
     label: str = Field(min_length=1, max_length=300)
 
+    @model_validator(mode="after")
+    def _check_span(self) -> "CompartmentDef":
+        if self.x_end_frac <= self.x_start_frac:
+            raise ValueError(
+                f"compartment {self.id!r} x_end_frac ({self.x_end_frac}) must be greater than x_start_frac ({self.x_start_frac})"
+            )
+        return self
+
 
 class StructureProfile(StrictModel):
     """Physical dimensions and compartment layout of the structure being replayed."""
@@ -372,6 +380,11 @@ class StructureProfile(StrictModel):
     beam_or_span_m: float = Field(gt=0)
     height_m: float = Field(gt=0)
     funnel_or_engine_count: int = Field(ge=0)
+    hazard_label: str | None = Field(
+        default=None,
+        max_length=120,
+        description="Short uppercase label for the primary hazard or impact target (e.g. 'ICEBERG', 'BIRD FLOCK', 'PIER 17')",
+    )
     compartments: list[CompartmentDef] = Field(default_factory=list)
 
 
@@ -388,8 +401,9 @@ class ForensicKeyframe(StrictModel):
     pitch_deg: float = Field(default=0.0, description="+ = bow/nose UP, - = bow/nose DOWN")
     roll_deg: float = Field(default=0.0, description="+ = starboard list, - = port list")
     altitude_m: float = 0.0
-    hazard_x_m: float | None = Field(default=None, description="Iceberg / bird flock / pier position")
+    hazard_x_m: float | None = Field(default=None, description="Hazard or impact target local x in meters")
     hazard_y_m: float | None = None
+    hazard_label: str | None = Field(default=None, max_length=120, description="Optional per-keyframe hazard label override")
     breach_start_frac: float | None = Field(default=None, ge=0, le=1)
     breach_end_frac: float | None = Field(default=None, ge=0, le=1)
     flooded_compartments: list[str] = Field(default_factory=list)
@@ -405,6 +419,16 @@ class ForensicKeyframe(StrictModel):
     bridge_span_collapsed: bool = False
     note: str | None = Field(default=None, max_length=2000)
     evidence: list[Citation] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _check_breach(self) -> "ForensicKeyframe":
+        if (
+            self.breach_start_frac is not None
+            and self.breach_end_frac is not None
+            and self.breach_end_frac < self.breach_start_frac
+        ):
+            raise ValueError("breach_end_frac must be greater than or equal to breach_start_frac")
+        return self
 
 
 class ForensicReplay(StrictModel):
@@ -519,6 +543,23 @@ class SceneGraph(StrictModel):
                     raise ValueError(
                         f"track {track.id!r} waypoint {index} lies outside map_bounds"
                     )
+
+        if self.forensic_replay is not None:
+            comp_ids: set[str] = set()
+            for comp in self.forensic_replay.profile.compartments:
+                if comp.id in comp_ids:
+                    raise ValueError(f"duplicate forensic_replay compartment id: {comp.id!r}")
+                comp_ids.add(comp.id)
+            for idx, kf in enumerate(self.forensic_replay.keyframes):
+                if kf.event_id is not None and kf.event_id not in event_ids:
+                    raise ValueError(
+                        f"forensic_replay keyframe {idx} references unknown event {kf.event_id!r}"
+                    )
+                for cid in kf.flooded_compartments:
+                    if cid not in comp_ids:
+                        raise ValueError(
+                            f"forensic_replay keyframe {idx} references unknown compartment {cid!r}"
+                        )
         return self
 
     # -- helpers ---------------------------------------------------------
