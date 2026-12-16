@@ -286,6 +286,18 @@ class NtsbDocketVdrTest(unittest.TestCase):
             self.assertEqual(out_path.read_text(encoding="utf-8"), " - TEST HEARING\nline one\nline two\n")
 
 
+    def test_docket_supplement_defaults(self) -> None:
+        self.assertTrue(ntsb_docket.DOCKETS["flight1549"]["summarize_fdr"])
+        self.assertEqual(
+            ntsb_docket.DOCKETS["flight1549"]["house_hearings"][0][0],
+            "CHRG-111hhrg47866",
+        )
+        self.assertEqual(
+            ntsb_docket.DOCKETS["keybridge"]["vdr_summary"]["out_name"],
+            "151_VDR_0122_0131_summary.txt",
+        )
+
+
 @unittest.skipUnless(HAS_PYDANTIC, "pydantic not installed in this Python environment")
 class SchemaAndCompilerTest(unittest.TestCase):
     def _minimal_scene(self, forensic_replay: dict | None = None) -> dict:
@@ -451,21 +463,31 @@ class SchemaAndCompilerTest(unittest.TestCase):
                 },
                 "keyframes": [
                     {
+                        "event_id": "ev1",
+                        "time": "01:20",
+                        "time_seconds": 300.0,
+                        "label": "Later keyframe emitted first",
+                        "close_x_m": 10.0,
+                        "close_y_m": 0.0,
+                    },
+                    {
                         "event_id": "missing_ev",
                         "time": "01:15",
+                        "time_seconds": 0.0,
                         "label": "Impact",
                         "close_x_m": 0.0,
                         "close_y_m": 0.0,
                         "breach_start_frac": 0.4,
                         "breach_end_frac": 0.2,
                         "flooded_compartments": ["c1", "bogus"],
-                    }
+                    },
                 ],
             }
         )
         normalize_forensic_replay(data)
         comp = data["forensic_replay"]["profile"]["compartments"][0]
         self.assertLess(comp["x_start_frac"], comp["x_end_frac"])
+        self.assertEqual([kf["time"] for kf in data["forensic_replay"]["keyframes"]], ["01:15", "01:20"])
         kf = data["forensic_replay"]["keyframes"][0]
         self.assertIsNone(kf["event_id"])
         self.assertEqual(kf["flooded_compartments"], ["c1"])

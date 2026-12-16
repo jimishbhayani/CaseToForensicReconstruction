@@ -36,12 +36,21 @@ DOCKETS = {
         "raw_dir": "data/raw/flight1549_docket",
         "out": "data/blinded/flight1549_full.txt",
         "manifest": "data/blinded/flight1549_full_manifest.json",
+        "summarize_fdr": True,
+        "house_hearings": [
+            ("CHRG-111hhrg47866", "140_House_Aviation_Hearing_2009_02_24_CHRG-111hhrg47866.txt"),
+        ],
     },
     "keybridge": {
         "ntsb_number": "DCA24MM031",
         "raw_dir": "data/raw/keybridge_docket",
         "out": "data/blinded/keybridge_full.txt",
         "manifest": "data/blinded/keybridge_full_manifest.json",
+        "vdr_summary": {
+            "start": "01:22:00",
+            "end": "01:31:00",
+            "out_name": "151_VDR_0122_0131_summary.txt",
+        },
     },
 }
 
@@ -415,17 +424,24 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Output path for --house-hearing (default <raw-dir>/140_House_Aviation_Hearing_<PACKAGE>.txt)",
     )
+    parser.add_argument(
+        "--skip-supplements",
+        action="store_true",
+        help="Skip docket-configured FDR/VDR summaries and congressional hearings",
+    )
     args = parser.parse_args(argv)
 
     if args.ntsb_number:
         if not args.raw_dir:
             raise SystemExit("--raw-dir is required when passing --ntsb-number")
-        targets = [(args.ntsb_number, args.ntsb_number, Path(args.raw_dir))]
+        targets = [(args.ntsb_number, {"ntsb_number": args.ntsb_number, "raw_dir": args.raw_dir})]
     else:
         names = list(DOCKETS) if args.case == "all" else [args.case]
-        targets = [(n, DOCKETS[n]["ntsb_number"], Path(DOCKETS[n]["raw_dir"])) for n in names]
+        targets = [(n, DOCKETS[n]) for n in names]
 
-    for label, ntsb_number, raw_dir in targets:
+    for label, cfg in targets:
+        ntsb_number = cfg["ntsb_number"]
+        raw_dir = Path(cfg["raw_dir"])
         print(f"[{label}] fetching docket index for {ntsb_number} ...")
         items = fetch_docket_items(ntsb_number)
         print(f"[{label}] found {len(items)} docket items; syncing to {raw_dir}")
@@ -436,19 +452,34 @@ def main(argv: list[str] | None = None) -> int:
             include_final_reports=args.include_final_reports,
         )
         print(f"[{label}] summary: {counts}")
-        if args.summarize_vdr:
-            for csv_file in sorted(raw_dir.glob("*.csv")):
-                out_txt = csv_file.with_name(f"{csv_file.stem}_summary.txt")
-                rows = summarize_vdr_csv(csv_file, out_txt, start_utc=args.vdr_start, end_utc=args.vdr_end)
+
+        vdr_cfg = None if args.skip_supplements else cfg.get("vdr_summary")
+        if args.summarize_vdr or vdr_cfg:
+            vdr_start = args.vdr_start if args.vdr_start is not None else (vdr_cfg or {}).get("start")
+            vdr_end = args.vdr_end if args.vdr_end is not None else (vdr_cfg or {}).get("end")
+            csv_files = sorted(raw_dir.glob("*.csv"))
+            for idx, csv_file in enumerate(csv_files):
+                out_name = (vdr_cfg or {}).get("out_name") if idx == 0 else None
+                out_txt = raw_dir / out_name if out_name else csv_file.with_name(f"{csv_file.stem}_summary.txt")
+                rows = summarize_vdr_csv(csv_file, out_txt, start_utc=vdr_start, end_utc=vdr_end)
                 print(f"[{label}] summarized {csv_file.name} -> {out_txt.name} ({rows} rows)")
-        if args.summarize_fdr:
+
+        do_fdr = args.summarize_fdr or (not args.skip_supplements and bool(cfg.get("summarize_fdr")))
+        if do_fdr:
             fdr_out = summarize_fdr_archives(raw_dir, out_name=args.fdr_out)
             print(f"[{label}] FDR 1 Hz summary: {fdr_out}")
+
+        hearings: list[tuple[str, Path]] = []
+        if not args.skip_supplements:
+            for pkg, filename in cfg.get("house_hearings") or []:
+                hearings.append((pkg, raw_dir / filename))
         for package in args.house_hearing:
             hearing_out = Path(
                 args.house_hearing_out
                 or raw_dir / f"140_House_Aviation_Hearing_{package}.txt"
             )
+            hearings.append((package, hearing_out))
+        for package, hearing_out in hearings:
             fetch_house_hearing(package, hearing_out)
             print(f"[{label}] House hearing {package} -> {hearing_out}")
     return 0

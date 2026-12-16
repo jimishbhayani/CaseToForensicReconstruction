@@ -162,10 +162,15 @@ Use `--ext .txt,.pdf` to restrict file types, `--no-recursive` for a flat
 folder, or `--max-tokens` to change the chunk size. `ingest/ntsb_docket.py`
 scrapes the embedded `ssrDocketData` JSON from
 `web.ntsb.gov/Docket/?ntsbnumber=...`, then downloads eligible PDFs/CSVs
-concurrently from `ntsb.box.com` (skipping Board conclusion reports). For the
-Key Bridge docket, `summarize_vdr_csv()` distils a VDR CSV into the 536-line
-1-second summary (`151_VDR_0122_0131_summary.txt`, 01:22:00-01:31:00) that is
-ingested with the PDFs.
+concurrently from `ntsb.box.com` (skipping Board conclusion reports) and
+automatically generates the supplemental records configured for each shipped
+case: for Key Bridge, `summarize_vdr_csv()` distils the VDR CSV into the
+536-line 1-second summary (`151_VDR_0122_0131_summary.txt`, 01:22:00-01:31:00);
+for Flight 1549, `summarize_fdr_archives()` distils the FDR 10B tabular
+attachment into `099_FDR_10B_1Hz_telemetry.txt` (1,456 1 Hz lines) and
+`fetch_house_hearing()` fetches the Feb 24, 2009 House Aviation hearing
+(`140_House_Aviation_Hearing_2009_02_24_CHRG-111hhrg47866.txt`). Pass
+`--skip-supplements` for raw docket downloads only.
 
 ## 2 · Engine - reconstruct, verify, judge
 
@@ -203,7 +208,9 @@ Reproduce a shipped case end to end (Titanic shown):
 
 `compile_scene` refuses oversized inputs only when you pass
 `--max-input-tokens` / `--max-input-chars`; otherwise the whole record goes in
-one message. `verify_citations` exits non-zero with `--min-rate 0.9` or
+one message, normalises and chronologically sorts `forensic_replay` keyframes,
+and reconciles unambiguous single-match chunk anchors (`--no-reconcile-locs`
+disables this). `verify_citations` exits non-zero with `--min-rate 0.9` or
 `--fail-on-miss` when you want a CI gate.
 
 ## 3 · Web - interactive reconstruction viewer

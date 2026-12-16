@@ -271,9 +271,8 @@ def normalize_forensic_replay(payload: dict) -> dict:
         if isinstance(ev, dict) and isinstance(ev.get("id"), str)
     }
 
-    for kf in replay.get("keyframes") or []:
-        if not isinstance(kf, dict):
-            continue
+    keyframes = [kf for kf in (replay.get("keyframes") or []) if isinstance(kf, dict)]
+    for kf in keyframes:
         event_id = kf.get("event_id")
         if event_id is not None and event_id not in valid_event_ids:
             kf["event_id"] = None
@@ -290,6 +289,10 @@ def normalize_forensic_replay(payload: dict) -> dict:
                     seen_flooded.add(cid)
                     cleaned_flooded.append(cid)
             kf["flooded_compartments"] = cleaned_flooded
+
+    if keyframes and all(_finite_number(kf.get("time_seconds")) is not None for kf in keyframes):
+        keyframes.sort(key=lambda kf: float(kf["time_seconds"]))
+    replay["keyframes"] = keyframes
 
     return payload
 
@@ -388,6 +391,11 @@ numbers and state changes.
 12. forensic_replay coordinates are a separate close-up frame bounded by \
 close_bounds_m; they are not map_bounds coordinates and must not be mixed with \
 landmark, event or track positions.
+13. Weight evidence by causal and forensic relevance rather than document length: \
+prioritize recorded physical telemetry (FDR/VDR/radar), damage and inspection \
+findings, and eyewitness observations near the critical causal sequence ahead \
+of repetitive routine or no-fault procedural testimony, while keeping genuine \
+disagreements in contradictions.
 
 The schema (Pydantic v2 JSON schema) is:
 
@@ -569,8 +577,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=1800.0, help="request timeout in seconds")
     parser.add_argument("--repair-attempts", type=int, default=1,
                         help="compact schema-repair turns if initial JSON fails Pydantic validation (default 1)")
-    parser.add_argument("--reconcile-locs", action="store_true",
-                        help="deterministically snap unambiguous loc_mismatch anchors against the corpus")
+    parser.add_argument("--reconcile-locs", action="store_true", default=True,
+                        help="deterministically snap unambiguous loc_mismatch anchors against the corpus (default on)")
+    parser.add_argument("--no-reconcile-locs", dest="reconcile_locs", action="store_false")
     parser.add_argument("--dry-run", action="store_true", help="build and print the request without calling the API")
     args = parser.parse_args(argv)
 
