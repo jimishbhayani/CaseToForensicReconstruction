@@ -970,34 +970,39 @@ function BridgeTopDown({
       </defs>
       <SeaBackdrop view={view} u={u} prefix="a" />
 
-      <g opacity={0.95}>
-        <rect x={view.minX + view.w * 0.04} y={-pierY - B * 0.1} width={view.w * 0.92} height={B * 0.2} fill="url(#a-spanGradient)" opacity={0.22} />
-        <line x1={view.minX + view.w * 0.04} y1={-pierY - B * 0.1} x2={view.minX + view.w * 0.96} y2={-pierY - B * 0.1} stroke="#c9a45f" strokeWidth={u * 1.4} />
-        <line x1={view.minX + view.w * 0.04} y1={-pierY + B * 0.1} x2={view.minX + view.w * 0.96} y2={-pierY + B * 0.1} stroke="#c9a45f" strokeWidth={u * 1.4} />
-        {Array.from({ length: 32 }, (_, index) => {
-          const x = view.minX + view.w * 0.045 + (index * view.w * 0.91) / 31;
-          const broken = state.bridge_span_collapsed && Math.abs(x - pierX) < view.w * 0.09;
-          if (broken) return null;
-          return <line key={index} x1={x} y1={-pierY - B * 0.1} x2={x + view.w * 0.012} y2={-pierY + B * 0.1} stroke="#a8844a" strokeWidth={u * 0.7} opacity={0.7} />;
-        })}
-        {state.bridge_span_collapsed && (
-          <g>
-            {[-1, 1].map((side) => (
-              <g key={side} transform={`rotate(${side * 24} ${pierX + side * view.w * 0.09} ${-pierY})`}>
-                <rect
-                  x={pierX + side * view.w * 0.09 - (side > 0 ? 0 : view.w * 0.09)}
-                  y={-pierY - B * 0.08}
-                  width={view.w * 0.09}
-                  height={B * 0.16}
-                  fill="#7d5f30"
-                  opacity={0.8}
-                />
+      {(() => {
+        const spanHalf = Math.max(view.w, view.h) * 0.75;
+        return (
+          <g opacity={0.95} transform={`rotate(${state.heading_deg} ${pierX} ${-pierY})`}>
+            <rect x={pierX - spanHalf} y={-pierY - B * 0.1} width={spanHalf * 2} height={B * 0.2} fill="url(#a-spanGradient)" opacity={0.22} />
+            <line x1={pierX - spanHalf} y1={-pierY - B * 0.1} x2={pierX + spanHalf} y2={-pierY - B * 0.1} stroke="#c9a45f" strokeWidth={u * 1.4} />
+            <line x1={pierX - spanHalf} y1={-pierY + B * 0.1} x2={pierX + spanHalf} y2={-pierY + B * 0.1} stroke="#c9a45f" strokeWidth={u * 1.4} />
+            {Array.from({ length: 36 }, (_, index) => {
+              const x = pierX - spanHalf + (index * spanHalf * 2) / 35;
+              const broken = state.bridge_span_collapsed && Math.abs(x - pierX) < view.w * 0.09;
+              if (broken) return null;
+              return <line key={index} x1={x} y1={-pierY - B * 0.1} x2={x + view.w * 0.012} y2={-pierY + B * 0.1} stroke="#a8844a" strokeWidth={u * 0.7} opacity={0.7} />;
+            })}
+            {state.bridge_span_collapsed && (
+              <g>
+                {[-1, 1].map((side) => (
+                  <g key={side} transform={`rotate(${side * 24} ${pierX + side * view.w * 0.09} ${-pierY})`}>
+                    <rect
+                      x={pierX + side * view.w * 0.09 - (side > 0 ? 0 : view.w * 0.09)}
+                      y={-pierY - B * 0.08}
+                      width={view.w * 0.09}
+                      height={B * 0.16}
+                      fill="#7d5f30"
+                      opacity={0.8}
+                    />
+                  </g>
+                ))}
+                <circle cx={pierX} cy={-pierY} r={B * (0.5 + pulse * 0.2)} fill={C.orange} opacity={0.16} />
               </g>
-            ))}
-            <circle cx={pierX} cy={-pierY} r={B * (0.5 + pulse * 0.2)} fill={C.orange} opacity={0.16} />
+            )}
           </g>
-        )}
-      </g>
+        );
+      })()}
 
       <g transform={`translate(${pierX} ${-pierY})`}>
         <rect x={-B * 0.12} y={-B * 0.5} width={B * 0.24} height={B} fill="#4a3f31" stroke="#8a7354" strokeWidth={u} />
