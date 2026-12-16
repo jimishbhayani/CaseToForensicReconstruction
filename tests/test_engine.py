@@ -214,6 +214,77 @@ class NtsbDocketVdrTest(unittest.TestCase):
             )
             self.assertEqual(kept_hms, 2)
 
+    def test_extract_fdr_csv_1hz_and_zip_summary(self) -> None:
+        import zipfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            csv_path = tmp_path / "FDR.csv"
+            csv_path.write_text(
+                "National Transportation Safety Board\n"
+                "Investigation Number:,DCA09MA026\n"
+                "DATA\n"
+                "EST,Heading,Airspeed Ind,Altitude Press\n"
+                "(sec),(deg),(kts),(ft)\n"
+                ",NUMBER,NUMBER,NUMBER\n"
+                "100.1,,,\n"
+                "100.2,53.8,,\n"
+                "100.9,,214.0,\n"
+                "101.1,,,2812\n"
+                "101.2,60.0,,\n",
+                encoding="utf-8",
+            )
+            investigation, lines = ntsb_docket.extract_fdr_csv_1hz(csv_path)
+            self.assertEqual(investigation, "DCA09MA026")
+            self.assertEqual(len(lines), 2)
+            self.assertEqual(lines[0], "00:01:40: Airspeed Ind=214.0, Heading=53.8")
+            self.assertEqual(lines[1], "00:01:41: Altitude Press=2812, Heading=60.0")
+
+            out_path = tmp_path / "099_FDR_10B_1Hz_telemetry.txt"
+            count = ntsb_docket.summarize_fdr_csv_1hz(csv_path, out_path)
+            self.assertEqual(count, 2)
+            text = out_path.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("NTSB DCA09MA026 FDR 10B Attachment 1"))
+            self.assertIn("(00:01:40 to 00:01:41 EST)", text)
+
+            # ZIP attachments are unpacked and distilled through the same path.
+            zip_path = tmp_path / "fdr_attachment.zip"
+            with zipfile.ZipFile(zip_path, "w") as archive:
+                archive.write(csv_path, arcname="FDR.csv")
+            csv_path.unlink()
+            written = ntsb_docket.summarize_fdr_archives(tmp_path)
+            self.assertIsNotNone(written)
+            self.assertEqual(written.read_text(encoding="utf-8"), text)
+
+    def test_fetch_house_hearing_from_local_html(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            html_path = tmp_path / "hearing.htm"
+            html_path.write_text(
+                "<html><body><h1>US AIRWAYS FLIGHT 1549 ACCIDENT</h1>"
+                "<p>Subcommittee on Aviation</p><script>ignored()</script></body></html>",
+                encoding="utf-8",
+            )
+            out_path = tmp_path / "140_House_Aviation_Hearing.txt"
+            ntsb_docket.fetch_house_hearing(
+                "CHRG-111hhrg47866", out_path, html_path=html_path
+            )
+            text = out_path.read_text(encoding="utf-8")
+            self.assertIn("US AIRWAYS FLIGHT 1549 ACCIDENT", text)
+            self.assertIn("Subcommittee on Aviation", text)
+            self.assertNotIn("ignored()", text)
+
+            # GPO hearings are <pre> transcripts: keep the title and verbatim
+            # lines, trim trailing spaces and drop blank lines.
+            pre_path = tmp_path / "gpo.htm"
+            pre_path.write_text(
+                "<html><title> - TEST HEARING</title><body><pre>\n"
+                "line one   \n\nline two\n</pre></body></html>",
+                encoding="utf-8",
+            )
+            ntsb_docket.fetch_house_hearing("CHRG-TEST", out_path, html_path=pre_path)
+            self.assertEqual(out_path.read_text(encoding="utf-8"), " - TEST HEARING\nline one\nline two\n")
+
 
 @unittest.skipUnless(HAS_PYDANTIC, "pydantic not installed in this Python environment")
 class SchemaAndCompilerTest(unittest.TestCase):
@@ -260,10 +331,11 @@ class SchemaAndCompilerTest(unittest.TestCase):
                     "id": "ev1",
                     "time": "01:15:00",
                     "time_seconds": 0.0,
-                    "kind": "sighting",
+                    "kind": "other",
                     "entity_id": "train1",
                     "x": 0.0,
                     "y": 0.0,
+                    "heading_deg": 270.0,
                     "evidence": [citation],
                 }
             ],
@@ -271,10 +343,19 @@ class SchemaAndCompilerTest(unittest.TestCase):
                 {
                     "id": "trk1",
                     "label": "Event Recorder",
-                    "account_type": "physical_data",
+                    "account_type": "telemetry",
                     "source_name": "EDR",
                     "entity_id": "train1",
-                    "waypoints": [{"time": "01:15:00", "time_seconds": 0.0, "x": 0.0, "y": 0.0}],
+                    "confidence": 0.9,
+                    "waypoints": [
+                        {
+                            "time": "01:15:00",
+                            "time_seconds": 0.0,
+                            "x": 0.0,
+                            "y": 0.0,
+                            "heading_deg": 270.0,
+                        }
+                    ],
                     "evidence": [citation],
                 }
             ],
@@ -306,6 +387,7 @@ class SchemaAndCompilerTest(unittest.TestCase):
                 "length_m": 100.0,
                 "beam_or_span_m": 20.0,
                 "height_m": 15.0,
+                "funnel_or_engine_count": 1,
                 "hazard_label": "REEF",
                 "compartments": [
                     {"id": "c1", "name": "Bow", "x_start_frac": 0.5, "x_end_frac": 0.2, "label": "bad"}
@@ -322,6 +404,7 @@ class SchemaAndCompilerTest(unittest.TestCase):
                 "length_m": 100.0,
                 "beam_or_span_m": 20.0,
                 "height_m": 15.0,
+                "funnel_or_engine_count": 1,
                 "hazard_label": "REEF",
                 "compartments": [
                     {"id": "c1", "name": "Bow", "x_start_frac": 0.0, "x_end_frac": 0.5, "label": "ok"}
@@ -341,6 +424,16 @@ class SchemaAndCompilerTest(unittest.TestCase):
         with self.assertRaises(ValidationError):
             SceneGraph.model_validate(self._minimal_scene(forensic_replay=bad_flood))
 
+    def test_strip_stray_keys(self) -> None:
+        from engine.compile_scene import strip_stray_keys
+
+        payload = self._minimal_scene()
+        payload["case_meta"]["case_title"] = "Duplicate title"
+        payload["contradictions"] = [{"id": "c1", "content_placeholder": None}]
+        strip_stray_keys(payload)
+        self.assertNotIn("case_title", payload["case_meta"])
+        self.assertNotIn("content_placeholder", payload["contradictions"][0])
+
     def test_normalize_forensic_replay_and_reconcile_locs(self) -> None:
         from engine.compile_scene import normalize_forensic_replay, reconcile_citation_locs
 
@@ -351,6 +444,7 @@ class SchemaAndCompilerTest(unittest.TestCase):
                     "length_m": 100.0,
                     "beam_or_span_m": 20.0,
                     "height_m": 15.0,
+                    "funnel_or_engine_count": 1,
                     "compartments": [
                         {"id": "c1", "name": "Bow", "x_start_frac": 0.4, "x_end_frac": 0.1, "label": "swapped"}
                     ],

@@ -8,7 +8,7 @@ Flight 1549 docket `DCA09MA026`, and the NTSB Key Bridge docket `DCA24MM031`.
 | Case | Ground-truth reconstruction(s) | Blinded record actually fed to Savant |
 | --- | --- | --- |
 | Titanic | British Wreck Commissioner's Inquiry ruling (Lord Mersey, 1912), US Senate Inquiry ruling (1912), *Honor and Glory* sinking simulation, James Cameron's sinking simulations (*Titanic*, 1997; *Titanic: The Final Word*, 2017) | 353 inquiry documents (British + US inquiries), 2,085 chunks, 12,734,768 chars, 3,051,146 content tokens (3,089,852 anchored) |
-| Flight 1549 | NTSB AAR-10/03 and its 3D accident animation; *Sully* (2016) | NTSB `DCA09MA026` docket: 110 PDFs, 2,403 chunks, 3,897,831 chars, 1,007,983 content tokens (1,087,203 anchored) |
+| Flight 1549 | NTSB AAR-10/03 and its 3D accident animation; *Sully* (2016) | NTSB `DCA09MA026` docket: 110 PDFs + FDR 1 Hz telemetry TXT + Feb 24 2009 House Aviation Hearing TXT, 3,882 chunks, 7,685,354 chars, 2,460,635 content tokens (2,577,644 anchored) |
 | Key Bridge | NTSB MIR-25/40 and its VDR/AIS animation | NTSB `DCA24MM031` docket: 119 files (118 PDFs + 1 VDR summary TXT), 3,584 chunks, 4,666,116 chars, 1,382,981 content tokens (1,505,530 anchored) |
 
 **Method note.** Every number in this document is read from
@@ -31,26 +31,27 @@ repository.
 
 | Observed metric | Titanic | Flight 1549 | Key Bridge |
 | --- | ---: | ---: | ---: |
-| Blinded corpus tokens (manifest totals) | 3,051,146 | 1,007,983 | 1,382,981 |
-| Blinded corpus chars | 12,734,768 | 3,897,831 | 4,666,116 |
-| Documents / anchored chunks | 353 / 2,085 | 110 / 2,403 | 119 / 3,584 |
-| Source files in corpus | 353 HTML documents | 110 PDFs | 118 PDFs + 1 TXT |
-| `source_tokens` recorded in the SceneGraph | 3,089,852 | 1,087,203 | 1,505,530 |
-| SceneGraph landmarks / entities / events | 3 / 3 / 19 | 6 / 4 / 17 | 4 / 2 / 16 |
+| Blinded corpus tokens (manifest totals) | 3,051,146 | 2,460,635 | 1,382,981 |
+| Blinded corpus chars | 12,734,768 | 7,685,354 | 4,666,116 |
+| Documents / anchored chunks | 353 / 2,085 | 112 / 3,882 | 119 / 3,584 |
+| Source files in corpus | 353 HTML documents | 110 PDFs + FDR 1 Hz telemetry TXT + House hearing TXT | 118 PDFs + 1 TXT |
+| `source_tokens` recorded in the SceneGraph | 3,089,852 | 2,577,644 | 1,505,530 |
+| SceneGraph landmarks / entities / events | 3 / 3 / 19 | 6 / 3 / 20 | 4 / 2 / 16 |
 | SceneGraph sightlines | 5 | 1 | 0 |
-| Narrative tracks | 7 | 4 | 3 |
-| Contradictions | 6 | 3 | 2 |
-| Citations | 87 | 74 | 54 |
-| Cited source documents | 34 of 353 | 13 of 110 | 12 of 119 |
-| `forensic_replay` keyframes | 18 | 18 | 16 |
-| Citations fully verified | 27/87 (31.03%) | 61/74 (82.43%) | 36/54 (66.67%) |
-| Snap `citations_grounded` | 0.999626 | 0.999929 | 0.999852 |
-| Snap `competing_accounts_separated` | 0.999887 | 0.999927 | 0.999904 |
-| Snap `reconstruction_quality` (score, 0-3) | 2.2728 | 2.4043 | 2.0139 |
-| Snap quality confidence | 0.6476 | 0.5586 | 0.8718 |
+| Narrative tracks | 7 | 5 | 3 |
+| Contradictions | 6 | 6 | 2 |
+| Citations | 87 | 118 | 54 |
+| Cited source documents | 34 of 353 | 21 of 112 | 12 of 119 |
+| `forensic_replay` keyframes | 18 | 20 | 16 |
+| Citations fully verified | 27/87 (31.03%) | 101/118 (85.59%) | 36/54 (66.67%) |
+| Snap `citations_grounded` | 0.000407 | 0.999872 | 0.005825 |
+| Snap `competing_accounts_separated` | 0.993505 | 0.999781 | 0.999640 |
+| Snap `spatial_temporal_rigor` (score, 0-3) | 1.1984 | 2.1434 | 0.9616 |
+| Snap `reconstruction_quality` (score, 0-3) | 1.4169 | 2.3461 | 1.6025 |
+| Snap quality confidence | 0.3722 | 0.6181 | 0.5842 |
 
 The `source_tokens` values exceed the manifest totals by 38,706 (+1.27%),
-79,220 (+7.86%) and 122,549 (+8.86%) respectively because the SceneGraph counts
+117,009 (+4.76%) and 122,549 (+8.86%) respectively because the SceneGraph counts
 the anchored corpus text (anchor lines included) while the manifest totals sum
 chunk bodies only.
 
@@ -164,11 +165,12 @@ reverse sightline declares 30,000 m against 31.39 km.
 
 ### 1.7 Snap judgment
 
-`citations_grounded` 0.999626, `competing_accounts_separated` 0.999887,
-`reconstruction_quality` 2.2728. Quality distribution: Incomplete 0.0029,
-Basic 0.0340, Solid 0.6505, Courtroom-grade 0.3126; confidence 0.6476. This is
-the middle quality score (2.2728), the middle confidence (0.6476) and the
-lowest deterministic citation rate (31.03%) of the three cases.
+`citations_grounded` 0.000407, `competing_accounts_separated` 0.993505,
+`spatial_temporal_rigor` 1.1984, `reconstruction_quality` 1.4169. Quality
+distribution: Incomplete 0.0997, Basic 0.4060, Solid 0.4719, Courtroom-grade
+0.0224; confidence 0.3722. This is the lowest quality score and the lowest
+quality confidence of the three cases, alongside the lowest deterministic
+citation rate (31.03%).
 
 ---
 
@@ -176,33 +178,38 @@ lowest deterministic citation rate (31.03%) of the three cases.
 
 ### 2.1 Blinded input
 
-- 110 PDFs from the NTSB `DCA09MA026` docket, 2,403 chunks, 3,897,831 chars,
-  1,007,983 content tokens (1,087,203 anchored prompt tokens).
+- 110 PDFs plus two text exhibits (the 1 Hz FDR multi-channel telemetry and
+  the Feb 24 2009 House Subcommittee on Aviation hearing) from the NTSB
+  `DCA09MA026` record, 3,882 chunks, 7,685,354 chars, 2,460,635 content tokens
+  (2,577,644 anchored prompt tokens).
 - 11 docket files were skipped as having no extractable text; the final
   accident report is skipped at download time for blinding.
 - The corpus includes the Operations, ATC, Survival Factors, Structures,
   Powerplants, Aircraft Performance, Cockpit Voice Recorder and Wildlife
-  group factual reports, plus public-hearing transcripts.
+  group factual reports, public-hearing transcripts, the tabular FDR record
+  and the pre-report congressional hearing.
 
 ### 2.2 What Savant produced in one pass
 
-- 13 source documents cited, 74 citations, 6 landmarks, 4 entities, 17
-  timeline events, 1 sightline, 4 narrative tracks, 3 contradictions.
-- Track mix: 1 witness, 1 telemetry, 1 official, 1 reconstructed.
-- Map frame: 20.0 km x 13.0 km (x from -18,000 to 2,000 m, y from -3,000 to
-  10,000 m), origin at the LaGuardia runway 4 threshold, +x east and +y north.
+- 21 source documents cited, 118 citations, 6 landmarks, 3 entities, 20
+  timeline events, 1 sightline, 5 narrative tracks, 6 contradictions.
+- Track mix: 3 witness, 1 telemetry, 1 official, 0 reconstructed.
+- Map frame: 15.0 km x 18.5 km (x from -12,000 to 3,000 m, y from -5,500 to
+  13,024.5 m), origin at the LaGuardia runway 4 threshold, +x east and +y north.
 
 ### 2.3 Forensic replay
 
 - Profile: `aircraft`, 37.57 m long, 34.1 m span, 11.76 m high, 2 engines, 5
-  compartments (cockpit, forward cabin, wing box/engines, aft cabin, tail).
-- 18 keyframes from the 15:25:04 takeoff roll to the 15:32:00 evacuation.
-- Bird ingestion at 838 m (keyframe 5), altitude peak 933 m (keyframe 8),
+  compartments (nose/cockpit, forward cabin, overwing cabin, aft cabin, tail).
+- 20 keyframes in chronological order from the 15:24:57 takeoff roll to the
+  15:54:43 last-rescued ferry evacuation.
+- Bird ingestion at 838 m (keyframe 4), altitude peak 933 m (keyframe 7),
   ditching at 15:30:43 with +9.5° pitch (keyframe 15).
-- At touchdown the aft cabin and tail are flooded (breach 0.62-0.93 of the
-  fuselage), with `alt_track_hull_state = "intact"` labelled "Airbus: fuselage
-  did not break up on impact"; the 15:30:58 and 15:32:00 keyframes show
-  lights out, continued aft/tail flooding and the evacuation.
+- At touchdown the aft cabin and tail are flooded (breach 0.75-0.97 of the
+  fuselage), with `alt_track_hull_state = "intact"` labelled "Cabin / Airbus
+  account: cabin structure intact, no seats dislodged, no hull break-up"; the
+  15:30:58-15:54:43 keyframes show continued aft/tail flooding, the ferry
+  rescue and the evacuation.
 
 ### 2.4 Ground-truth sources
 
@@ -217,50 +224,53 @@ number is asserted from the animation or the film.
 
 | Ground-truth statement (verbatim from the blinded record) | doc_id, loc, verifier status | Reconstruction | Measured comparison |
 | --- | --- | --- | --- |
-| "Airbus A320-214, Registration Number: N106US, Serial #: 1044" | 006_Operations_Human_Performance_2A, p.3, `verified_exact` | Entity `acft_n106us`, aircraft, 37.57 m x 34.1 m | Type and registration consistent |
-| "The airplane started its takeoff roll from runway 4 at about 15:25:04, lifting off about 36 seconds later." | 086_Aircraft_Performance_13, p.18, `verified_normalized` | `ev_takeoff` 15:25:04; `ev_liftoff` 15:25:40 | 15:25:04 + 36 s = 15:25:40; exact |
-| "the initiating event occurred at a distance of 4.3 miles from LaGuardia Airport at an altitude of 2,818 feet above ground level (AGL)." / "The birds struck the aircraft at an altitude of about 2700 feet." | 102_Wildlife_Factors_16A, p.4, `verified_normalized` / 110_Transcript_Day_1, p.17, `not_found` | Keyframe 5 at 838 m; `con_strike_altitude`, `discrepancy_distance_m = 36.0` | 2,818 ft = 858.9 m; 2,700 ft = 823.0 m; their difference is 36.0 m; the keyframe is 838 m = 2,749 ft |
-| "until 15:27:30, when the altitude peaked at about 3060 ft, at an airspeed of about 185 KCAS." | 086_Aircraft_Performance_13, p.18, `verified_normalized` | Keyframe 8 altitude 933 m | 3,060 ft = 932.7 m; 0.3 m difference |
-| "The airplane touched down on the Hudson at 15:30:43, under the following conditions:" | 086_Aircraft_Performance_13, p.19, `verified_exact` | `ev_touchdown` 15:30:43; keyframe 15 | Exact timestamp |
-| "Following the flap deployment at 15:29:49, and during the final descent to the water, the airspeed decayed from about 194 KCAS to 125 KCAS at touchdown." | 086_Aircraft_Performance_13, p.19, `verified_normalized` | `ev_touchdown` speed 64.0 m/s | 125 kn = 64.31 m/s; 0.31 m/s difference |
-| "The sink rate of US AIR 1549 was much higher than that assumed for the aircraft certification (13 ft/s instead of 3.5 ft/s)" | 082_Structures_7H, p.12, `verified_normalized` | `ev_touchdown` description: 13 ft/s sink rate | 13 ft/s = 3.96 m/s vs certified 3.5 ft/s = 1.07 m/s |
+| "Airbus A320-214, Registration Number: N106US, Serial #: 1044" | 006_Operations_Human_Performance_2A, p.3, `verified_exact` | Entity `ent_a320`, aircraft, 37.57 m x 34.1 m | Type and registration consistent |
+| "The airplane started its takeoff roll from runway 4 at about 15:25:04, lifting off about 36 seconds later." | 086_Aircraft_Performance_13, p.18, `verified_normalized` | `ev_001_takeoff_clearance` 15:24:54; `ev_002_liftoff` 15:25:40 | 15:25:04 + 36 s = 15:25:40; exact |
+| "the initiating event occurred at a distance of 4.3 miles from LaGuardia Airport at an altitude of 2,818 feet above ground level (AGL)." / "The birds struck the aircraft at an altitude of about 2700 feet." | 102_Wildlife_Factors_16A, p.4, `verified_normalized` / 110_Transcript_Day_1, p.17, `not_found` | Keyframe 4 at 838 m; `c1_strike_altitude`, `discrepancy_distance_m = 25.0` | 2,818 ft = 858.9 m; 2,700 ft = 823.0 m; their difference is 36.0 m; the keyframe is 838 m = 2,749 ft |
+| "until 15:27:30, when the altitude peaked at about 3060 ft, at an airspeed of about 185 KCAS." | 086_Aircraft_Performance_13, p.18, `verified_normalized` | Keyframe 7 altitude 933 m | 3,060 ft = 932.7 m; 0.3 m difference |
+| "The airplane touched down on the Hudson at 15:30:43, under the following conditions:" | 086_Aircraft_Performance_13, p.19, `verified_exact` | `ev_017_touchdown` 15:30:43; keyframe 15 | Exact timestamp |
+| "Following the flap deployment at 15:29:49, and during the final descent to the water, the airspeed decayed from about 194 KCAS to 125 KCAS at touchdown." | 086_Aircraft_Performance_13, p.19, `verified_normalized` | `ev_017_touchdown` speed 64.3 m/s | 125 kn = 64.31 m/s; 0.01 m/s difference |
+| "The sink rate of US AIR 1549 was much higher than that assumed for the aircraft certification (13 ft/s instead of 3.5 ft/s)" | 082_Structures_7H, p.12, `verified_normalized` | `ev_017_touchdown` description: 13 ft/s sink rate | 13 ft/s = 3.96 m/s vs certified 3.5 ft/s = 1.07 m/s |
 | "The fuselage did not break-up on impact or post impact motion in the water, thus maintaining a safe, protective environment for the passengers" | 082_Structures_7H, p.12, `verified_normalized` | Keyframe 15 `alt_track_hull_state = "intact"` | Consistent |
-| "The distance from the point of impact with the birds to the point of touchdown in the Hudson River was about 8.5 miles." | 006_Operations_Human_Performance_2A, p.13, `verified_normalized` | Bird strike (500, 7900) to touchdown (-10400, -650) | 13,853 m = 8.61 mi vs 8.5 mi = 13,679 m; 174 m (1.27%) long |
+| "The distance from the point of impact with the birds to the point of touchdown in the Hudson River was about 8.5 miles." | 006_Operations_Human_Performance_2A, p.13, `verified_normalized` | Bird strike (667, 8704) to touchdown (-9900, 1150) | 12,989 m = 8.07 mi vs 8.5 mi = 13,679 m; 690 m (5.04%) short |
 
 ### 2.6 Where it diverges
 
-**Citation audit.** 74 citations: 26 exact quote matches (35.14%), 38
-normalised (51.35%), 74 document matches (100%), 61 location matches (82.43%),
-61 fully verified (82.43%). Statuses: 26 `verified_exact`, 35
-`verified_normalized`, 3 `loc_mismatch`, 10 `not_found`. Quote match overall is
-64/74 (86.49%).
+**Citation audit.** 118 citations: 54 exact quote matches (45.76%), 58
+normalised (49.15%), 118 document matches (100%), 101 location matches
+(85.59%), 101 fully verified (85.59%). Statuses: 47 `verified_exact`, 54
+`verified_normalized`, 11 `loc_mismatch`, 6 `not_found`. Quote match overall is
+112/118 (94.92%).
 
-- The 3 location misses are all normalised quotes in the right document but
-  the wrong page: keyframe 14 cited p.18 but found on p.16; keyframe 6 cited
-  p.23 but found on p.24; keyframe 17 cited p.159 but found on p.158.
-- The 10 not-found citations resolve to 7 distinct passages, several cited
-  twice: the 15:27:11.4 CVR thump quote, "The birds struck the aircraft at an
-  altitude of about 2700 feet.", "From cabin standpoint it was not a ditching,
-  because there was no time to prepare for it.", and four other transcript
-  quotes.
-- Verification by section: landmarks 6/6, entities 3/3, timeline events 26/29,
-  narrative tracks 2/4, contradictions 4/8, forensic keyframes 20/24.
+- All 11 location misses are the right document and quote on an adjacent page:
+  six 046_Survival_Factors_6A citations said p.157 but were found on p.158
+  (door 1L opened, slide/raft inflation, cabin intact, touchdown), two
+  075_Structures_7A towing citations said p.3 but were found on p.4, two 108
+  animation quotes were one page off, and the 046 seat-configuration quote
+  cited p.4 was found on p.3.
+- The 6 not-found citations resolve to 5 distinct passages, two cited twice:
+  the 15:27:11.4 EWR ASR-9 primary-return quote, the "we may end up in the
+  Hudson" CVR line, and two aft-pressure-bulkhead statements from the public
+  hearing transcripts.
+- Verification by section: landmarks 8/9, entities 5/6, timeline events 34/39,
+  narrative tracks 11/12, contradictions 13/17, forensic keyframes 30/35.
 
 **Position coherence.** The map is a local planar approximation anchored on the
-runway threshold, and the telemetry waypoints are schematic: the first leg
-covers 2,121 m in 56 s (37.9 m/s) while the recorded speed is 77-85 m/s. At the
-scale of the whole event it is consistent: the bird-strike-to-touchdown span is
-8.61 mi against the report's "about 8.5 miles" (1.27% long), and the event
-chain is monotonic from takeoff 15:25:04 to touchdown 15:30:43 (339 s = 5 min
-39 s).
+runway threshold, and the telemetry waypoints are schematic: the first FDR leg
+covers 3,044 m in 60 s (50.7 m/s average) while the recorded speed is 100 m/s.
+At the scale of the whole event it is consistent: the bird-strike-to-touchdown
+span is 8.07 mi against the report's "about 8.5 miles" (5.04% short), and the
+event times run from takeoff clearance 15:24:54 through touchdown 15:30:43
+(349 s = 5 min 49 s).
 
 ### 2.7 Snap judgment
 
-`citations_grounded` 0.999929, `competing_accounts_separated` 0.999927,
-`reconstruction_quality` 2.4043. Quality distribution: Incomplete 0.0018,
-Basic 0.0149, Solid 0.5604, Courtroom-grade 0.4228; confidence 0.5586. This is
-the highest quality score and the lowest confidence of the three, matching the
-highest deterministic citation rate (82.43%).
+`citations_grounded` 0.999872, `competing_accounts_separated` 0.999781,
+`spatial_temporal_rigor` 2.1434, `reconstruction_quality` 2.3461. Quality
+distribution: Incomplete 0.0020, Basic 0.0138, Solid 0.6201, Courtroom-grade
+0.3640; confidence 0.6181. This is the highest quality score, the highest
+spatial-temporal score and the highest quality confidence of the three,
+matching the highest deterministic citation rate (85.59%).
 
 ---
 
@@ -349,66 +359,69 @@ the first blackout.
 
 ### 3.7 Snap judgment
 
-`citations_grounded` 0.999852, `competing_accounts_separated` 0.999904,
-`reconstruction_quality` 2.0139. Quality distribution: Incomplete 0.0031,
-Basic 0.0509, Solid 0.8749, Courtroom-grade 0.0711; confidence 0.8718. This is
-the lowest quality score and the highest confidence of the three.
+`citations_grounded` 0.005825, `competing_accounts_separated` 0.999640,
+`spatial_temporal_rigor` 0.9616, `reconstruction_quality` 1.6025. Quality
+distribution: Incomplete 0.0568, Basic 0.2930, Solid 0.6410, Courtroom-grade
+0.0091; confidence 0.5842. This is the lowest spatial-temporal score, the
+middle quality score and the middle quality confidence of the three.
 
 ---
 
 ## 4. Cross-case findings
 
 1. **All three cases are now million-token single-pass records.** Manifest
-   content tokens are 3,051,146 (Titanic), 1,007,983 (Flight 1549) and
-   1,382,981 (Key Bridge): Titanic is 3.03x Flight 1549 and 2.21x Key Bridge.
+   content tokens are 3,051,146 (Titanic), 2,460,635 (Flight 1549) and
+   1,382,981 (Key Bridge): Titanic is 1.24x Flight 1549 and 2.21x Key Bridge.
    The two NTSB dockets are no longer small controls; they exercise the same
    full-docket ingestion path as the Titanic flagship.
 
 2. **Strict citation accuracy is governed by location granularity.** It is
-   82.43% on Flight 1549 PDF pages, 66.67% on Key Bridge (PDF pages plus one
+   85.59% on Flight 1549 PDF pages, 66.67% on Key Bridge (PDF pages plus one
    VDR text file) and 31.03% on Titanic line ranges inside 353 long HTML
    documents. Document matches are 100%, 100% and 96.55% respectively, and
-   quote matches are 86.49%, 66.67% and 80.46%. Titanic's 43 `loc_mismatch`
+   quote matches are 94.92%, 66.67% and 80.46%. Titanic's 43 `loc_mismatch`
    citations are all right-document, right-quote, wrong-chunk; Key Bridge has
    zero `loc_mismatch` but 18 not-found quotes. Location and quote extraction
    are therefore separate failure modes, and the verifier reports them
    separately.
 
-3. **Snap's `noul` answers are saturated and do not rank the cases.**
-   `citations_grounded` spans 0.999626-0.999929 (spread 0.000303) and
-   `competing_accounts_separated` spans 0.999887-0.999927 (spread 0.000040),
-   while deterministic verification spans 51.4 percentage points (31.03 to
-   82.43). The `reconstruction_quality` score spans 2.0139-2.4043 (spread
-   0.3903), with "Solid" the mode in all three (0.6505, 0.5604, 0.8749).
-   Quality confidence is lowest for Flight 1549 (0.5586), middle for Titanic
-   (0.6476) and highest for Key Bridge (0.8718) - the inverse of the quality
-   ranking.
+3. **Snap separates what it can and thresholds the rest.**
+   `citations_grounded` is 0.999872 for Flight 1549 but 0.000407 for Titanic
+   and 0.005825 for Key Bridge - the question's own criterion is a >=0.70
+   deterministic verification rate, which only Flight 1549 clears (85.59% vs
+   31.03% and 66.67%). `competing_accounts_separated` stays high everywhere
+   (0.993505-0.999781), and `spatial_temporal_rigor` spans 0.9616-2.1434 while
+   `reconstruction_quality` spans 1.4169-2.3461. "Solid" is the mode in all
+   three quality distributions (0.4719, 0.6201, 0.6410). Quality confidence is
+   lowest for Titanic (0.3722), middle for Key Bridge (0.5842) and highest for
+   Flight 1549 (0.6181).
 
 4. **Contradictions are cross-account in every case.** Titanic has 6 across 7
    tracks (breakup, Californian signals, speed in ice, No. 1 boat numbers,
-   Mesaba warning delivery, survivors). Flight 1549 has 3 across 4 (ditching
-   terminology, strike altitude, handling assessment). Key Bridge has 2
-   across 3 (power restoration time, anchor release timing; 93 s and 117.2 s
-   discrepancies). Each one pairs a witness, telemetry or official account
-   against a different account rather than merging them.
+   Mesaba warning delivery, survivors). Flight 1549 has 6 across 5 (strike
+   altitude, hull state, APU start, ditching terminology, master-switch
+   timing, aft-bulkhead cause). Key Bridge has 2 across 3 (power restoration
+   time, anchor release timing; 93 s and 117.2 s discrepancies). Each one
+   pairs a witness, telemetry or official account against a different account
+   rather than merging them.
 
 5. **Coordinate checks agree with quoted ground truth where they can be
    checked.** Key Bridge entity dimensions are exact (299.92 m, 48.2 m,
    2,770.90 m, 18.70 m). Flight 1549's bird-strike-to-touchdown span is
-   13,853 m (8.61 mi) against "about 8.5 miles" (13,679 m), 174 m or 1.27%
-   long. Titanic's Californian landmark sits 31.39 km (19.50 mi) from the
+   12,989 m (8.07 mi) against "about 8.5 miles" (13,679 m), 690 m or 5.04%
+   short. Titanic's Californian landmark sits 31.39 km (19.50 mi) from the
    collision point, inside the 19.5-20 mi witness account and far from the
    7-8 mi account the contradiction records.
 
 6. **Forensic replay is present in all three graphs but exercises different
    states.** Titanic: 18 keyframes, 9 compartments, pitch -1° to -80°, lights
    out at 02:05, `splitting`/`broken` against a competing `intact` account at
-   02:15-02:18. Flight 1549: 18 keyframes, 5 compartments, ingestion at 838 m,
-   peak 933 m, +9.5° ditching flare, aft/tail flooding and evacuation. Key
-   Bridge: 16 keyframes, 5 compartments, two blackouts, Pier 17 impact at
-   01:29:09 and `bridge_span_collapsed: true` from 01:29:15. Titanic carries
-   the competing `alt_track_hull_state` at 02:15-02:18, Flight 1549 at
-   touchdown, and Key Bridge none.
+   02:15-02:18. Flight 1549: 20 keyframes, 5 compartments, ingestion at 838 m,
+   peak 933 m, +9.5° ditching flare, aft/tail flooding, ferry rescue and
+   evacuation. Key Bridge: 16 keyframes, 5 compartments, two blackouts, Pier
+   17 impact at 01:29:09 and `bridge_span_collapsed: true` from 01:29:15.
+   Titanic carries the competing `alt_track_hull_state` at 02:15-02:18,
+   Flight 1549 at touchdown and post-ditching, and Key Bridge none.
 
 7. **Sightlines remain Titanic-heavy.** Titanic carries 5 sightlines, Flight
    1549 carries 1 and Key Bridge 0. The capability that motivates single-pass
@@ -426,7 +439,8 @@ the lowest quality score and the highest confidence of the three.
    cited location overlaps where it was found. A `verified_exact` citation
    does not prove the model's interpretation is right, and a `not_found` may
    be a PDF text-extraction artefact rather than a fabricated quote. The only
-   semantic check is Snap, whose `noul` answers are saturated (finding 3).
+   semantic check is Snap, whose `noul` answers are threshold-based rather
+   than a continuous ranking (finding 3).
 
 ---
 
@@ -437,12 +451,12 @@ the lowest quality score and the highest confidence of the three.
 | `examples/titanic.scene.json` | 3 entities, 19 events, 7 tracks, 6 contradictions, 87 citations, 18 keyframes, `source_tokens` 3,089,852 |
 | `examples/titanic.verify.json` | 87 citations, 27 verified, rate 0.3103 |
 | `examples/titanic.snap.json` | Snap 1.3 answers and local metrics/verification summary |
-| `examples/flight1549.scene.json` | 4 entities, 17 events, 4 tracks, 3 contradictions, 74 citations, 18 keyframes, `source_tokens` 1,087,203 |
-| `examples/flight1549.verify.json` | 74 citations, 61 verified, rate 0.8243 |
+| `examples/flight1549.scene.json` | 3 entities, 20 events, 5 tracks, 6 contradictions, 118 citations, 20 keyframes, `source_tokens` 2,577,644 |
+| `examples/flight1549.verify.json` | 118 citations, 101 verified, rate 0.8559 |
 | `examples/flight1549.snap.json` | Snap 1.3 answers and local metrics/verification summary |
 | `examples/keybridge.scene.json` | 2 entities, 16 events, 3 tracks, 2 contradictions, 54 citations, 16 keyframes, `source_tokens` 1,505,530 |
 | `examples/keybridge.verify.json` | 54 citations, 36 verified, rate 0.6667 |
 | `examples/keybridge.snap.json` | Snap 1.3 answers and local metrics/verification summary |
 | `data/blinded/titanic_manifest.json` | 353 documents, 2,085 chunks, 12,734,768 chars, 3,051,146 tokens |
-| `data/blinded/flight1549_full_manifest.json` | 110 documents, 2,403 chunks, 3,897,831 chars, 1,007,983 tokens |
+| `data/blinded/flight1549_full_manifest.json` | 112 documents, 3,882 chunks, 7,685,354 chars, 2,460,635 tokens |
 | `data/blinded/keybridge_full_manifest.json` | 119 documents, 3,584 chunks, 4,666,116 chars, 1,382,981 tokens |

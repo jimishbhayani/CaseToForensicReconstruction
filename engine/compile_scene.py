@@ -195,6 +195,22 @@ def fit_map_bounds(payload: dict) -> dict:
     return payload
 
 
+def strip_stray_keys(payload: dict) -> dict:
+    """Drop known stray null/empty keys emitted on large single-pass prompts.
+
+    These fields are not part of the strict schema, so leaving them in would
+    fail ``SceneGraph`` validation with ``extra_forbidden`` even though the
+    surrounding object is otherwise valid.
+    """
+    case_meta = payload.get("case_meta")
+    if isinstance(case_meta, dict):
+        case_meta.pop("case_title", None)
+    for contradiction in payload.get("contradictions") or []:
+        if isinstance(contradiction, dict):
+            contradiction.pop("content_placeholder", None)
+    return payload
+
+
 def normalize_sightlines(payload: dict) -> dict:
     """Keep exactly one sightline target when a model emits both entity/landmark and x/y."""
     for event in payload.get("timeline_events") or []:
@@ -275,6 +291,15 @@ def normalize_forensic_replay(payload: dict) -> dict:
                     cleaned_flooded.append(cid)
             kf["flooded_compartments"] = cleaned_flooded
 
+    return payload
+
+
+def normalize_payload(payload: dict) -> dict:
+    """Apply every deterministic normalisation before strict schema validation."""
+    payload = strip_stray_keys(payload)
+    payload = normalize_sightlines(payload)
+    payload = normalize_forensic_replay(payload)
+    payload = fit_map_bounds(payload)
     return payload
 
 
@@ -633,13 +658,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: could not parse JSON: {exc} (raw reply saved to {raw_path})", file=sys.stderr)
             return 1
 
-    def _normalise_payload(raw_payload: dict) -> dict:
-        raw_payload = normalize_sightlines(raw_payload)
-        raw_payload = normalize_forensic_replay(raw_payload)
-        raw_payload = fit_map_bounds(raw_payload)
-        return raw_payload
-
-    payload = _normalise_payload(payload)
+    payload = normalize_payload(payload)
 
     from pydantic import ValidationError
 
@@ -695,7 +714,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             print("repair " + usage_line(repair_resp), file=sys.stderr)
             try:
-                payload = _normalise_payload(extract_json(response_text(repair_resp)))
+                payload = normalize_payload(extract_json(response_text(repair_resp)))
             except ValueError as repair_exc:
                 print(f"ERROR: repair reply was not valid JSON: {repair_exc}", file=sys.stderr)
                 break

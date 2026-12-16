@@ -20,9 +20,9 @@ The record is read by **SubQ Savant in a single pass** (0 RAG, 0 chunking) -
 no embedding index, no retrieval - and every citation is then audited by a
 deterministic verifier and judged by **SubQ Snap 1.3**. Three full-docket cases
 ship with the repo: **Titanic (3.05M content tokens from 353 inquiry
-documents)**, **Flight 1549 (1.01M tokens from 110 NTSB docket `DCA09MA026`
-PDFs)** and **Key Bridge (1.38M tokens from 119 NTSB docket `DCA24MM031`
-files)**.
+documents)**, **Flight 1549 (2.46M tokens from the NTSB docket `DCA09MA026`,
+including FDR telemetry and the House Aviation hearing)** and **Key Bridge
+(1.38M tokens from 119 NTSB docket `DCA24MM031` files)**.
 
 ---
 
@@ -62,7 +62,8 @@ reconstruction (the heart of the Contextmaxxing challenge) and pairs it with
    retrieved; 1 request does the work.** The Titanic flagship compile used
    3,116,525 input tokens and produced 42,899 completion tokens.
 2. **SubQ Snap** (`subq-snap-1.3`, `POST /v1/systemone`) judges the result with
-   a fixed question set: `citations_grounded`, `competing_accounts_separated`
+   a fixed question set: `citations_grounded`, `competing_accounts_separated`,
+   `spatial_temporal_rigor` (Inconsistent -> Schematic -> Coherent -> Rigorous)
    and `reconstruction_quality` (Incomplete -> Basic -> Solid -> Courtroom-grade).
 3. **`engine/verify_citations.py`** audits every quote deterministically - no
    model involved. It checks exact and normalised quote occurrence, document
@@ -76,16 +77,17 @@ attorney. None can replace the others.
 
 | Case | Blinded corpus | Docs / chunks | SceneGraph | Citation verification | Snap quality |
 | --- | ---: | ---: | --- | ---: | ---: |
-| **Titanic** (flagship) | **3,051,146 content tokens** (3,089,852 anchored) | 353 / 2,085 | 3 entities · 19 events · 7 tracks · 6 contradictions · 87 citations · 18 keyframes | 27/87 (31.0%) | 2.273 / 3 |
-| Flight 1549 | 1,007,983 content tokens (1,087,203 anchored) | 110 / 2,403 | 4 entities · 17 events · 4 tracks · 3 contradictions · 74 citations · 18 keyframes | 61/74 (82.4%) | 2.404 / 3 |
-| Key Bridge | 1,382,981 content tokens (1,505,530 anchored) | 119 / 3,584 | 2 entities · 16 events · 3 tracks · 2 contradictions · 54 citations · 16 keyframes | 36/54 (66.7%) | 2.014 / 3 |
+| **Titanic** (flagship) | **3,051,146 content tokens** (3,089,852 anchored) | 353 / 2,085 | 3 entities · 19 events · 7 tracks · 6 contradictions · 87 citations · 18 keyframes | 27/87 (31.0%) | 1.417 / 3 |
+| Flight 1549 | 2,460,635 content tokens (2,577,644 anchored) | 112 / 3,882 | 3 entities · 20 events · 5 tracks · 6 contradictions · 118 citations · 20 keyframes | 101/118 (85.6%) | 2.346 / 3 |
+| Key Bridge | 1,382,981 content tokens (1,505,530 anchored) | 119 / 3,584 | 2 entities · 16 events · 3 tracks · 2 contradictions · 54 citations · 16 keyframes | 36/54 (66.7%) | 1.602 / 3 |
 
-Across all three cases Snap 1.3's `citations_grounded` is 0.9996-0.9999 and
-`competing_accounts_separated` is 0.9999; the benchmark scorecard carries the
-exact per-case values.
+Across all three cases Snap 1.3's `citations_grounded` ranges 0.0004-0.9999
+(thresholded on the deterministic verification rate), `competing_accounts_separated`
+is 0.9935-0.9998, and `spatial_temporal_rigor` is 0.962-2.143; the benchmark
+scorecard carries the exact per-case values.
 
 **Titanic is the flagship: 3.05M content tokens across 353 documents in one
-pass** - 3.03x Flight 1549's corpus and 2.21x Key Bridge's - producing 7
+pass** - 1.24x Flight 1549's corpus and 2.21x Key Bridge's - producing 7
 competing tracks and 6 contradictions from a 60 km x 80 km reconstruction
 frame. Its forensic replay runs a 269.1 m hull through 9 watertight
 compartments, from -1° to -80° bow-down pitch, with lights out at 02:05 and the
@@ -101,7 +103,7 @@ full ground-truth comparison is in
 We publish the misses as well as the matches: Titanic's 27/87 (31.0%) strict
 citation rate is the honest cost of citing exact line ranges across 353
 multi-thousand-line inquiry pages - 70/87 (80.5%) of quotes and 84/87 (96.6%)
-of documents still match. The NTSB docket cases reach 82.4% (Flight 1549) and
+of documents still match. The NTSB docket cases reach 85.6% (Flight 1549) and
 66.7% (Key Bridge) strict verification against PDF page locations.
 
 ---
