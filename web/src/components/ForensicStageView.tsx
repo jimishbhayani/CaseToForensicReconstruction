@@ -1007,6 +1007,15 @@ function BridgeTopDown({
         </text>
       </g>
 
+      {!lightsOn && (
+        <g transform={`translate(${state.close_x_m} ${-state.close_y_m - B * 0.9})`}>
+          <rect x={-u * 44} y={-u * 11} width={u * 88} height={u * 18} rx={u * 3} fill="#1b0e0c" stroke={C.red} strokeWidth={u * 0.9} opacity={0.92} />
+          <text textAnchor="middle" y={u * 2} fontSize={u * 9.5} fontWeight={700} fill={C.red} fontFamily={MONO}>
+            BLACKOUT
+          </text>
+        </g>
+      )}
+
       <g transform={`translate(${state.close_x_m} ${-state.close_y_m}) rotate(${state.heading_deg + 90})`}>
         <path d={hull} fill="url(#a-hullGradient)" stroke="#58717d" strokeWidth={u * 1.2} />
         <rect x={hx(0.12)} y={-B * 0.4} width={L * 0.8} height={B * 0.8} rx={B * 0.08} fill="#1c2931" stroke="#3c5460" strokeWidth={u * 0.7} />
@@ -1753,6 +1762,9 @@ function BridgeSideProfile({
   const collapsed = state.bridge_span_collapsed;
   const pulse = 0.5 + 0.5 * Math.sin(state.t * 2.2);
   const lightsOn = state.lights_on;
+  const anchorDropped = /anchor|ground|chain|allision|contact|collision/i.test(state.label) || collapsed;
+  const distToHazard = Math.hypot((state.hazard_x_m ?? 0) - state.close_x_m, (state.hazard_y_m ?? 0) - state.close_y_m);
+  const approachOffset = collapsed ? 0 : Math.min(L * 0.58, distToHazard * 0.55);
   const shipBowX = pierX - H * 0.02;
   const deckH = H * 0.42;
   const draft = H * 0.22;
@@ -1826,7 +1838,7 @@ function BridgeSideProfile({
         )}
       </g>
 
-      <g transform={`rotate(${-state.pitch_deg} ${shipBowX} 0)`}>
+      <g transform={`translate(${-approachOffset} 0) rotate(${-state.pitch_deg} ${shipBowX} 0)`}>
         <path
           d={[
             `M ${minX - L * 0.05} ${-deckH}`,
@@ -1840,13 +1852,30 @@ function BridgeSideProfile({
           stroke="#5c727e"
           strokeWidth={u * 1.2}
         />
-        <rect x={minX - L * 0.05} y={-deckH - H * 0.2} width={L * 0.4} height={H * 0.2} fill="#9fb0b9" fillOpacity={0.9} stroke="#d7e3e8" strokeOpacity={0.3} strokeWidth={u * 0.6} />
+        <rect x={minX - L * 0.05} y={-deckH - H * 0.2} width={L * 0.4} height={H * 0.2} fill="#9fb0b9" fillOpacity={lightsOn ? 0.9 : 0.45} stroke="#d7e3e8" strokeOpacity={0.3} strokeWidth={u * 0.6} />
         {Array.from({ length: 10 }, (_, index) => (
-          <rect key={index} x={minX + L * 0.02 + index * L * 0.035} y={-deckH - H * 0.16} width={L * 0.026} height={H * 0.11} fill={['#b05c3b', '#3f7f86', '#8f7a3d', '#5d6f8a'][index % 4]} opacity={0.8} />
+          <rect key={index} x={minX + L * 0.02 + index * L * 0.035} y={-deckH - H * 0.16} width={L * 0.026} height={H * 0.11} fill={['#b05c3b', '#3f7f86', '#8f7a3d', '#5d6f8a'][index % 4]} opacity={lightsOn ? 0.8 : 0.45} />
         ))}
         {Array.from({ length: 9 }, (_, index) => (
           <circle key={index} cx={minX + L * 0.08 + index * L * 0.045} cy={-deckH * 0.4} r={u * 1.6} fill={lightsOn ? '#ffd27a' : '#142029'} opacity={lightsOn ? 0.95 : 0.8} />
         ))}
+        {anchorDropped && (
+          <g stroke={C.amber} strokeWidth={u * 1.3} opacity={0.9}>
+            <line x1={shipBowX - L * 0.07} y1={-deckH * 0.2} x2={shipBowX - L * 0.1} y2={waterLine + H * 0.75} strokeDasharray={`${u * 3} ${u * 2}`} />
+            <circle cx={shipBowX - L * 0.1} cy={waterLine + H * 0.75} r={u * 2.4} fill={C.amber} />
+          </g>
+        )}
+        {!lightsOn && (
+          <g transform={`translate(${shipBowX - L * 0.28} ${-deckH - H * 0.44})`}>
+            <rect x={-u * 56} y={-u * 10} width={u * 112} height={u * 17} rx={u * 3} fill="#1b0e0c" stroke={C.red} strokeWidth={u} opacity={0.95} />
+            <text textAnchor="middle" y={u * 2.2} fontSize={u * 9.5} fontWeight={700} fill={C.red} fontFamily={MONO}>
+              BLACKOUT · NO POWER
+            </text>
+          </g>
+        )}
+        <text x={shipBowX - L * 0.28} y={draft * 0.65} textAnchor="middle" fontSize={u * 10} fill={C.textDim} fontFamily={MONO}>
+          {vesselLabel.toUpperCase()}
+        </text>
         {collapsed && <circle cx={shipBowX} cy={-H * 0.25} r={H * (0.32 + pulse * 0.1)} fill="url(#b-impactGlowSide)" opacity={0.9} />}
       </g>
 
@@ -1882,8 +1911,8 @@ function BridgeSideProfile({
         </svg>
       </g>
 
-      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 12} fill={C.textDim} fontFamily={MONO}>
-        BRIDGE ALLISION · {collapsed ? 'SPAN COLLAPSED' : 'SPAN STANDING'} · PITCH {state.pitch_deg.toFixed(1)}°
+      <text x={minX + u * 10} y={top + u * 14} fontSize={u * 12} fill={lightsOn ? C.textDim : C.red} fontFamily={MONO}>
+        {lightsOn ? 'POWER ON' : 'BLACKOUT · POWER OFF'} · {collapsed ? 'SPAN COLLAPSED' : `DIST ${distToHazard.toFixed(0)} m`}
       </text>
       <AttitudeIndicator x={minX + viewW - u * 40} y={top + u * 58} r={u * 27} pitch={state.pitch_deg} roll={state.roll_deg} />
     </svg>
