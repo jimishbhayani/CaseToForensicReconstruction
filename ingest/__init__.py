@@ -1,4 +1,4 @@
-"""Ingest pipeline for CaseToForensicReconstruction.
+"""Ingest pipeline for DocketReplay.
 
 Modules
 -------

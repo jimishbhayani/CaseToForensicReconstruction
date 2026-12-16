@@ -1,4 +1,4 @@
-"""Automated unit tests for the CaseToForensicReconstruction Python engine and ingest utilities.
+"""Automated unit tests for the DocketReplay Python engine and ingest utilities.
 
 Run with either:
     python3 -m unittest discover -s tests -v

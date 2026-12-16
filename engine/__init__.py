@@ -1,4 +1,4 @@
-"""Scene reconstruction engine for CaseToForensicReconstruction.
+"""Scene reconstruction engine for DocketReplay.
 
 Modules
 -------

@@ -45,7 +45,7 @@ CACHE_DIR = Path("data/raw/titanic")
 OUT_PATH = Path("data/blinded/titanic.txt")
 MANIFEST_PATH = Path("data/blinded/titanic_manifest.json")
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; CaseToForensicReconstruction/1.0; "
+    "Mozilla/5.0 (compatible; DocketReplay/1.0; "
     "+https://example.invalid/research) requests"
 )
 

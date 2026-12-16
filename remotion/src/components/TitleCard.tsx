@@ -78,7 +78,7 @@ export const TitleCard: React.FC<{
                 fontWeight: 700,
               }}
             >
-              SUBQ FORENSICS
+              DOCKETREPLAY
             </span>
             <span style={{ fontFamily: FONT_MONO, fontSize: 13, letterSpacing: 2, color: COLORS.textFaint }}>
               // FORENSIC EXHIBIT SYSTEM

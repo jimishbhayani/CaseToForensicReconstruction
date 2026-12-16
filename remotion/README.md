@@ -1,6 +1,6 @@
-# Case Exhibit · Remotion MP4 exporter
+# DocketReplay Exhibit · Remotion MP4 exporter
 
-Renders a `CaseToForensicReconstruction` `SceneGraph` (plus optional
+Renders a `DocketReplay` `SceneGraph` (plus optional
 `verify.json` citation report) into a 1920×1080 / 30 fps forensic exhibit video
 with Remotion.
 

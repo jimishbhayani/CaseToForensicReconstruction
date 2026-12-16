@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Render a CaseToForensicReconstruction scene graph to an MP4 exhibit.
+ * Render a DocketReplay scene graph to an MP4 exhibit.
  *
  * Usage:
  *   node scripts/render_case.mjs --scene <path> [--verify <path>] --out <mp4_path>

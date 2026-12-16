@@ -1,13 +1,13 @@
-# CaseToForensicReconstruction
+# DocketReplay
 
 **One evidentiary record in, one defensible reconstruction out.**
 
-- **Live Interactive Demo:** https://jimishbhayani.github.io/CaseToForensicReconstruction/
-  ([Flight 1549](https://jimishbhayani.github.io/CaseToForensicReconstruction/?case=flight1549) ·
-  [Titanic](https://jimishbhayani.github.io/CaseToForensicReconstruction/?case=titanic) ·
-  [Key Bridge](https://jimishbhayani.github.io/CaseToForensicReconstruction/?case=keybridge))
+- **Live Interactive Demo:** https://jimishbhayani.github.io/docket-replay/
+  ([Flight 1549](https://jimishbhayani.github.io/docket-replay/?case=flight1549) ·
+  [Titanic](https://jimishbhayani.github.io/docket-replay/?case=titanic) ·
+  [Key Bridge](https://jimishbhayani.github.io/docket-replay/?case=keybridge))
 
-CaseToForensicReconstruction turns a complete accident or inquiry record into a
+**DocketReplay** turns a complete accident or inquiry record into a
 courtroom-ready `SceneGraph`: the people, vessels and structures involved; where
 they were and when; what each witness could see; which accounts contradict each
 other and by how much; and a verbatim citation behind every factual claim. Each

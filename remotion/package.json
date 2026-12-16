@@ -1,9 +1,9 @@
 {
-  "name": "casetoforensic-remotion-exhibit",
+  "name": "docket-replay-remotion-exhibit",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Remotion MP4 exhibit exporter for CaseToForensicReconstruction scene graphs",
+  "description": "Remotion MP4 exhibit exporter for DocketReplay scene graphs",
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",

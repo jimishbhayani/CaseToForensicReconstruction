@@ -1,9 +1,9 @@
 {
-  "name": "forensic-scene-visualizer",
+  "name": "docket-replay-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Interactive web visualizer for CaseToForensicReconstruction scene graphs",
+  "description": "Interactive web visualizer for DocketReplay scene graphs",
   "scripts": {
     "sync:examples": "node scripts/sync-examples.mjs",
     "predev": "npm run sync:examples",

@@ -1,7 +1,7 @@
-# Forensic Scene Visualizer
+# DocketReplay Web Viewer
 
 Interactive web viewer for `SceneGraph` reconstructions produced by the
-CaseToForensicReconstruction engine.
+DocketReplay engine.
 
 ## Stack
 

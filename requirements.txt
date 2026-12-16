@@ -1,4 +1,4 @@
-# Core Python engine & ingestion dependencies for CaseToForensicReconstruction
+# Core Python engine & ingestion dependencies for DocketReplay
 pydantic>=2.0,<3.0
 requests>=2.31
 tiktoken>=0.7
