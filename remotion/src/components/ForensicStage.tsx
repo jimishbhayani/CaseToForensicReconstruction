@@ -1272,7 +1272,7 @@ function ShipSideProfile({
         const remaining = funnelStanding;
         const upright = index < Math.floor(remaining);
         const partial = index === Math.floor(remaining) ? remaining - Math.floor(remaining) : 0;
-        const tilt = upright ? 0 : partial > 0 ? partial * 82 : 82;
+        const tilt = upright ? 0 : partial > 0 ? (1 - partial) * 82 : 82;
         const opacity = tilt > 70 ? 0.42 : 1;
         return (
           <g key={index} transform={`rotate(${tilt} ${baseX} ${baseY})`} opacity={opacity}>
@@ -1399,7 +1399,7 @@ function ShipSideProfile({
         {splitting ? (
           <>
             <g>{renderHull('bowSection')}{renderFlooding('bowSection')}</g>
-            <g transform={`rotate(${-sternAngle} ${breakX} 0)`}>{renderHull('sternSection')}{renderFlooding('sternSection')}</g>
+            <g transform={`rotate(${sternAngle} ${breakX} 0)`}>{renderHull('sternSection')}{renderFlooding('sternSection')}</g>
             {/* fracture */}
             <g>
               <path

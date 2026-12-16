@@ -225,6 +225,14 @@ export function forensicStateAt(replay: ForensicReplay, t: number): ForensicStat
   }
   const flooded = ids.filter((id) => compartmentFill[id] > 0.02);
 
+  // Carry forward the last known funnels_standing across subsequent null keyframes.
+  let lastKnownFunnels: number | null = null;
+  for (let i = 0; i <= a.index; i++) {
+    if (points[i].funnels_standing != null) lastKnownFunnels = points[i].funnels_standing!;
+  }
+  const funnelsA = a.funnels_standing ?? lastKnownFunnels;
+  const funnelsB = b.funnels_standing ?? funnelsA;
+
   // Competing account: prefer whichever side of the pair actually carries it.
   const altSource = a.alt_track_hull_state != null || a.alt_track_label != null ? a : b;
 
@@ -257,7 +265,7 @@ export function forensicStateAt(replay: ForensicReplay, t: number): ForensicStat
     flood_level_frac: level,
 
     lights_on: a.lights_on ?? true,
-    funnels_standing: lerpNullable(a.funnels_standing, b.funnels_standing, f),
+    funnels_standing: lerpNullable(funnelsA, funnelsB, f),
     hull_state: a.hull_state ?? 'intact',
     break_frac: lerpNullable(a.break_frac, b.break_frac, f),
     stern_angle_deg: lerpNullable(a.stern_angle_deg, b.stern_angle_deg, f),

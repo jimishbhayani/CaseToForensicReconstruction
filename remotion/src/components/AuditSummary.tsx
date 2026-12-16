@@ -113,7 +113,7 @@ export const AuditSummary: React.FC<{
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <StatusDot color={COLORS.green} pulse={0.3} />
             <span style={{ fontFamily: FONT_MONO, fontSize: 16, letterSpacing: 4, fontWeight: 700, color: COLORS.text }}>
-              DOCKETREPLAY
+              DOCKET REPLAY
             </span>
             <span style={{ fontFamily: FONT_MONO, fontSize: 13, letterSpacing: 2, color: COLORS.textFaint }}>
               // AUDIT TRAIL

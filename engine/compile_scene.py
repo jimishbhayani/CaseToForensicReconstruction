@@ -390,7 +390,11 @@ Every keyframe must carry evidence with verbatim citations supporting its \
 numbers and state changes.
 12. forensic_replay coordinates are a separate close-up frame bounded by \
 close_bounds_m; they are not map_bounds coordinates and must not be mixed with \
-landmark, event or track positions.
+landmark, event or track positions. Keep keyframe displacement (close_x_m, \
+close_y_m) consistent with heading_deg (0 = +y north, 90 = +x east, 270 = -x \
+west), and for lateral/grazing contacts place hazard_x_m / hazard_y_m outside \
+the hull half-beam (beam_or_span_m / 2) on the struck side rather than overlapping \
+the structure centerline.
 13. Weight evidence by causal and forensic relevance rather than document length: \
 prioritize recorded physical telemetry (FDR/VDR/radar), damage and inspection \
 findings, and eyewitness observations near the critical causal sequence ahead \

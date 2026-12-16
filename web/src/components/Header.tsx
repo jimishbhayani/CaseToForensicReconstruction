@@ -41,7 +41,7 @@ export function Header({
           </svg>
         </div>
         <div className="brand-text">
-          <span className="brand-name">DOCKETREPLAY</span>
+          <span className="brand-name">DOCKET REPLAY</span>
           <span className="brand-sub">Forensic Reconstruction</span>
         </div>
       </div>
