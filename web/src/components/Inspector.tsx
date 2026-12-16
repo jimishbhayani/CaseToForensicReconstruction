@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { SceneGraph, VerifyReport } from '../types';
+import type { SceneGraph, SnapReport, VerifyReport } from '../types';
 import type { ForensicState } from '../lib/forensicInterp';
 import type { TimedEvent } from '../lib/timeline';
 import { citationEntries } from '../lib/verify';
@@ -15,12 +15,13 @@ interface InspectorProps {
   events: TimedEvent[];
   activeEventId: string | null;
   verify: VerifyReport | null;
+  snap: SnapReport | null;
   eventTimes: Map<string, number>;
   forensicState?: ForensicState | null;
   onSeek: (time: number, eventId?: string) => void;
 }
 
-export function Inspector({ scene, events, activeEventId, verify, eventTimes, forensicState, onSeek }: InspectorProps) {
+export function Inspector({ scene, events, activeEventId, verify, snap, eventTimes, forensicState, onSeek }: InspectorProps) {
   const hasForensic = Boolean(forensicState);
   const [tab, setTab] = useState<Tab>(hasForensic ? 'forensic' : 'timeline');
   const citationCount = citationEntries(scene).length;
@@ -94,7 +95,7 @@ export function Inspector({ scene, events, activeEventId, verify, eventTimes, fo
           />
         )}
         {tab === 'verification' && (
-          <VerificationTab scene={scene} report={verify} onSeek={onSeek} eventTimes={eventTimes} />
+          <VerificationTab scene={scene} report={verify} snap={snap} onSeek={onSeek} eventTimes={eventTimes} />
         )}
       </div>
     </aside>

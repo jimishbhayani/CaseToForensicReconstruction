@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Mirrors ../examples/*.scene.json and *.verify.json into public/examples/
- * and writes an index.json manifest so the app can auto-discover cases.
+ * Mirrors ../examples/*.scene.json, *.verify.json and *.snap.json into
+ * public/examples/ and writes an index.json manifest so the app can
+ * auto-discover cases.
  *
  * Runs automatically before `npm run dev` and `npm run build`.
  */
@@ -37,6 +38,7 @@ mkdirSync(outDir, { recursive: true });
 const allFiles = readdirSync(examplesDir).sort();
 const sceneFiles = allFiles.filter((name) => name.endsWith('.scene.json'));
 const verifyFiles = new Set(allFiles.filter((name) => name.endsWith('.verify.json')));
+const snapFiles = new Set(allFiles.filter((name) => name.endsWith('.snap.json')));
 
 const cases = [];
 const mirrored = new Set(['index.json']);
@@ -54,11 +56,16 @@ for (const sceneFile of sceneFiles) {
   const stem = sceneFile.slice(0, -'.scene.json'.length);
   const verifyFile = `${stem}.verify.json`;
   const hasVerify = verifyFiles.has(verifyFile);
+  const snapFile = `${stem}.snap.json`;
+  const hasSnap = snapFiles.has(snapFile);
 
   copyFileSync(scenePath, join(outDir, sceneFile));
   mirrored.add(sceneFile);
   if (hasVerify) {
     mirrored.add(verifyFile);
+  }
+  if (hasSnap) {
+    mirrored.add(snapFile);
   }
 
   const meta = scene.case_meta ?? {};
@@ -67,6 +74,7 @@ for (const sceneFile of sceneFiles) {
     title: meta.title ?? stem,
     scene: sceneFile,
     verify: hasVerify ? verifyFile : null,
+    snap: hasSnap ? snapFile : null,
     accident_date: meta.accident_date ?? null,
     location: meta.location ?? null,
     stats: scene.stats ?? {},
@@ -77,6 +85,11 @@ for (const sceneFile of sceneFiles) {
 for (const verifyFile of verifyFiles) {
   copyFileSync(join(examplesDir, verifyFile), join(outDir, verifyFile));
   mirrored.add(verifyFile);
+}
+
+for (const snapFile of snapFiles) {
+  copyFileSync(join(examplesDir, snapFile), join(outDir, snapFile));
+  mirrored.add(snapFile);
 }
 
 for (const name of readdirSync(outDir)) {

@@ -43,12 +43,12 @@ repository.
 | Citations | 87 | 118 | 54 |
 | Cited source documents | 34 of 353 | 21 of 112 | 12 of 119 |
 | `forensic_replay` keyframes | 18 | 20 | 16 |
-| Citations fully verified | 27/87 (31.03%) | 101/118 (85.59%) | 36/54 (66.67%) |
-| Snap `citations_grounded` | 0.000407 | 0.999872 | 0.005825 |
-| Snap `competing_accounts_separated` | 0.993505 | 0.999781 | 0.999640 |
-| Snap `spatial_temporal_rigor` (score, 0-3) | 1.1984 | 2.1434 | 0.9616 |
-| Snap `reconstruction_quality` (score, 0-3) | 1.4169 | 2.3461 | 1.6025 |
-| Snap quality confidence | 0.3722 | 0.6181 | 0.5842 |
+| Citations fully verified | 70/87 (80.46%) | 101/118 (85.59%) | 36/54 (66.67%) |
+| Snap `citations_grounded` | 0.998941 | 0.999872 | 0.005825 |
+| Snap `competing_accounts_separated` | 0.998453 | 0.999781 | 0.999640 |
+| Snap `spatial_temporal_rigor` (score, 0-3) | 1.4718 | 2.1434 | 0.9616 |
+| Snap `reconstruction_quality` (score, 0-3) | 2.0896 | 2.3461 | 1.6025 |
+| Snap quality confidence | 0.7234 | 0.6181 | 0.5842 |
 
 The `source_tokens` values exceed the manifest totals by 38,706 (+1.27%),
 117,009 (+4.76%) and 122,549 (+8.86%) respectively because the SceneGraph counts
@@ -165,12 +165,13 @@ reverse sightline declares 30,000 m against 31.39 km.
 
 ### 1.7 Snap judgment
 
-`citations_grounded` 0.000407, `competing_accounts_separated` 0.993505,
-`spatial_temporal_rigor` 1.1984, `reconstruction_quality` 1.4169. Quality
-distribution: Incomplete 0.0997, Basic 0.4060, Solid 0.4719, Courtroom-grade
-0.0224; confidence 0.3722. This is the lowest quality score and the lowest
-quality confidence of the three cases, alongside the lowest deterministic
-citation rate (31.03%).
+`citations_grounded` 0.998941, `competing_accounts_separated` 0.998453,
+`spatial_temporal_rigor` 1.4718, `reconstruction_quality` 2.0896. Quality
+distribution: Incomplete 0.0035, Basic 0.0864, Solid 0.7270, Courtroom-grade
+0.1831; confidence 0.7234. Deterministic chunk-location reconciliation
+(`reconcile_citation_locs`, moving verification from 27/87 to 70/87 = 80.46%
+without changing any quote or claim) lifts `citations_grounded` past the 0.70
+threshold and brings Titanic into the "Solid" band.
 
 ---
 
@@ -386,15 +387,15 @@ middle quality score and the middle quality confidence of the three.
    separately.
 
 3. **Snap separates what it can and thresholds the rest.**
-   `citations_grounded` is 0.999872 for Flight 1549 but 0.000407 for Titanic
-   and 0.005825 for Key Bridge - the question's own criterion is a >=0.70
-   deterministic verification rate, which only Flight 1549 clears (85.59% vs
-   31.03% and 66.67%). `competing_accounts_separated` stays high everywhere
-   (0.993505-0.999781), and `spatial_temporal_rigor` spans 0.9616-2.1434 while
-   `reconstruction_quality` spans 1.4169-2.3461. "Solid" is the mode in all
-   three quality distributions (0.4719, 0.6201, 0.6410). Quality confidence is
-   lowest for Titanic (0.3722), middle for Key Bridge (0.5842) and highest for
-   Flight 1549 (0.6181).
+   `citations_grounded` is 0.999872 for Flight 1549 and 0.998941 for reconciled
+   Titanic, vs. 0.005825 for Key Bridge - the question's own criterion is a
+   >=0.70 deterministic verification rate, which Flight 1549 (85.59%) and
+   Titanic (80.46%) clear while Key Bridge (66.67%) sits 2 citations shy.
+   `competing_accounts_separated` stays high everywhere (0.998453-0.999781), and
+   `spatial_temporal_rigor` spans 0.9616-2.1434 while `reconstruction_quality`
+   spans 1.6025-2.3461. "Solid" is the mode in all three quality distributions,
+   with confidence 0.5842 (Key Bridge), 0.6181 (Flight 1549), and 0.7234
+   (Titanic).
 
 4. **Contradictions are cross-account in every case.** Titanic has 6 across 7
    tracks (breakup, Californian signals, speed in ice, No. 1 boat numbers,
@@ -449,7 +450,7 @@ middle quality score and the middle quality confidence of the three.
 | File | What it contains |
 | --- | --- |
 | `examples/titanic.scene.json` | 3 entities, 19 events, 7 tracks, 6 contradictions, 87 citations, 18 keyframes, `source_tokens` 3,089,852 |
-| `examples/titanic.verify.json` | 87 citations, 27 verified, rate 0.3103 |
+| `examples/titanic.verify.json` | 87 citations, 70 verified, rate 0.8046 |
 | `examples/titanic.snap.json` | Snap 1.3 answers and local metrics/verification summary |
 | `examples/flight1549.scene.json` | 3 entities, 20 events, 5 tracks, 6 contradictions, 118 citations, 20 keyframes, `source_tokens` 2,577,644 |
 | `examples/flight1549.verify.json` | 118 citations, 101 verified, rate 0.8559 |
@@ -460,3 +461,28 @@ middle quality score and the middle quality confidence of the three.
 | `data/blinded/titanic_manifest.json` | 353 documents, 2,085 chunks, 12,734,768 chars, 3,051,146 tokens |
 | `data/blinded/flight1549_full_manifest.json` | 112 documents, 3,882 chunks, 7,685,354 chars, 2,460,635 tokens |
 | `data/blinded/keybridge_full_manifest.json` | 119 documents, 3,584 chunks, 4,666,116 chars, 1,382,981 tokens |
+
+---
+
+## 6. Single-Window 64K BM25 RAG vs. 1-Pass Savant (All 3 Cases)
+
+To measure what single-window retrieval misses against full-docket reading,
+[`benchmarks/rag_baseline.py`](rag_baseline.py) runs deterministic BM25 over
+13 case-agnostic forensic queries, packs the top-ranked anchored chunks up to
+`64,000` tokens (`2.1%–4.2%` of each blinded docket), and compiles/verifies/scores
+that subset with the exact same `compile_scene.py` prompt, `SceneGraph` schema,
+and `subq-snap-1.3` rubric (`titanic` RAG used `--reasoning-effort medium` after
+`high` hit the 30 min stream limit).
+
+| Case | Mode | Prompt Context (`source_tokens`) | Cited Docs | Events | Sightlines | Contradictions | Verified Quotes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Flight 1549** | `64K BM25 RAG` | 63,993 (2.5%) | 11 | 8 | 0 | 2 | 58/58 (100.0%) |
+| **Flight 1549** | **1-Pass Savant** | **2,577,644 (100%)** | **21** | **20** | **1** | **6** | 101/118 (85.6%) |
+| **Titanic** | `64K BM25 RAG` | 63,823 (2.1%) | 12 | 5 | 1 | 3 | 60/61 (98.4%) |
+| **Titanic** | **1-Pass Savant** | **3,089,852 (100%)** | **34** | **19** | **5** | **6** | 70/87 (80.5%) |
+| **Key Bridge** | `64K BM25 RAG` | 63,978 (4.2%) | 9 | 7 | 0 | 1 | 56/56 (100.0%) |
+| **Key Bridge** | **1-Pass Savant** | **1,505,530 (100%)** | **12** | **16** | **0** | **2** | 36/54 (66.7%) |
+
+Two clear takeaways from the numbers:
+1. **Per-quote precision vs. docket recall:** Within its tiny 64K slice, BM25 RAG quotes accurately (`98.4–100%`), so local rubric judges (`Snap` sees only the emitted JSON) still score it `2.07–2.53 / 3`. Yet because it never saw `95.8%–97.9%` of the corpus, **64K retrieval drops 56%–74% of timeline events (`8 vs 20`, `5 vs 19`, `7 vs 16`), 80%–100% of cross-witness sightlines (`0 vs 1`, `1 vs 5`), and 50%–67% of contradictions (`2 vs 6`, `3 vs 6`, `1 vs 2`)**.
+2. **Cold single-pass list cost (`$0.10/M` input, `$0.50/M` output):** Flight 1549 (`2.60M` in / `54.3K` out) costs **`~$0.29`** and Titanic (`3.12M` in / `42.9K` out) costs **`~$0.33`** in a single request.

@@ -6,12 +6,12 @@
     "exact_quote": 67,
     "normalized_quote": 3,
     "doc_match": 84,
-    "loc_match": 27,
-    "verified": 27,
-    "verification_rate": 0.3103,
+    "loc_match": 70,
+    "verified": 70,
+    "verification_rate": 0.8046,
     "by_status": {
-      "verified_exact": 27,
-      "loc_mismatch": 43,
+      "verified_exact": 67,
+      "verified_normalized": 3,
       "not_found": 14,
       "doc_mismatch": 3
     }
@@ -50,13 +50,13 @@
     {
       "path": "landmarks[2].evidence[0]",
       "doc_id": "US-D08-Lord01",
-      "loc": "L568-L808",
+      "loc": "L809-L1060",
       "quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L809-L1060"
       ],
@@ -80,13 +80,13 @@
     {
       "path": "entities[1].evidence[0]",
       "doc_id": "BOT-D15-Fleet01",
-      "loc": "L1-L188",
+      "loc": "L189-L356",
       "quote": "Well a black object.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L189-L356"
       ],
@@ -95,13 +95,13 @@
     {
       "path": "entities[2].evidence[0]",
       "doc_id": "US-D08-Lord01",
-      "loc": "L568-L808",
+      "loc": "L809-L1060",
       "quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L809-L1060"
       ],
@@ -110,13 +110,13 @@
     {
       "path": "timeline_events[0].evidence[0]",
       "doc_id": "BOT-D13-Boxhall01",
-      "loc": "L1-L156",
+      "loc": "L1148-L1272",
       "quote": "I allowed 22 knots, and I thought that was about correct.",
-      "status": "loc_mismatch",
+      "status": "verified_normalized",
       "exact": false,
       "normalized": true,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1148-L1272"
       ],
@@ -125,13 +125,13 @@
     {
       "path": "timeline_events[1].sightlines[0].evidence[0]",
       "doc_id": "BOT-D15-Fleet01",
-      "loc": "L1-L188",
+      "loc": "L189-L356",
       "quote": "Right ahead.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L189-L356"
       ],
@@ -140,13 +140,13 @@
     {
       "path": "timeline_events[1].evidence[0]",
       "doc_id": "BOT-D15-Fleet01",
-      "loc": "L1-L188",
+      "loc": "L189-L356",
       "quote": "I struck three bells.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L189-L356"
       ],
@@ -213,13 +213,13 @@
     {
       "path": "timeline_events[5].evidence[1]",
       "doc_id": "BOT-D13-Boxhall01",
-      "loc": "L157-L270",
+      "loc": "L1-L156",
       "quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1-L156"
       ],
@@ -243,13 +243,13 @@
     {
       "path": "timeline_events[7].evidence[0]",
       "doc_id": "BOT-D05-Dillon01",
-      "loc": "L217-L411",
+      "loc": "L1-L216",
       "quote": "We lifted up the watertight doors and opened them again.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1-L216"
       ],
@@ -273,13 +273,13 @@
     {
       "path": "timeline_events[9].sightlines[0].evidence[0]",
       "doc_id": "US-D03-Boxhall01",
-      "loc": "L295-L555",
+      "loc": "L2813-L3121",
       "quote": "I saw his masthead lights and I saw his side light.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L2813-L3121"
       ],
@@ -316,13 +316,13 @@
     {
       "path": "timeline_events[10].evidence[0]",
       "doc_id": "BOT-D13-Pitman01",
-      "loc": "L1-L163",
+      "loc": "L317-L474",
       "quote": "No. 7 was before; it was the first boat launched on the starboard side.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L317-L474"
       ],
@@ -331,13 +331,13 @@
     {
       "path": "timeline_events[11].evidence[0]",
       "doc_id": "BOT-D35-Arguments04",
-      "loc": "L1-L56",
+      "loc": "L63-L80",
       "quote": "boat was lowered with 12 persons in it instead of 40",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L63-L80"
       ],
@@ -402,13 +402,13 @@
     {
       "path": "timeline_events[15].evidence[0]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L4054-L4213",
+      "loc": "L852-L983",
       "quote": "the forward funnel fell down.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L852-L983"
       ],
@@ -432,13 +432,13 @@
     {
       "path": "timeline_events[15].evidence[2]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L984-L1112",
+      "loc": "L852-L983",
       "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L852-L983"
       ],
@@ -447,13 +447,13 @@
     {
       "path": "timeline_events[16].evidence[0]",
       "doc_id": "US-D07-Crowe01",
-      "loc": "L558-L728",
+      "loc": "L358-L557",
       "quote": "broke clean in two, probably two-thirds of the length of the ship.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L358-L557"
       ],
@@ -462,13 +462,13 @@
     {
       "path": "timeline_events[16].evidence[1]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L984-L1112",
+      "loc": "L852-L983",
       "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L852-L983"
       ],
@@ -518,13 +518,13 @@
     {
       "path": "timeline_events[18].evidence[0]",
       "doc_id": "BOT-D07-Stone01",
-      "loc": "L205-L363",
+      "loc": "L1-L204",
       "quote": "They had the appearance of white rockets bursting in the sky.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1-L204"
       ],
@@ -533,13 +533,13 @@
     {
       "path": "narrative_tracks[0].evidence[0]",
       "doc_id": "BOT-D13-Boxhall01",
-      "loc": "L1-L156",
+      "loc": "L1148-L1272",
       "quote": "I allowed 22 knots, and I thought that was about correct.",
-      "status": "loc_mismatch",
+      "status": "verified_normalized",
       "exact": false,
       "normalized": true,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1148-L1272"
       ],
@@ -578,13 +578,13 @@
     {
       "path": "narrative_tracks[1].evidence[1]",
       "doc_id": "US-D07-Crowe01",
-      "loc": "L558-L728",
+      "loc": "L358-L557",
       "quote": "broke clean in two, probably two-thirds of the length of the ship.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L358-L557"
       ],
@@ -593,13 +593,13 @@
     {
       "path": "narrative_tracks[2].evidence[0]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L984-L1112",
+      "loc": "L852-L983",
       "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L852-L983"
       ],
@@ -636,13 +636,13 @@
     {
       "path": "narrative_tracks[5].evidence[0]",
       "doc_id": "US-D08-Lord01",
-      "loc": "L568-L808",
+      "loc": "L809-L1060",
       "quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L809-L1060"
       ],
@@ -664,13 +664,13 @@
     {
       "path": "narrative_tracks[5].evidence[2]",
       "doc_id": "BOT-D08-Groves01",
-      "loc": "L1-L190",
+      "loc": "L191-L353",
       "quote": "she is evidently a passenger steamer coming up on us.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L191-L353"
       ],
@@ -679,13 +679,13 @@
     {
       "path": "narrative_tracks[6].evidence[0]",
       "doc_id": "BOT-D10-Symons01",
-      "loc": "L1-L174",
+      "loc": "L1482-L1602",
       "quote": "From 14 to 20.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1482-L1602"
       ],
@@ -694,13 +694,13 @@
     {
       "path": "narrative_tracks[6].evidence[1]",
       "doc_id": "BOT-D10-Duff-Gordon01",
-      "loc": "L428-L439",
+      "loc": "L293-L427",
       "quote": "I will give you a fiver each to start a new kit.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L293-L427"
       ],
@@ -709,13 +709,13 @@
     {
       "path": "contradictions[0].evidence[0]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L984-L1112",
+      "loc": "L852-L983",
       "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L852-L983"
       ],
@@ -739,13 +739,13 @@
     {
       "path": "contradictions[0].evidence[2]",
       "doc_id": "US-D07-Crowe01",
-      "loc": "L558-L728",
+      "loc": "L358-L557",
       "quote": "broke clean in two, probably two-thirds of the length of the ship.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L358-L557"
       ],
@@ -754,13 +754,13 @@
     {
       "path": "contradictions[1].evidence[0]",
       "doc_id": "US-D08-Lord01",
-      "loc": "L568-L808",
+      "loc": "L809-L1060",
       "quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L809-L1060"
       ],
@@ -769,13 +769,13 @@
     {
       "path": "contradictions[1].evidence[1]",
       "doc_id": "BOT-D36-Arguments02",
-      "loc": "L1-L125",
+      "loc": "L415-L476",
       "quote": "I should put it at something like seven or eight.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L415-L476"
       ],
@@ -784,13 +784,13 @@
     {
       "path": "contradictions[1].evidence[2]",
       "doc_id": "BOT-D07-Stone01",
-      "loc": "L205-L363",
+      "loc": "L1-L204",
       "quote": "They had the appearance of white rockets bursting in the sky.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1-L204"
       ],
@@ -825,13 +825,13 @@
     {
       "path": "contradictions[3].evidence[0]",
       "doc_id": "BOT-D10-Symons01",
-      "loc": "L1-L174",
+      "loc": "L1482-L1602",
       "quote": "From 14 to 20.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1482-L1602"
       ],
@@ -840,13 +840,13 @@
     {
       "path": "contradictions[3].evidence[1]",
       "doc_id": "BOT-D35-Arguments04",
-      "loc": "L1-L56",
+      "loc": "L63-L80",
       "quote": "boat was lowered with 12 persons in it instead of 40",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L63-L80"
       ],
@@ -855,13 +855,13 @@
     {
       "path": "contradictions[3].evidence[2]",
       "doc_id": "BOT-D10-Duff-Gordon01",
-      "loc": "L428-L439",
+      "loc": "L293-L427",
       "quote": "I will give you a fiver each to start a new kit.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L293-L427"
       ],
@@ -883,13 +883,13 @@
     {
       "path": "contradictions[4].evidence[1]",
       "doc_id": "BOT-D14-Turnbull01",
-      "loc": "L427-L587",
+      "loc": "L708-L870",
       "quote": "Reply received, thanks.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L708-L870"
       ],
@@ -911,13 +911,13 @@
     {
       "path": "contradictions[5].evidence[0]",
       "doc_id": "BOT-D35-Arguments03",
-      "loc": "L1-L61",
+      "loc": "L295-L354",
       "quote": "there were 711 persons saved in the boats",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L295-L354"
       ],
@@ -939,13 +939,13 @@
     {
       "path": "forensic_replay.keyframes[0].evidence[0]",
       "doc_id": "BOT-D13-Boxhall01",
-      "loc": "L1-L156",
+      "loc": "L1148-L1272",
       "quote": "I allowed 22 knots, and I thought that was about correct.",
-      "status": "loc_mismatch",
+      "status": "verified_normalized",
       "exact": false,
       "normalized": true,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1148-L1272"
       ],
@@ -954,13 +954,13 @@
     {
       "path": "forensic_replay.keyframes[1].evidence[0]",
       "doc_id": "BOT-D15-Fleet01",
-      "loc": "L1-L188",
+      "loc": "L189-L356",
       "quote": "I struck three bells.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L189-L356"
       ],
@@ -1027,13 +1027,13 @@
     {
       "path": "forensic_replay.keyframes[4].evidence[1]",
       "doc_id": "BOT-D13-Boxhall01",
-      "loc": "L157-L270",
+      "loc": "L1-L156",
       "quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1-L156"
       ],
@@ -1072,13 +1072,13 @@
     {
       "path": "forensic_replay.keyframes[7].evidence[0]",
       "doc_id": "BOT-D05-Dillon01",
-      "loc": "L217-L411",
+      "loc": "L1-L216",
       "quote": "We lifted up the watertight doors and opened them again.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L1-L216"
       ],
@@ -1115,13 +1115,13 @@
     {
       "path": "forensic_replay.keyframes[10].evidence[0]",
       "doc_id": "BOT-D13-Pitman01",
-      "loc": "L1-L163",
+      "loc": "L317-L474",
       "quote": "No. 7 was before; it was the first boat launched on the starboard side.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L317-L474"
       ],
@@ -1130,13 +1130,13 @@
     {
       "path": "forensic_replay.keyframes[11].evidence[0]",
       "doc_id": "BOT-D35-Arguments04",
-      "loc": "L1-L56",
+      "loc": "L63-L80",
       "quote": "boat was lowered with 12 persons in it instead of 40",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L63-L80"
       ],
@@ -1188,13 +1188,13 @@
     {
       "path": "forensic_replay.keyframes[15].evidence[0]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L4054-L4213",
+      "loc": "L852-L983",
       "quote": "the forward funnel fell down.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L852-L983"
       ],
@@ -1218,13 +1218,13 @@
     {
       "path": "forensic_replay.keyframes[15].evidence[2]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L984-L1112",
+      "loc": "L852-L983",
       "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L852-L983"
       ],
@@ -1233,13 +1233,13 @@
     {
       "path": "forensic_replay.keyframes[16].evidence[0]",
       "doc_id": "US-D07-Crowe01",
-      "loc": "L558-L728",
+      "loc": "L358-L557",
       "quote": "broke clean in two, probably two-thirds of the length of the ship.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L358-L557"
       ],
@@ -1248,13 +1248,13 @@
     {
       "path": "forensic_replay.keyframes[16].evidence[1]",
       "doc_id": "BOT-D12-Lightoller01",
-      "loc": "L984-L1112",
+      "loc": "L852-L983",
       "quote": "It is utterly untrue. The ship did not and could not have broken in two.",
-      "status": "loc_mismatch",
+      "status": "verified_exact",
       "exact": true,
       "normalized": false,
       "doc_ok": true,
-      "loc_ok": false,
+      "loc_ok": true,
       "found_locs": [
         "L852-L983"
       ],

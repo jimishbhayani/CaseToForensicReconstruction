@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { CaseIndex, CaseIndexEntry, SceneGraph, VerifyReport } from './types';
+import type { CaseIndex, CaseIndexEntry, SceneGraph, SnapReport, VerifyReport } from './types';
 import { Header } from './components/Header';
 import { MapCanvas } from './components/MapCanvas';
 import { ForensicStageView } from './components/ForensicStageView';
@@ -17,6 +17,16 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+/** Fetch a JSON sidecar, returning null when it is absent or unreadable. */
+async function fetchOptionalJson<T>(url: string): Promise<T | null> {
+  try {
+    const response = await fetch(url, { cache: 'no-cache' });
+    return response.ok ? ((await response.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
   const [cases, setCases] = useState<CaseIndexEntry[]>([]);
   const [examplesVersion, setExamplesVersion] = useState<string>('0');
@@ -24,6 +34,7 @@ export default function App() {
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
   const [scene, setScene] = useState<SceneGraph | null>(null);
   const [verify, setVerify] = useState<VerifyReport | null>(null);
+  const [snap, setSnap] = useState<SnapReport | null>(null);
   const [localName, setLocalName] = useState<string | null>(null);
   const [loadingScene, setLoadingScene] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -107,19 +118,15 @@ export default function App() {
       if (!sceneResponse.ok) throw new Error(`HTTP ${sceneResponse.status} loading ${entry.scene}`);
       const sceneData = normalizeScene(await sceneResponse.json());
 
-      let verifyData: VerifyReport | null = null;
-      if (entry.verify) {
-        try {
-          const verifyResponse = await fetch(`${base}examples/${entry.verify}${q}`, { cache: 'no-cache' });
-          if (verifyResponse.ok) verifyData = (await verifyResponse.json()) as VerifyReport;
-        } catch {
-          verifyData = null;
-        }
-      }
+      const [verifyData, snapData] = await Promise.all([
+        entry.verify ? fetchOptionalJson<VerifyReport>(`${base}examples/${entry.verify}${q}`) : Promise.resolve(null),
+        entry.snap ? fetchOptionalJson<SnapReport>(`${base}examples/${entry.snap}${q}`) : Promise.resolve(null),
+      ]);
 
       if (cancelled) return;
       setScene(sceneData);
       setVerify(verifyData);
+      setSnap(snapData);
       setLocalName(null);
       setVisibleTrackIds(new Set(sceneData.narrative_tracks.map((track) => track.id)));
       seek(0);
@@ -143,19 +150,16 @@ export default function App() {
         const text = await file.text();
         const data = normalizeScene(JSON.parse(text));
 
-        let verifyData: VerifyReport | null = null;
-        const match = cases.find((entry) => entry.case_id === data.case_meta.case_id && entry.verify);
-        if (match?.verify) {
-          try {
-            const response = await fetch(`${import.meta.env.BASE_URL}examples/${match.verify}`);
-            if (response.ok) verifyData = (await response.json()) as VerifyReport;
-          } catch {
-            verifyData = null;
-          }
-        }
+        const match = cases.find((entry) => entry.case_id === data.case_meta.case_id);
+        const base = import.meta.env.BASE_URL;
+        const [verifyData, snapData] = await Promise.all([
+          match?.verify ? fetchOptionalJson<VerifyReport>(`${base}examples/${match.verify}`) : Promise.resolve(null),
+          match?.snap ? fetchOptionalJson<SnapReport>(`${base}examples/${match.snap}`) : Promise.resolve(null),
+        ]);
 
         setScene(data);
         setVerify(verifyData);
+        setSnap(snapData);
         setSelectedCaseId(null);
         setLocalName(file.name);
         setVisibleTrackIds(new Set(data.narrative_tracks.map((track) => track.id)));
@@ -228,6 +232,7 @@ export default function App() {
         localName={localName}
         scene={scene}
         verify={verify}
+        snap={snap}
         onSelectCase={handleSelectCase}
         onLoadLocal={handleLocalFile}
       />
@@ -336,6 +341,7 @@ export default function App() {
             events={events}
             activeEventId={active?.event.id ?? null}
             verify={verify}
+            snap={snap}
             eventTimes={eventTimes}
             forensicState={forensicState}
             onSeek={handleSeek}

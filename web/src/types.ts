@@ -325,6 +325,37 @@ export interface VerifyReport {
 }
 
 /* ------------------------------------------------------------------ */
+/* snap.json (SubQ Snap 1.3 evaluation)                                 */
+/* ------------------------------------------------------------------ */
+
+export interface SnapNuolMetric {
+  type: string;
+  noul: number;
+}
+
+export interface SnapScoreMetric {
+  type: string;
+  score: number;
+  legend: Record<string, string>;
+  probabilities?: Record<string, number>;
+  confidence?: number;
+}
+
+export interface SnapScores {
+  citations_grounded: SnapNuolMetric;
+  competing_accounts_separated: SnapNuolMetric;
+  spatial_temporal_rigor: SnapScoreMetric;
+  reconstruction_quality: SnapScoreMetric;
+}
+
+export interface SnapReport {
+  case_id: string;
+  model: string;
+  snap_status: string;
+  snap: SnapScores;
+}
+
+/* ------------------------------------------------------------------ */
 /* examples/index.json manifest                                        */
 /* ------------------------------------------------------------------ */
 
@@ -333,6 +364,7 @@ export interface CaseIndexEntry {
   title: string;
   scene: string;
   verify: string | null;
+  snap?: string | null;
   accident_date: string | null;
   location: string | null;
   stats?: SceneStats;

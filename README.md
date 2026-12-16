@@ -3,9 +3,28 @@
 **One evidentiary record in, one defensible reconstruction out.**
 
 - **Live Interactive Demo:** https://jimishbhayani.github.io/docket-replay/
-  ([Flight 1549](https://jimishbhayani.github.io/docket-replay/?case=flight1549) ·
+  ([Flight 1549 (Hero)](https://jimishbhayani.github.io/docket-replay/?case=flight1549) ·
   [Titanic](https://jimishbhayani.github.io/docket-replay/?case=titanic) ·
   [Key Bridge](https://jimishbhayani.github.io/docket-replay/?case=keybridge))
+- **Contest Track:** SubQ Contextmaxxing Competition (`#BuiltWithSavant`) — **Best Document Intelligence**
+
+![DocketReplay — Flight 1549 Dual-Stage Forensic Cutaway](docs/assets/flight1549_still.png)
+
+<details>
+<summary>More exhibit stills: Titanic (3.05M tok) &amp; Key Bridge (1.38M tok)</summary>
+
+| Titanic (`3.05M` tokens · `80.5%` verified) | Key Bridge (`1.38M` tokens · `66.7%` verified) |
+| :---: | :---: |
+| ![Titanic Dual-Stage Cutaway](docs/assets/titanic_still.png) | ![Key Bridge Dual-Stage Cutaway](docs/assets/keybridge_still.png) |
+
+</details>
+
+```mermaid
+flowchart LR
+    A["Blinded Primary Docket<br/>(1.38M–3.05M content tokens)"] --> B["SubQ Savant 1-Pass<br/>(0 RAG · 0 chunking · ~$0.29–$0.33)"]
+    B --> C["Deterministic Verifier + SubQ Snap 1.3<br/>(Quote/Loc Audit + 4-Axis Rubric)"]
+    C --> D["Interactive Web Cutaway &amp; Radar Map<br/>+ 1080p Remotion Exhibits"]
+```
 
 **DocketReplay** turns a complete accident or inquiry record into a
 courtroom-ready `SceneGraph`: the people, vessels and structures involved; where
@@ -19,10 +38,15 @@ exhibit stage as a Dual-Stage Forensic Cutaway.
 The record is read by **SubQ Savant in a single pass** (0 RAG, 0 chunking) -
 no embedding index, no retrieval - and every citation is then audited by a
 deterministic verifier and judged by **SubQ Snap 1.3**. Three full-docket cases
-ship with the repo: **Titanic (3.05M content tokens from 353 inquiry
-documents)**, **Flight 1549 (2.46M tokens from the NTSB docket `DCA09MA026`,
-including FDR telemetry and the House Aviation hearing)** and **Key Bridge
-(1.38M tokens from 119 NTSB docket `DCA24MM031` files)**.
+ship with the repo: **Flight 1549 (hero case — 2.46M content tokens from
+112 NTSB docket `DCA09MA026` files, including 1 Hz FDR telemetry and the House
+Aviation hearing)**, **Titanic (3.05M tokens from 353 inquiry documents)**,
+and **Key Bridge (1.38M tokens from 119 NTSB docket `DCA24MM031` files)**.
+
+> **Strictly Blinded:** `ingest/` strips final and preliminary Board conclusion
+> reports, probable-cause rulings, and investigative updates at download time.
+> Savant never sees the published verdict—it reconstructs purely from raw
+> witness, telemetry, and factual exhibits.
 
 ---
 
@@ -77,34 +101,50 @@ attorney. None can replace the others.
 
 | Case | Blinded corpus | Docs / chunks | SceneGraph | Citation verification | Snap quality |
 | --- | ---: | ---: | --- | ---: | ---: |
-| **Titanic** (flagship) | **3,051,146 content tokens** (3,089,852 anchored) | 353 / 2,085 | 3 entities · 19 events · 7 tracks · 6 contradictions · 87 citations · 18 keyframes | 27/87 (31.0%) | 1.417 / 3 |
-| Flight 1549 | 2,460,635 content tokens (2,577,644 anchored) | 112 / 3,882 | 3 entities · 20 events · 5 tracks · 6 contradictions · 118 citations · 20 keyframes | 101/118 (85.6%) | 2.346 / 3 |
+| **Flight 1549** (hero) | **2,460,635 content tokens** (2,577,644 anchored) | 112 / 3,882 | 3 entities · 20 events · 5 tracks · 6 contradictions · 118 citations · 20 keyframes | **101/118 (85.6%)** | **2.346 / 3** |
+| Titanic | 3,051,146 content tokens (3,089,852 anchored) | 353 / 2,085 | 3 entities · 19 events · 7 tracks · 6 contradictions · 87 citations · 18 keyframes | 70/87 (80.5%) | 2.090 / 3 |
 | Key Bridge | 1,382,981 content tokens (1,505,530 anchored) | 119 / 3,584 | 2 entities · 16 events · 3 tracks · 2 contradictions · 54 citations · 16 keyframes | 36/54 (66.7%) | 1.602 / 3 |
 
-Across all three cases Snap 1.3's `citations_grounded` ranges 0.0004-0.9999
-(thresholded on the deterministic verification rate), `competing_accounts_separated`
-is 0.9935-0.9998, and `spatial_temporal_rigor` is 0.962-2.143; the benchmark
-scorecard carries the exact per-case values.
+Across all three cases Snap 1.3's `citations_grounded` is **0.9999** (Flight 1549),
+**0.9989** (Titanic), and **0.0058** (Key Bridge, 2 citations shy of the `0.70`
+threshold); `competing_accounts_separated` stays **0.9985–0.9998**, and
+`spatial_temporal_rigor` spans **0.962–2.143** (`benchmarks/GROUND_TRUTH_COMPARISON.md`).
 
-**Titanic is the flagship: 3.05M content tokens across 353 documents in one
-pass** - 1.24x Flight 1549's corpus and 2.21x Key Bridge's - producing 7
-competing tracks and 6 contradictions from a 60 km x 80 km reconstruction
-frame. Its forensic replay runs a 269.1 m hull through 9 watertight
-compartments, from -1° to -80° bow-down pitch, with lights out at 02:05 and the
-02:15-02:18 breakup disputed by a competing `alt_track_hull_state = "intact"`
-account. The other two replays are equally complete: Flight 1549's
-37.57 m Airbus A320 climbs from bird ingestion at 838 m to a 933 m peak and a
-+9.5° Hudson ditching flare with aft/tail flooding and evacuation; Key Bridge's
-300.0 m close-up profile of M/V Dali runs through the 01:24:59 and 01:27:04
-blackouts to the 01:29:09 Pier 17 impact and `bridge_span_collapsed: true`. The
-full ground-truth comparison is in
+**Flight 1549 is our hero case:** 112 primary files (factual group reports,
+1 Hz FDR multi-channel telemetry, and the Feb 24, 2009 House Aviation hearing)
+synthesized in one `~$0.29` Savant pass (`2.60M` prompt / `54.3K` completion
+tokens) into 20 events, 5 competing tracks, 6 contradictions, and a 37.57 m A320
+climb/glide/Hudson ditching cutaway (`85.6%` citations strictly verified,
+`94.9%` quote match). **Titanic** (`~$0.33` cold) scales to **3.05M content
+tokens across 353 inquiry files**, reconstructing 7 tracks and the 02:15–02:18
+breakup dispute (`80.5%` verified after deterministic chunk-location
+reconciliation); **Key Bridge** tracks M/V *Dali*'s two blackouts, anchor drop,
+and 01:29:09 Pier 17 impact. Full comparison in
 [`benchmarks/GROUND_TRUTH_COMPARISON.md`](benchmarks/GROUND_TRUTH_COMPARISON.md).
 
-We publish the misses as well as the matches: Titanic's 27/87 (31.0%) strict
-citation rate is the honest cost of citing exact line ranges across 353
-multi-thousand-line inquiry pages - 70/87 (80.5%) of quotes and 84/87 (96.6%)
-of documents still match. The NTSB docket cases reach 85.6% (Flight 1549) and
-66.7% (Key Bridge) strict verification against PDF page locations.
+We publish the misses alongside the matches: Key Bridge's 36/54 (66.7%) and
+Titanic's 70/87 (80.5%) are measured deterministically with zero pruning of
+unmatched citations.
+
+### Single-Window 64K BM25 RAG vs. 1-Pass Savant (All 3 Cases)
+
+[`benchmarks/rag_baseline.py`](benchmarks/rag_baseline.py) runs deterministic
+BM25 across 13 forensic queries, caps retrieved chunks at `64,000` tokens
+(`2.1%–4.2%` of each docket), and runs the exact same `compile_scene.py`
+pipeline:
+
+| Case | Mode | Context Read | Cited Docs | Events | Sightlines | Contradictions |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| **Flight 1549** | `64K BM25 RAG` | 63,993 (2.5%) | 11 | 8 | 0 | 2 |
+| **Flight 1549** | **1-Pass Savant** | **2,577,644 (100%)** | **21** | **20** | **1** | **6** |
+| **Titanic** | `64K BM25 RAG` | 63,823 (2.1%) | 12 | 5 | 1 | 3 |
+| **Titanic** | **1-Pass Savant** | **3,089,852 (100%)** | **34** | **19** | **5** | **6** |
+| **Key Bridge** | `64K BM25 RAG` | 63,978 (4.2%) | 9 | 7 | 0 | 1 |
+| **Key Bridge** | **1-Pass Savant** | **1,505,530 (100%)** | **12** | **16** | **0** | **2** |
+
+Within its 64K slice, BM25 RAG still cites accurately (`98.4%–100%`), yet drops
+**56%–74% of timeline events** and **50%–67% of cross-document contradictions**
+because the conflicting passages never entered the top-k window.
 
 ---
 

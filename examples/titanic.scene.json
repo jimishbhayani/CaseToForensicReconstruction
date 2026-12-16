@@ -6,7 +6,7 @@
     "source_corpus": "data/blinded/titanic.txt",
     "case_type": "marine",
     "accident_date": "1912-04-14",
-    "location": "North Atlantic Ocean, reported 41\u00b046' N, 50\u00b014' W",
+    "location": "North Atlantic Ocean, reported 41°46' N, 50°14' W",
     "jurisdiction": "British Wreck Commissioner's Inquiry and United States Senate Inquiry",
     "compiled_by": "SubQ Savant",
     "model": null,
@@ -59,13 +59,13 @@
     "min_y": -40000.0,
     "max_y": 40000.0,
     "units": "meters",
-    "origin_description": "Reported collision point 41\u00b046' N, 50\u00b014' W; x east, y north, meters.",
+    "origin_description": "Reported collision point 41°46' N, 50°14' W; x east, y north, meters.",
     "north_axis_deg": 0.0
   },
   "landmarks": [
     {
       "id": "collision_site",
-      "name": "Reported collision point 41\u00b046' N, 50\u00b014' W",
+      "name": "Reported collision point 41°46' N, 50°14' W",
       "kind": "other",
       "x": 0.0,
       "y": 0.0,
@@ -76,7 +76,7 @@
         {
           "doc_id": "BOT-D01-Order",
           "loc": "L1-L35",
-          "verbatim_quote": "latitude 41\u00b0 46' N., longitude 50\u00b0 14' W.",
+          "verbatim_quote": "latitude 41° 46' N., longitude 50° 14' W.",
           "source_kind": "official_report",
           "witness": null,
           "note": null
@@ -115,7 +115,7 @@
       "evidence": [
         {
           "doc_id": "US-D08-Lord01",
-          "loc": "L568-L808",
+          "loc": "L809-L1060",
           "verbatim_quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
           "source_kind": "witness_testimony",
           "witness": "Stanley Lord",
@@ -163,7 +163,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D15-Fleet01",
-          "loc": "L1-L188",
+          "loc": "L189-L356",
           "verbatim_quote": "Well a black object.",
           "source_kind": "witness_testimony",
           "witness": "Frederick Fleet",
@@ -186,7 +186,7 @@
       "evidence": [
         {
           "doc_id": "US-D08-Lord01",
-          "loc": "L568-L808",
+          "loc": "L809-L1060",
           "verbatim_quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
           "source_kind": "witness_testimony",
           "witness": "Stanley Lord",
@@ -214,7 +214,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D13-Boxhall01",
-          "loc": "L1-L156",
+          "loc": "L1148-L1272",
           "verbatim_quote": "I allowed 22 knots, and I thought that was about correct.",
           "source_kind": "witness_testimony",
           "witness": "Joseph G. Boxhall",
@@ -252,7 +252,7 @@
           "evidence": [
             {
               "doc_id": "BOT-D15-Fleet01",
-              "loc": "L1-L188",
+              "loc": "L189-L356",
               "verbatim_quote": "Right ahead.",
               "source_kind": "witness_testimony",
               "witness": "Frederick Fleet",
@@ -264,7 +264,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D15-Fleet01",
-          "loc": "L1-L188",
+          "loc": "L189-L356",
           "verbatim_quote": "I struck three bells.",
           "source_kind": "witness_testimony",
           "witness": "Frederick Fleet",
@@ -376,7 +376,7 @@
         },
         {
           "doc_id": "BOT-D13-Boxhall01",
-          "loc": "L157-L270",
+          "loc": "L1-L156",
           "verbatim_quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
           "source_kind": "witness_testimony",
           "witness": "Joseph G. Boxhall",
@@ -428,7 +428,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D05-Dillon01",
-          "loc": "L217-L411",
+          "loc": "L1-L216",
           "verbatim_quote": "We lifted up the watertight doors and opened them again.",
           "source_kind": "witness_testimony",
           "witness": "Thomas P. Dillon",
@@ -492,7 +492,7 @@
           "evidence": [
             {
               "doc_id": "US-D03-Boxhall01",
-              "loc": "L295-L555",
+              "loc": "L2813-L3121",
               "verbatim_quote": "I saw his masthead lights and I saw his side light.",
               "source_kind": "witness_testimony",
               "witness": "Joseph G. Boxhall",
@@ -554,7 +554,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D13-Pitman01",
-          "loc": "L1-L163",
+          "loc": "L317-L474",
           "verbatim_quote": "No. 7 was before; it was the first boat launched on the starboard side.",
           "source_kind": "witness_testimony",
           "witness": "Herbert J. Pitman",
@@ -580,7 +580,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D35-Arguments04",
-          "loc": "L1-L56",
+          "loc": "L63-L80",
           "verbatim_quote": "boat was lowered with 12 persons in it instead of 40",
           "source_kind": "official_report",
           "witness": "Counsel's submission",
@@ -708,7 +708,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D12-Lightoller01",
-          "loc": "L4054-L4213",
+          "loc": "L852-L983",
           "verbatim_quote": "the forward funnel fell down.",
           "source_kind": "witness_testimony",
           "witness": "Charles H. Lightoller",
@@ -724,7 +724,7 @@
         },
         {
           "doc_id": "BOT-D12-Lightoller01",
-          "loc": "L984-L1112",
+          "loc": "L852-L983",
           "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
           "source_kind": "witness_testimony",
           "witness": "Charles H. Lightoller",
@@ -750,7 +750,7 @@
       "evidence": [
         {
           "doc_id": "US-D07-Crowe01",
-          "loc": "L558-L728",
+          "loc": "L358-L557",
           "verbatim_quote": "broke clean in two, probably two-thirds of the length of the ship.",
           "source_kind": "witness_testimony",
           "witness": "George F. Crowe",
@@ -758,7 +758,7 @@
         },
         {
           "doc_id": "BOT-D12-Lightoller01",
-          "loc": "L984-L1112",
+          "loc": "L852-L983",
           "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
           "source_kind": "witness_testimony",
           "witness": "Charles H. Lightoller",
@@ -842,7 +842,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D07-Stone01",
-          "loc": "L205-L363",
+          "loc": "L1-L204",
           "verbatim_quote": "They had the appearance of white rockets bursting in the sky.",
           "source_kind": "witness_testimony",
           "witness": "Herbert Stone",
@@ -925,7 +925,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D13-Boxhall01",
-          "loc": "L1-L156",
+          "loc": "L1148-L1272",
           "verbatim_quote": "I allowed 22 knots, and I thought that was about correct.",
           "source_kind": "witness_testimony",
           "witness": "Joseph G. Boxhall",
@@ -992,7 +992,7 @@
         },
         {
           "doc_id": "US-D07-Crowe01",
-          "loc": "L558-L728",
+          "loc": "L358-L557",
           "verbatim_quote": "broke clean in two, probably two-thirds of the length of the ship.",
           "source_kind": "witness_testimony",
           "witness": "George F. Crowe",
@@ -1043,7 +1043,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D12-Lightoller01",
-          "loc": "L984-L1112",
+          "loc": "L852-L983",
           "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
           "source_kind": "witness_testimony",
           "witness": "Charles H. Lightoller",
@@ -1055,7 +1055,7 @@
       "id": "track.telemetry_wireless",
       "label": "Wireless log account of distress traffic",
       "account_type": "telemetry",
-      "source_name": "Marconi records and Mount Temple proc\u00e8s-verbal",
+      "source_name": "Marconi records and Mount Temple procès-verbal",
       "entity_id": "titanic",
       "confidence": 0.85,
       "waypoints": [
@@ -1236,7 +1236,7 @@
       "evidence": [
         {
           "doc_id": "US-D08-Lord01",
-          "loc": "L568-L808",
+          "loc": "L809-L1060",
           "verbatim_quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
           "source_kind": "witness_testimony",
           "witness": "Stanley Lord",
@@ -1252,7 +1252,7 @@
         },
         {
           "doc_id": "BOT-D08-Groves01",
-          "loc": "L1-L190",
+          "loc": "L191-L353",
           "verbatim_quote": "she is evidently a passenger steamer coming up on us.",
           "source_kind": "witness_testimony",
           "witness": "Charles V. Groves",
@@ -1283,7 +1283,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D10-Symons01",
-          "loc": "L1-L174",
+          "loc": "L1482-L1602",
           "verbatim_quote": "From 14 to 20.",
           "source_kind": "witness_testimony",
           "witness": "George Symons",
@@ -1291,7 +1291,7 @@
         },
         {
           "doc_id": "BOT-D10-Duff-Gordon01",
-          "loc": "L428-L439",
+          "loc": "L293-L427",
           "verbatim_quote": "I will give you a fiver each to start a new kit.",
           "source_kind": "witness_testimony",
           "witness": "Sir Cosmo Duff-Gordon",
@@ -1321,7 +1321,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D12-Lightoller01",
-          "loc": "L984-L1112",
+          "loc": "L852-L983",
           "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
           "source_kind": "witness_testimony",
           "witness": "Charles H. Lightoller",
@@ -1337,7 +1337,7 @@
         },
         {
           "doc_id": "US-D07-Crowe01",
-          "loc": "L558-L728",
+          "loc": "L358-L557",
           "verbatim_quote": "broke clean in two, probably two-thirds of the length of the ship.",
           "source_kind": "witness_testimony",
           "witness": "George F. Crowe",
@@ -1365,7 +1365,7 @@
       "evidence": [
         {
           "doc_id": "US-D08-Lord01",
-          "loc": "L568-L808",
+          "loc": "L809-L1060",
           "verbatim_quote": "Nineteen and one-half to twenty miles from the position given me by the Titanic.",
           "source_kind": "witness_testimony",
           "witness": "Stanley Lord",
@@ -1373,7 +1373,7 @@
         },
         {
           "doc_id": "BOT-D36-Arguments02",
-          "loc": "L1-L125",
+          "loc": "L415-L476",
           "verbatim_quote": "I should put it at something like seven or eight.",
           "source_kind": "official_report",
           "witness": "Attorney-General",
@@ -1381,7 +1381,7 @@
         },
         {
           "doc_id": "BOT-D07-Stone01",
-          "loc": "L205-L363",
+          "loc": "L1-L204",
           "verbatim_quote": "They had the appearance of white rockets bursting in the sky.",
           "source_kind": "witness_testimony",
           "witness": "Herbert Stone",
@@ -1443,7 +1443,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D10-Symons01",
-          "loc": "L1-L174",
+          "loc": "L1482-L1602",
           "verbatim_quote": "From 14 to 20.",
           "source_kind": "witness_testimony",
           "witness": "George Symons",
@@ -1451,7 +1451,7 @@
         },
         {
           "doc_id": "BOT-D35-Arguments04",
-          "loc": "L1-L56",
+          "loc": "L63-L80",
           "verbatim_quote": "boat was lowered with 12 persons in it instead of 40",
           "source_kind": "official_report",
           "witness": "Counsel's submission",
@@ -1459,7 +1459,7 @@
         },
         {
           "doc_id": "BOT-D10-Duff-Gordon01",
-          "loc": "L428-L439",
+          "loc": "L293-L427",
           "verbatim_quote": "I will give you a fiver each to start a new kit.",
           "source_kind": "witness_testimony",
           "witness": "Sir Cosmo Duff-Gordon",
@@ -1493,7 +1493,7 @@
         },
         {
           "doc_id": "BOT-D14-Turnbull01",
-          "loc": "L427-L587",
+          "loc": "L708-L870",
           "verbatim_quote": "Reply received, thanks.",
           "source_kind": "telemetry",
           "witness": "George E. Turnbull",
@@ -1527,7 +1527,7 @@
       "evidence": [
         {
           "doc_id": "BOT-D35-Arguments03",
-          "loc": "L1-L61",
+          "loc": "L295-L354",
           "verbatim_quote": "there were 711 persons saved in the boats",
           "source_kind": "official_report",
           "witness": "Attorney-General",
@@ -1551,6 +1551,7 @@
       "beam_or_span_m": 28.2,
       "height_m": 53.3,
       "funnel_or_engine_count": 4,
+      "hazard_label": null,
       "compartments": [
         {
           "id": "forepeak",
@@ -1632,6 +1633,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": -20.0,
         "hazard_y_m": 27.0,
+        "hazard_label": null,
         "breach_start_frac": null,
         "breach_end_frac": null,
         "flooded_compartments": [],
@@ -1649,7 +1651,7 @@
         "evidence": [
           {
             "doc_id": "BOT-D13-Boxhall01",
-            "loc": "L1-L156",
+            "loc": "L1148-L1272",
             "verbatim_quote": "I allowed 22 knots, and I thought that was about correct.",
             "source_kind": "witness_testimony",
             "witness": "Joseph G. Boxhall",
@@ -1670,6 +1672,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": -22.0,
         "hazard_y_m": 27.0,
+        "hazard_label": null,
         "breach_start_frac": null,
         "breach_end_frac": null,
         "flooded_compartments": [],
@@ -1687,7 +1690,7 @@
         "evidence": [
           {
             "doc_id": "BOT-D15-Fleet01",
-            "loc": "L1-L188",
+            "loc": "L189-L356",
             "verbatim_quote": "I struck three bells.",
             "source_kind": "witness_testimony",
             "witness": "Frederick Fleet",
@@ -1716,6 +1719,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": -25.0,
         "hazard_y_m": 26.0,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.38,
         "flooded_compartments": [
@@ -1760,6 +1764,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": -15.0,
         "hazard_y_m": 27.0,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.38,
         "flooded_compartments": [
@@ -1804,6 +1809,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": 15.0,
         "hazard_y_m": 42.0,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.38,
         "flooded_compartments": [
@@ -1835,7 +1841,7 @@
           },
           {
             "doc_id": "BOT-D13-Boxhall01",
-            "loc": "L157-L270",
+            "loc": "L1-L156",
             "verbatim_quote": "I saw Mr. Murdoch closing them then, pulling the lever.",
             "source_kind": "witness_testimony",
             "witness": "Joseph G. Boxhall",
@@ -1856,6 +1862,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": 30.0,
         "hazard_y_m": 62.0,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.38,
         "flooded_compartments": [
@@ -1900,6 +1907,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.38,
         "flooded_compartments": [
@@ -1944,6 +1952,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.55,
         "flooded_compartments": [
@@ -1968,7 +1977,7 @@
         "evidence": [
           {
             "doc_id": "BOT-D05-Dillon01",
-            "loc": "L217-L411",
+            "loc": "L1-L216",
             "verbatim_quote": "We lifted up the watertight doors and opened them again.",
             "source_kind": "witness_testimony",
             "witness": "Thomas P. Dillon",
@@ -1989,6 +1998,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.55,
         "flooded_compartments": [
@@ -2034,6 +2044,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.55,
         "flooded_compartments": [
@@ -2079,6 +2090,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.55,
         "flooded_compartments": [
@@ -2103,7 +2115,7 @@
         "evidence": [
           {
             "doc_id": "BOT-D13-Pitman01",
-            "loc": "L1-L163",
+            "loc": "L317-L474",
             "verbatim_quote": "No. 7 was before; it was the first boat launched on the starboard side.",
             "source_kind": "witness_testimony",
             "witness": "Herbert J. Pitman",
@@ -2124,6 +2136,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.55,
         "flooded_compartments": [
@@ -2148,7 +2161,7 @@
         "evidence": [
           {
             "doc_id": "BOT-D35-Arguments04",
-            "loc": "L1-L56",
+            "loc": "L63-L80",
             "verbatim_quote": "boat was lowered with 12 persons in it instead of 40",
             "source_kind": "official_report",
             "witness": "Counsel's submission",
@@ -2169,6 +2182,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.74,
         "flooded_compartments": [
@@ -2215,6 +2229,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.74,
         "flooded_compartments": [
@@ -2261,6 +2276,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.88,
         "flooded_compartments": [
@@ -2308,6 +2324,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.88,
         "flooded_compartments": [
@@ -2334,7 +2351,7 @@
         "evidence": [
           {
             "doc_id": "BOT-D12-Lightoller01",
-            "loc": "L4054-L4213",
+            "loc": "L852-L983",
             "verbatim_quote": "the forward funnel fell down.",
             "source_kind": "witness_testimony",
             "witness": "Charles H. Lightoller",
@@ -2350,7 +2367,7 @@
           },
           {
             "doc_id": "BOT-D12-Lightoller01",
-            "loc": "L984-L1112",
+            "loc": "L852-L983",
             "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
             "source_kind": "witness_testimony",
             "witness": "Charles H. Lightoller",
@@ -2371,6 +2388,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.88,
         "flooded_compartments": [
@@ -2398,7 +2416,7 @@
         "evidence": [
           {
             "doc_id": "US-D07-Crowe01",
-            "loc": "L558-L728",
+            "loc": "L358-L557",
             "verbatim_quote": "broke clean in two, probably two-thirds of the length of the ship.",
             "source_kind": "witness_testimony",
             "witness": "George F. Crowe",
@@ -2406,7 +2424,7 @@
           },
           {
             "doc_id": "BOT-D12-Lightoller01",
-            "loc": "L984-L1112",
+            "loc": "L852-L983",
             "verbatim_quote": "It is utterly untrue. The ship did not and could not have broken in two.",
             "source_kind": "witness_testimony",
             "witness": "Charles H. Lightoller",
@@ -2427,6 +2445,7 @@
         "altitude_m": 0.0,
         "hazard_x_m": null,
         "hazard_y_m": null,
+        "hazard_label": null,
         "breach_start_frac": 0.02,
         "breach_end_frac": 0.88,
         "flooded_compartments": [

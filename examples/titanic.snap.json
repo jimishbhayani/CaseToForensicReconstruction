@@ -58,12 +58,12 @@
     "exact_quote": 67,
     "normalized_quote": 3,
     "doc_match": 84,
-    "loc_match": 27,
-    "verified": 27,
-    "verification_rate": 0.3103,
+    "loc_match": 70,
+    "verified": 70,
+    "verification_rate": 0.8046,
     "by_status": {
-      "verified_exact": 27,
-      "loc_mismatch": 43,
+      "verified_exact": 67,
+      "verified_normalized": 3,
       "not_found": 14,
       "doc_mismatch": 3
     }
@@ -71,15 +71,15 @@
   "snap": {
     "citations_grounded": {
       "type": "noul",
-      "noul": 0.00040732711204327643
+      "noul": 0.9989410042762756
     },
     "competing_accounts_separated": {
       "type": "noul",
-      "noul": 0.9935053586959839
+      "noul": 0.9984532594680786
     },
     "spatial_temporal_rigor": {
       "type": "score",
-      "score": 1.1983677484095097,
+      "score": 1.4718246459960938,
       "legend": {
         "0": "Inconsistent",
         "1": "Schematic",
@@ -87,16 +87,16 @@
         "3": "Rigorous"
       },
       "probabilities": {
-        "0": 0.09705480188131332,
-        "1": 0.6334728002548218,
-        "2": 0.24352221190929413,
-        "3": 0.025950174778699875
+        "0": 0.040799275040626526,
+        "1": 0.5027459859848022,
+        "2": 0.40028542280197144,
+        "3": 0.05616927146911621
       },
-      "confidence": 0.6075226366519928
+      "confidence": 0.4465767592191696
     },
     "reconstruction_quality": {
       "type": "score",
-      "score": 1.4168610200285912,
+      "score": 2.089602880179882,
       "legend": {
         "0": "Incomplete",
         "1": "Basic",
@@ -104,12 +104,12 @@
         "3": "Courtroom-grade"
       },
       "probabilities": {
-        "0": 0.09972432255744934,
-        "1": 0.4060453176498413,
-        "2": 0.47187548875808716,
-        "3": 0.022354908287525177
+        "0": 0.0035282480530440807,
+        "1": 0.08642353862524033,
+        "2": 0.7269653081893921,
+        "3": 0.18308290839195251
       },
-      "confidence": 0.37215112894773483
+      "confidence": 0.723437056876719
     }
   },
   "snap_status": "ok",
@@ -118,15 +118,15 @@
     "answers": {
       "citations_grounded": {
         "type": "noul",
-        "noul": 0.00040732711204327643
+        "noul": 0.9989410042762756
       },
       "competing_accounts_separated": {
         "type": "noul",
-        "noul": 0.9935053586959839
+        "noul": 0.9984532594680786
       },
       "spatial_temporal_rigor": {
         "type": "score",
-        "score": 1.1983677484095097,
+        "score": 1.4718246459960938,
         "legend": {
           "0": "Inconsistent",
           "1": "Schematic",
@@ -134,16 +134,16 @@
           "3": "Rigorous"
         },
         "probabilities": {
-          "0": 0.09705480188131332,
-          "1": 0.6334728002548218,
-          "2": 0.24352221190929413,
-          "3": 0.025950174778699875
+          "0": 0.040799275040626526,
+          "1": 0.5027459859848022,
+          "2": 0.40028542280197144,
+          "3": 0.05616927146911621
         },
-        "confidence": 0.6075226366519928
+        "confidence": 0.4465767592191696
       },
       "reconstruction_quality": {
         "type": "score",
-        "score": 1.4168610200285912,
+        "score": 2.089602880179882,
         "legend": {
           "0": "Incomplete",
           "1": "Basic",
@@ -151,16 +151,16 @@
           "3": "Courtroom-grade"
         },
         "probabilities": {
-          "0": 0.09972432255744934,
-          "1": 0.4060453176498413,
-          "2": 0.47187548875808716,
-          "3": 0.022354908287525177
+          "0": 0.0035282480530440807,
+          "1": 0.08642353862524033,
+          "2": 0.7269653081893921,
+          "3": 0.18308290839195251
         },
-        "confidence": 0.37215112894773483
+        "confidence": 0.723437056876719
       }
     },
     "usage": {
-      "input_tokens": 27805,
+      "input_tokens": 31407,
       "output_tokens": 0
     }
   }

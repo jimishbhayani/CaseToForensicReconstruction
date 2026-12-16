@@ -1,6 +1,7 @@
 import { useRef } from 'react';
-import type { CaseIndexEntry, SceneGraph, VerifyReport } from '../types';
+import type { CaseIndexEntry, SceneGraph, SnapReport, VerifyReport } from '../types';
 import { formatPercent, formatTokens } from '../lib/format';
+import { formatSnapScore, snapHeadlineScore, snapTone, snapTooltip } from '../lib/snap';
 import { quoteMatchRate, verificationRate, verificationTone } from '../lib/verify';
 
 interface HeaderProps {
@@ -9,6 +10,7 @@ interface HeaderProps {
   localName: string | null;
   scene: SceneGraph | null;
   verify: VerifyReport | null;
+  snap: SnapReport | null;
   onSelectCase: (caseId: string) => void;
   onLoadLocal: (file: File) => void;
 }
@@ -19,6 +21,7 @@ export function Header({
   localName,
   scene,
   verify,
+  snap,
   onSelectCase,
   onLoadLocal,
 }: HeaderProps) {
@@ -27,6 +30,8 @@ export function Header({
   const quoteRate = quoteMatchRate(verify);
   const tone = verificationTone(rate, quoteRate);
   const showSplit = rate != null && quoteRate != null && quoteRate - rate >= 0.15;
+  const snapScore = snapHeadlineScore(snap);
+  const snapToneClass = snapTone(snap);
   const verifyTooltip = verify
     ? `${verify.summary.exact_quote + verify.summary.normalized_quote}/${verify.summary.total} quotes matched verbatim in cited doc (${formatPercent(quoteRate)}); ${verify.summary.verified}/${verify.summary.total} matched exact chunk location (${formatPercent(rate)})`
     : 'Share of citations verified against the blinded corpus';
@@ -89,6 +94,20 @@ export function Header({
               ? `${formatPercent(quoteRate)} quotes (${formatPercent(rate)} loc)`
               : `${formatPercent(rate)} citations verified`}
         </span>
+        {snap && (
+          <span
+            className={`badge snap-pill badge-${snapToneClass}`}
+            title={snapTooltip(snap)}
+            tabIndex={0}
+            role="note"
+            aria-label={`SubQ Snap 1.3 audit. ${snapTooltip(snap).replace(/\n/g, '. ')}`}
+          >
+            <span className="snap-pill-mark" aria-hidden="true">
+              S
+            </span>
+            Snap 1.3: {snapScore == null ? 'N/A' : `${formatSnapScore(snapScore)}/3`}
+          </span>
+        )}
       </div>
 
       <div className="header-spacer" />

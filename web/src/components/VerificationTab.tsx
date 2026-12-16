@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import type { SceneGraph, VerifyReport, VerifyStatus } from '../types';
+import type { SceneGraph, SnapReport, VerifyReport, VerifyStatus } from '../types';
 import { formatPercent } from '../lib/format';
+import { formatSnapScore, legendLabel } from '../lib/snap';
 import {
   STATUS_LABELS,
   STATUS_ORDER,
@@ -15,13 +16,14 @@ import {
 interface VerificationTabProps {
   scene: SceneGraph;
   report: VerifyReport | null;
+  snap: SnapReport | null;
   onSeek: (time: number, eventId?: string) => void;
   eventTimes: Map<string, number>;
 }
 
 type Filter = 'all' | VerifyStatus;
 
-export function VerificationTab({ scene, report, onSeek, eventTimes }: VerificationTabProps) {
+export function VerificationTab({ scene, report, snap, onSeek, eventTimes }: VerificationTabProps) {
   const entries = useMemo(() => citationEntries(scene), [scene]);
   const results = useMemo(() => verifyResultMap(report), [report]);
   const counts = useMemo(() => countStatuses(entries, results), [entries, results]);
@@ -32,6 +34,8 @@ export function VerificationTab({ scene, report, onSeek, eventTimes }: Verificat
 
   return (
     <div className="verification-tab">
+      {snap && <SnapAuditCard snap={snap} />}
+
       <div className="verify-hero">
         <div className="verify-rate-block">
           <span className={`verify-rate${rate != null && rate >= 0.95 ? ' good' : rate != null && rate >= 0.8 ? ' warn' : ''}`}>
@@ -130,5 +134,89 @@ function FilterChip({
       {label}
       <span>{count}</span>
     </button>
+  );
+}
+
+function legendHint(legend: Record<string, string> | undefined): string | undefined {
+  if (!legend) return undefined;
+  return Object.entries(legend)
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .map(([score, label]) => `${score} · ${label}`)
+    .join('   |   ');
+}
+
+function SnapAuditCard({ snap }: { snap: SnapReport }) {
+  const ok = snap.snap_status === 'ok';
+  const scores = snap.snap;
+  const rigor = scores.spatial_temporal_rigor;
+  const quality = scores.reconstruction_quality;
+
+  return (
+    <section className={`snap-audit${ok ? '' : ' snap-audit-muted'}`} aria-label="SubQ Snap 1.3 audit">
+      <div className="snap-audit-head">
+        <span className="snap-audit-title">SUBQ SNAP 1.3 AUDIT</span>
+        <span className="snap-audit-model">{snap.model}</span>
+        <span className={`snap-audit-status ${snap.snap_status}`}>{snap.snap_status}</span>
+      </div>
+      {ok ? (
+        <div className="snap-audit-grid">
+          <SnapMetric
+            label="Citations grounded"
+            value={formatPercent(scores.citations_grounded.noul, 2)}
+            fill={scores.citations_grounded.noul}
+            hint="Probability that citations are grounded in the source documents"
+          />
+          <SnapMetric
+            label="Competing accounts separated"
+            value={formatPercent(scores.competing_accounts_separated.noul, 2)}
+            fill={scores.competing_accounts_separated.noul}
+            hint="Probability that competing witness accounts were kept distinct"
+          />
+          <SnapMetric
+            label="Spatial-temporal rigor"
+            value={`${formatSnapScore(rigor.score)}/3`}
+            sub={legendLabel(rigor.score, rigor.legend)}
+            fill={rigor.score / 3}
+            hint={legendHint(rigor.legend)}
+          />
+          <SnapMetric
+            label="Reconstruction quality"
+            value={`${formatSnapScore(quality.score)}/3`}
+            sub={legendLabel(quality.score, quality.legend)}
+            fill={quality.score / 3}
+            hint={legendHint(quality.legend)}
+          />
+        </div>
+      ) : (
+        <p className="snap-audit-note">Snap evaluation did not complete for this case ({snap.snap_status}).</p>
+      )}
+    </section>
+  );
+}
+
+function SnapMetric({
+  label,
+  value,
+  sub,
+  fill,
+  hint,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  fill: number;
+  hint?: string;
+}) {
+  return (
+    <div className="snap-metric" title={hint}>
+      <span className="snap-metric-label">{label}</span>
+      <span className="snap-metric-row">
+        <span className="snap-metric-value">{value}</span>
+        {sub && <span className="snap-metric-sub">{sub}</span>}
+      </span>
+      <span className="snap-meter" aria-hidden="true">
+        <span style={{ width: `${Math.max(0, Math.min(1, fill)) * 100}%` }} />
+      </span>
+    </div>
   );
 }
