@@ -256,8 +256,65 @@ export interface VerifyReport {
   results: VerifyResult[];
 }
 
+/* ------------------------------------------------------------------ */
+/* Exhibit-level display facts                                          */
+/* ------------------------------------------------------------------ */
+
+/** One side of the "why 4M context" benchmark comparison. */
+export interface BenchmarkSnapshot {
+  label: string;
+  context_tokens?: number;
+  pct_corpus?: number;
+  documents?: number;
+  events: number;
+  sightlines: number;
+  contradictions: number;
+}
+
+/** Snap 1.3 quality scores shown beside the audit summary. */
+export interface SnapScore {
+  model: string;
+  score: number;
+  max: number;
+  spatial?: number;
+  /** 0..1 share of citations grounded in the record. */
+  citations_grounded?: number;
+  /** 0..1 share of competing accounts kept separate. */
+  accounts_separated?: number;
+  /** Human-readable band for the composite score, e.g. "Solid". */
+  quality_label?: string;
+}
+
+export interface ContextQuestion {
+  title: string;
+  sources: string[];
+  note: string;
+}
+
+/**
+ * Case-specific numbers that are not carried by the SceneGraph itself
+ * (corpus size before blindness, cold-run cost, benchmark baselines...).
+ * Everything is optional: a bare scene renders with derived values.
+ */
+export interface ExhibitFacts {
+  corpus_documents?: number;
+  content_tokens?: number;
+  anchored_tokens?: number;
+  run_cost_usd?: number;
+  docket_id?: string;
+  /** One-sentence explainer of the accident shown at the top of the docket card. */
+  case_summary?: string;
+  snap?: SnapScore | null;
+  rag?: BenchmarkSnapshot | null;
+  savant?: BenchmarkSnapshot | null;
+  demo_url?: string;
+  record_legend?: string[];
+  context_questions?: ContextQuestion[];
+}
+
 /** inputProps accepted by the CaseExhibit composition. */
 export type CaseExhibitProps = {
   scene: SceneGraph | null;
   verify?: VerifyReport | null;
+  facts?: ExhibitFacts | null;
 };

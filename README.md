@@ -1,14 +1,15 @@
 # DocketReplay
 
-**One evidentiary record in, one defensible reconstruction out.**
+**Complete case records in. Detailed forensic reconstructions out.**
 
 - **Live Interactive Demo:** https://jimishbhayani.github.io/docket-replay/
   ([Flight 1549 (Hero)](https://jimishbhayani.github.io/docket-replay/?case=flight1549) ·
   [Titanic](https://jimishbhayani.github.io/docket-replay/?case=titanic) ·
   [Key Bridge](https://jimishbhayani.github.io/docket-replay/?case=keybridge))
+- **Narrated 1080p Exhibit (111s):** [Watch Flight 1549 Narrated Video (`flight1549_narrated.mp4`)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/flight1549_narrated.mp4?raw=1)
 - **Contest Track:** SubQ Contextmaxxing Competition (`#BuiltWithSavant`) — **Best Document Intelligence**
 
-![DocketReplay — Flight 1549 Dual-Stage Forensic Cutaway](docs/assets/flight1549_still.png)
+[![DocketReplay — Flight 1549 Dual-Stage Forensic Cutaway (click to watch 111s narrated exhibit)](docs/assets/flight1549_still.png)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/flight1549_narrated.mp4?raw=1)
 
 <details>
 <summary>More exhibit stills: Titanic (3.05M tok) &amp; Key Bridge (1.38M tok)</summary>
@@ -286,7 +287,7 @@ Two views:
 cd remotion
 npm install
 
-# 38-second, 1920x1080 / 30 fps exhibit for any case
+# 68-second, 1920x1080 / 30 fps exhibit for any case
 node scripts/render_case.mjs \
   --scene ../examples/titanic.scene.json \
   --verify ../examples/titanic.verify.json \

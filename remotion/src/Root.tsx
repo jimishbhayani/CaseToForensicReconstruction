@@ -10,6 +10,6 @@ export const RemotionRoot: React.FC = () => (
     fps={30}
     width={1920}
     height={1080}
-    defaultProps={{ scene: null, verify: null } satisfies CaseExhibitProps}
+    defaultProps={{ scene: null, verify: null, facts: null } satisfies CaseExhibitProps}
   />
 );

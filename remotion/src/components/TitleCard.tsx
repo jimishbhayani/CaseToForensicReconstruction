@@ -96,7 +96,7 @@ export const TitleCard: React.FC<{
         <div style={{ position: 'absolute', left: 120, top: 246, width: 1130 }}>
           <div style={rise(kicker, 14)}>
             <Kicker color={COLORS.cyan}>
-              Forensic case reconstruction · {meta.case_id}
+              Single-pass blinded docket reconstruction · {meta.case_id}
             </Kicker>
           </div>
 
@@ -113,6 +113,18 @@ export const TitleCard: React.FC<{
               }}
             >
               {meta.title}
+            </div>
+            <div
+              style={{
+                fontFamily: FONT_SANS,
+                fontSize: 22,
+                lineHeight: 1.45,
+                color: COLORS.textDim,
+                marginTop: 18,
+                maxWidth: 980,
+              }}
+            >
+              Blinded primary-source docket read in 1 pass by SubQ Savant (0 RAG · 0 chunking) — every timeline step, sightline, and contradiction backed by verbatim quotes.
             </div>
           </div>
 

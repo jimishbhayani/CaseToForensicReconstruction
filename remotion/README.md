@@ -4,13 +4,16 @@ Renders a `DocketReplay` `SceneGraph` (plus optional
 `verify.json` citation report) into a 1920×1080 / 30 fps forensic exhibit video
 with Remotion.
 
-The exhibit is a 38-second, 1140-frame composition in three acts:
+The exhibit is a 68-second, 2040-frame composition in six cards:
 
-| Frames | Time | Scene |
+| Frames | Time | Card |
 | --- | --- | --- |
-| 0–119 | 0–4 s | **Forensic case title card** — case title, date, location, source-token badge, citation verification rate |
-| 120–989 | 4–33 s | **Tactical courtroom reconstruction** — map-bounds grid, compass, landmarks, interpolated entity positions and trails, narrative tracks, heading arrows, sightline rays, live HUD clock, verbatim quote ticker with `[doc_id \| loc]` badge and verification check, animated red `CONTRADICTION DETECTED` callouts |
-| 990–1139 | 33–38 s | **Forensic audit summary** — entities, events, contradictions surfaced, citation verification breakdown, `#BuiltWithSavant` |
+| 0–149 | 0–5 s | **Docket Replay brand** — wordmark, tagline, `#BuiltWithSavant`, animated radar/dossier motif |
+| 150–389 | 5–13 s | **The problem** — conflicting sources across aviation, maritime, legal and insurance; fragmented RAG vs. a single-pass evidence graph |
+| 390–629 | 13–21 s | **Docket context** — the Flight 1549 record (112 raw files, 1 Hz FDR, ATC, interviews, House hearing, blinded of conclusions) and the questions that must reconcile |
+| 630–1499 | 21–50 s | **Forensic reconstruction** — the dual-stage cutaway (top-down encounter + longitudinal cross-section), regional radar, telemetry, contradictions and the cinema ticker |
+| 1500–1769 | 50–59 s | **Audit summary** — 112 source documents, 2.46M tokens (~$0.29), 20 events, 5 tracks, 6 contradictions, 85.6% citations verified (101/118), Snap 1.3 2.35/3 |
+| 1770–2039 | 59–68 s | **Why 4M context** — 64K BM25 RAG vs. one 4M-context pass, plus the live demo URL |
 
 ## Install
 
@@ -101,17 +104,23 @@ remotion/
   src/
     index.ts                  # registerRoot
     Root.tsx                  # <Composition id="CaseExhibit" ...>
-    CaseExhibit.tsx           # three-act sequence (1140 frames)
+    CaseExhibit.tsx           # six-card sequence (2040 frames)
     theme.ts                  # palette, fonts, event/track colours
     components/
-      TitleCard.tsx           # scene 1
-      Reconstruction.tsx      # scene 2 router: ForensicStage when forensic_replay exists, else the tactical map
+      DocketReplayCard.tsx    # card 1 · brand opener with radar/dossier motif
+      ProblemCard.tsx         # card 2 · RAG fragments vs. single-pass graph
+      DocketContextCard.tsx   # card 3 · the record, the questions to reconcile
+      TitleCard.tsx           # legacy case title card
+      Reconstruction.tsx      # card 4 router: ForensicStage when forensic_replay exists, else the tactical map
       ForensicStage.tsx       # dual-stage close-up replay: top-down encounter + side-elevation cross-section,
                               # regional radar, live telemetry, competing-accounts card, cinema ticker
       MapPanel.tsx            # tactical map (grid, camera, landmarks, entities, tracks, sightlines)
-      AuditSummary.tsx        # scene 3
+      AuditSummary.tsx        # card 5 · run ledger, verification breakdown, Snap score
+      WhyFourMCard.tsx        # card 6 · 64K RAG vs. 4M single pass benchmark
       ui.tsx                  # shared panel / chip / backdrop primitives
     lib/
+      exhibitFacts.ts         # case-level display facts (corpus size, cost, benchmark...)
+      animate.ts              # frame-driven entrance/exit helpers
       types.ts                # SceneGraph + ForensicReplay + verify.json types
       forensicInterp.ts       # smooth sampling of ForensicKeyframe values (continuous + discrete)
       interpolate.ts          # ported from web/src/lib/interpolate.ts
