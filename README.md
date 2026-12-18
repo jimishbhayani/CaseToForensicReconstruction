@@ -11,6 +11,10 @@
 
 [![DocketReplay — Flight 1549 Dual-Stage Forensic Cutaway (click to watch 111s narrated exhibit)](docs/assets/flight1549_still.png)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/docket-replay-flight1549.mp4?raw=1)
 
+
+https://github.com/user-attachments/assets/0deb1423-473a-429e-81a3-f4412578afb3
+
+
 <details>
 <summary>More exhibit stills: Titanic (3.05M tok) &amp; Key Bridge (1.38M tok)</summary>
 
