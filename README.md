@@ -6,9 +6,10 @@
   ([Flight 1549](https://jimishbhayani.github.io/docket-replay/?case=flight1549) ·
   [Titanic](https://jimishbhayani.github.io/docket-replay/?case=titanic) ·
   [Key Bridge](https://jimishbhayani.github.io/docket-replay/?case=keybridge))
-- **Narrated 1080p Exhibit (111s):** [Download MP4 (`docket-replay-flight1549.mp4`)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/docket-replay-flight1549.mp4?raw=1)
 
 https://github.com/user-attachments/assets/0deb1423-473a-429e-81a3-f4412578afb3
+
+<sub>Narrated 1080p Exhibit (111s) · <a href="https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/docket-replay-flight1549.mp4?raw=1">Download MP4 (<code>docket-replay-flight1549.mp4</code>)</a></sub>
 
 <details>
 <summary>More exhibit stills: Titanic (3.05M tok) &amp; Key Bridge (1.38M tok)</summary>
