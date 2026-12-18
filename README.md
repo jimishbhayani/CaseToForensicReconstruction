@@ -6,7 +6,7 @@
   ([Flight 1549](https://jimishbhayani.github.io/docket-replay/?case=flight1549) ·
   [Titanic](https://jimishbhayani.github.io/docket-replay/?case=titanic) ·
   [Key Bridge](https://jimishbhayani.github.io/docket-replay/?case=keybridge))
-- **Narrated 1080p Exhibit (111s):** [Watch Flight 1549 Narrated Video (`docket-replay-flight1549.mp4`)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/docket-replay-flight1549.mp4?raw=1)
+- **Narrated 1080p Exhibit (111s):** [Download MP4 (`docket-replay-flight1549.mp4`)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/docket-replay-flight1549.mp4?raw=1)
 
 https://github.com/user-attachments/assets/0deb1423-473a-429e-81a3-f4412578afb3
 
@@ -19,31 +19,38 @@ https://github.com/user-attachments/assets/0deb1423-473a-429e-81a3-f4412578afb3
 
 </details>
 
-**DocketReplay** turns massive, multi-document accident or inquiry dockets into an
-interactive forensic reconstruction (`SceneGraph`). It maps out the people,
-vehicles, and structures involved, tracks where they were over time, checks who
-could actually see what, flags where accounts clash, and backs every claim with
-a verbatim quote from the record. When a case includes physical structures or
-telemetry, it also builds a step-by-step `forensic_replay`—modeling structural
-state, attitude, and damage over time (such as an aircraft ditching, a hull
-breaking apart, or a bridge span collapsing). You can explore the
-reconstruction interactively in the web viewer, or export it as a 1080p
-Remotion video exhibit in one step.
+When major accidents or disputes happen, investigators collect hundreds of witness
+transcripts, sensor logs, and technical exhibits into a massive case file
+(a **docket**). Turning that raw archive into a verified, visual timeline
+normally takes weeks of manual work.
 
-**SubQ Savant** reads the entire docket in a single pass with no chunking,
-embeddings, or retrieval. A deterministic verifier then checks every quoted
-citation against the source files, while **SubQ Snap 1.3** scores the
-reconstruction on grounding, account separation, spatial-temporal rigor, and
-overall quality, surfacing the audit live alongside the replay.
+**DocketReplay** automates that step, turning multi-million-token dockets into
+an interactive forensic reconstruction (a structured `SceneGraph` timeline and
+map). It maps out the people, vehicles, and structures involved, tracks where
+they were over time, checks who could actually see what, flags where accounts
+clash, and backs every claim with a verbatim quote from the record. When a case
+includes physical structures or sensor logs, it also builds a step-by-step
+`forensic_replay` that models structural state, attitude, and damage over time
+(such as an aircraft ditching, a hull breaking apart, or a bridge span
+collapsing). You can explore the reconstruction interactively in the web viewer,
+or export it as a 1080p Remotion video exhibit in one step.
+
+**SubQ Savant** (a 4M-token long-context model) reads the entire docket in a
+single pass with no chunking, embeddings, or retrieval. A deterministic verifier
+then checks every quoted citation against the source files, while **SubQ Snap
+1.3** (an independent scoring model) grades the reconstruction on grounding,
+account separation, spatial-temporal rigor, and overall quality, surfacing the
+audit live alongside the replay.
 
 Three real-world dockets ship with the repo:
-**[Flight 1549](https://web.ntsb.gov/Docket/?ntsbnumber=DCA09MA026)** (`2.46M`
-content tokens across 112 NTSB files, including 1 Hz FDR telemetry and the
+**[Flight 1549](https://web.ntsb.gov/Docket/?ntsbnumber=DCA09MA026)** (the 2009
+Hudson River ditching, including 1 Hz black-box flight data recorder telemetry
+and the
 [House Aviation hearing](https://www.govinfo.gov/content/pkg/CHRG-111hhrg47866/html/CHRG-111hhrg47866.htm)),
-**[Titanic](https://www.titanicinquiry.org)** (`3.05M` tokens across 353 British
-and U.S. inquiry documents), and
-**[Key Bridge](https://web.ntsb.gov/Docket/?ntsbnumber=DCA24MM031)** (`1.38M`
-tokens across 119 NTSB files).
+**[Titanic](https://www.titanicinquiry.org)** (the 1912 British and U.S.
+wreck inquiries), and
+**[Key Bridge](https://web.ntsb.gov/Docket/?ntsbnumber=DCA24MM031)** (the 2024
+M/V *Dali* allision in Baltimore).
 
 ```mermaid
 flowchart LR
@@ -52,16 +59,14 @@ flowchart LR
     C --> D["Interactive Reconstruction<br/>(+ 1-Step 1080p Video Exhibit)"]
 ```
 
-> **Strictly Blinded:** `ingest/` strips final and preliminary Board conclusion
-> reports, probable-cause rulings, and investigative updates at download time.
-> Savant never sees the published verdict—it reconstructs purely from raw
-> witness, telemetry, and factual exhibits.
+> **Strictly Blinded:** Final reports and probable-cause rulings are stripped before
+> ingestion so the model never sees the official verdict.
 
 ---
 
 ## Why chunked RAG fails at this
 
-Forensic reconstruction is not question answering over isolated passages—what
+Forensic reconstruction is not question answering over isolated passages; what
 matters are the relations *across* documents:
 
 - **Cross-witness sightlines.** Answering whether one observer could actually see
@@ -76,11 +81,11 @@ matters are the relations *across* documents:
   flight-data telemetry on *Flight 1549*). Top-k retrieval surfaces one
   fragment; it cannot resolve a dispute split across documents.
 - **Absences.** What nobody said, what is missing from a log, and which record
-  should have mentioned an event are invisible to similarity search—there is no
+  should have mentioned an event are invisible to similarity search: there is no
   chunk to retrieve for a silence. A single-pass reader can spot an omission;
   RAG cannot embed a passage that is not there.
 - **Account boundaries.** Witness testimony, sensor telemetry, and official
-  submissions must stay separate—merging them is the classic failure mode of
+  submissions must stay separate; merging them is the classic failure mode of
   chunk-and-summarize pipelines. DocketReplay keeps them as distinct
   `narrative_tracks` and logs each disagreement as a `contradiction`.
 
@@ -96,12 +101,12 @@ DocketReplay pairs **SubQ Savant**'s 4M-token single-pass synthesis with
 is both comprehensive and auditable:
 
 1. **SubQ Savant** (`subq-savant-latest`) reads the full anchored corpus in a
-   **4M-token context window**—no chunking, no vector index, and no retrieval—to
-   produce the `SceneGraph` in one request. For example, *Flight 1549*
+   **4M-token context window** (no chunking, no vector index, and no retrieval)
+   to produce the `SceneGraph` in one request. For example, *Flight 1549*
    compiles 112 files plus 1 Hz FDR telemetry (`2.60M` prompt tokens) in one
    pass, and *Titanic* fits all 353 inquiry documents (`3.12M` input tokens)
    into a single completion.
-2. **SubQ Snap** (`subq-snap-1.3`, `POST /v1/systemone`) independently evaluates
+2. **SubQ Snap** (`subq-snap-1.3`) independently evaluates
    the output on a fixed 4-axis rubric: `citations_grounded`,
    `competing_accounts_separated`, `spatial_temporal_rigor` (Inconsistent →
    Schematic → Coherent → Rigorous), and `reconstruction_quality` (Incomplete →
@@ -125,25 +130,19 @@ accounts hold together.
 | Titanic | 3,051,146 content tokens (3,089,852 anchored) | 353 / 2,085 | 3 entities · 19 events · 7 tracks · 6 contradictions · 87 citations · 18 keyframes | 70/87 (80.5%) | 2.090 / 3 |
 | Key Bridge | 1,382,981 content tokens (1,505,530 anchored) | 119 / 3,584 | 2 entities · 16 events · 3 tracks · 2 contradictions · 54 citations · 16 keyframes | 36/54 (66.7%) | 1.602 / 3 |
 
-Across all three cases, Snap 1.3's `citations_grounded` scores **0.9999**
-(Flight 1549), **0.9989** (Titanic), and **0.0058** (Key Bridge);
-`competing_accounts_separated` holds at **0.9985–0.9998**, and
-`spatial_temporal_rigor` spans **0.962–2.143**. Full details are in
-[`benchmarks/GROUND_TRUTH_COMPARISON.md`](benchmarks/GROUND_TRUTH_COMPARISON.md).
+Full per-axis Snap 1.3 scores and ground-truth comparisons against official
+reports are in [`benchmarks/GROUND_TRUTH_COMPARISON.md`](benchmarks/GROUND_TRUTH_COMPARISON.md).
 
-- **Flight 1549 (`DCA09MA026`):** 112 primary files (factual group reports,
-  1 Hz FDR telemetry, and the Feb 24, 2009 House Aviation hearing) compiled in
-  one `~$0.29` Savant pass (`2.60M` prompt / `54.3K` completion tokens) into 20
-  events, 5 competing tracks, 6 contradictions, and a 37.57 m A320 climb,
-  glide, and Hudson ditching cutaway (`85.6%` strictly verified, `94.9%` quote
-  match).
-- **Titanic (`1912 Inquiries`):** 353 British and U.S. inquiry documents
-  (`3.05M` content tokens, `~$0.33` cold) reconstructed into 7 tracks and the
-  02:15–02:18 hull breakup dispute (`80.5%` verified after deterministic
-  chunk-location reconciliation).
-- **Key Bridge (`DCA24MM031`):** 119 NTSB files (`1.38M` content tokens)
-  tracking M/V *Dali*'s two blackouts, anchor drop, and 01:29:09 Pier 17
-  impact.
+- **Flight 1549 (`DCA09MA026`, `~$0.29` uncached):** Combines factual group
+  reports, 1 Hz black-box flight data recorder (FDR) telemetry, and the Feb 24,
+  2009 House Aviation hearing into a 37.57 m A320 climb, glide, and Hudson
+  ditching cutaway.
+- **Titanic (`1912 Inquiries`, `~$0.33` uncached):** Reconstructs the British and
+  U.S. witness-day transcripts into competing observer sightlines and the
+  02:15–02:18 hull breakup dispute.
+- **Key Bridge (`DCA24MM031`):** Tracks M/V *Dali*'s two electrical blackouts,
+  anchor drop, and 01:29:09 Pier 17 impact from the blinded NTSB docket and VDR
+  summary.
 
 ### Single-Window 64K BM25 RAG vs. 1-Pass Savant (All 3 Cases)
 
@@ -244,7 +243,7 @@ sitting in the remaining **95.8%–97.9%** of the record.
 
 ## Honest limits
 
-- **Verbatim occurrence vs. semantic truth:** `verify_citations.py` confirms literal quote presence in the cited `doc_id` and chunk/page overlap—not semantic correctness of every inferred interpretation.
+- **Verbatim occurrence vs. semantic truth:** `verify_citations.py` confirms literal quote presence in the cited `doc_id` and chunk/page overlap, not semantic correctness of every inferred interpretation.
 - **Unpruned PDF artifacts:** Unmatched citations (`not_found`) are reported without pruning and can stem from PDF line-wrap or extraction artifacts in scanned docket documents rather than fabricated quotes.
 - **Docket-level gaps:** When the underlying blinded record lacks an official track or witness sightlines, the reconstruction surfaces those gaps directly (for example, *Key Bridge* at `66.7%` verification with `0` official tracks and `0` sightlines, compared to `5` on *Titanic* and `1` on *Flight 1549*).
 
@@ -390,7 +389,7 @@ file onto the stage) for a case that is not in `examples/`.
 
 Two views:
 
-- **Forensic Cutaway** - the default when a scene carries `forensic_replay`
+- **Forensic Cutaway:** The default when a scene carries `forensic_replay`
   (`web/src/components/ForensicStageView.tsx`, with `ForensicTab.tsx` for the
   inspector). Dual-stage: a top-down close-up encounter view over a
   longitudinal side-elevation cross-section, with compartment flooding (click a
@@ -398,7 +397,7 @@ Two views:
   rotation, funnel falls, bridge-span collapse and the A320 glide/ditching
   profile. A **Primary / Compare** switch overlays a competing account as a
   dashed cyan track/hull.
-- **Tactical Radar Map** - the plan-view map scaled to `map_bounds`, with
+- **Tactical Radar Map:** The plan-view map scaled to `map_bounds`, with
   landmarks, entities, narrative tracks, sightlines, contradictions and
   per-citation verification.
 
@@ -443,7 +442,7 @@ a Remotion-managed Chromium.
 ingest/      source documents -> anchored blinded corpus + manifest; ntsb_docket.py for full NTSB dockets
 engine/      SceneGraph schema (incl. forensic_replay) · single-pass compiler · citation verifier · Snap judge
 examples/    SceneGraphs, verify reports and Snap scores for the three cases
-benchmarks/  GROUND_TRUTH_COMPARISON.md - blinded reconstructions vs. published ground truth + 64K RAG baseline
+benchmarks/  GROUND_TRUTH_COMPARISON.md — blinded reconstructions vs. published ground truth + 64K RAG baseline
 web/         interactive React/Vite viewer: Dual-Stage Forensic Cutaway + Tactical Radar Map
 remotion/    Remotion 1080p MP4 exhibit renderer (ForensicStage + CaseExhibit)
 docs/assets/ exhibit stills and narrated Flight 1549 MP4
