@@ -4,16 +4,16 @@ Renders a `DocketReplay` `SceneGraph` (plus optional
 `verify.json` citation report) into a 1920×1080 / 30 fps forensic exhibit video
 with Remotion.
 
-The exhibit is a 68-second, 2040-frame composition in six cards:
+The exhibit is a 111-second, 3,330-frame composition in six cards:
 
 | Frames | Time | Card |
 | --- | --- | --- |
-| 0–149 | 0–5 s | **Docket Replay brand** — wordmark, tagline, `#BuiltWithSavant`, animated radar/dossier motif |
-| 150–389 | 5–13 s | **The problem** — conflicting sources across aviation, maritime, legal and insurance; fragmented RAG vs. a single-pass evidence graph |
-| 390–629 | 13–21 s | **Docket context** — the Flight 1549 record (112 raw files, 1 Hz FDR, ATC, interviews, House hearing, blinded of conclusions) and the questions that must reconcile |
-| 630–1499 | 21–50 s | **Forensic reconstruction** — the dual-stage cutaway (top-down encounter + longitudinal cross-section), regional radar, telemetry, contradictions and the cinema ticker |
-| 1500–1769 | 50–59 s | **Audit summary** — 112 source documents, 2.46M tokens (~$0.29), 20 events, 5 tracks, 6 contradictions, 85.6% citations verified (101/118), Snap 1.3 2.35/3 |
-| 1770–2039 | 59–68 s | **Why 4M context** — 64K BM25 RAG vs. one 4M-context pass, plus the live demo URL |
+| 0–389 | 0–13 s | **Docket Replay brand:** wordmark, tagline, `#BuiltWithSavant`, animated radar/dossier motif |
+| 390–869 | 13–29 s | **The problem:** conflicting sources across aviation, maritime, legal and insurance; fragmented RAG vs. a single-pass evidence graph |
+| 870–1439 | 29–48 s | **Docket context:** the Flight 1549 record (112 raw files, 1 Hz FDR, interviews, House hearing, blinded of conclusions) and the questions that must reconcile |
+| 1440–2309 | 48–77 s | **Forensic reconstruction:** the dual-stage cutaway (top-down encounter + longitudinal cross-section), regional radar, telemetry, contradictions and the cinema ticker |
+| 2310–2789 | 77–93 s | **Audit summary:** 112 source documents, 2.46M tokens (~$0.29 uncached), 20 events, 5 tracks, 6 contradictions, 85.6% citations verified (101/118), Snap 1.3 2.35/3 |
+| 2790–3329 | 93–111 s | **Why 4M context:** 64K BM25 RAG vs. one 4M-context pass, plus the live demo URL |
 
 ## Install
 
@@ -28,7 +28,7 @@ npm install
 node scripts/render_case.mjs \
   --scene ../examples/flight1549.scene.json \
   --verify ../examples/flight1549.verify.json \
-  --out ../out/flight1549.mp4
+  --out ../out/docket-replay-flight1549.mp4
 ```
 
 `--scene` is required, `--verify` is optional (the ticker then shows
@@ -55,7 +55,7 @@ Examples:
 ```bash
 # quick single frame while iterating on the design
 node scripts/render_case.mjs --scene ../examples/flight1549.scene.json \
-  --verify ../examples/flight1549.verify.json --out ../out/still.png --still 620
+  --verify ../examples/flight1549.verify.json --out ../out/still.png --still 1800
 
 # first 4 seconds only (the title card)
 node scripts/render_case.mjs --scene ../examples/flight1549.scene.json \
@@ -104,8 +104,8 @@ remotion/
   src/
     index.ts                  # registerRoot
     Root.tsx                  # <Composition id="CaseExhibit" ...>
-    CaseExhibit.tsx           # six-card sequence (2040 frames)
-    theme.ts                  # palette, fonts, event/track colours
+    CaseExhibit.tsx           # six-card sequence (3330 frames)
+    theme.ts                  # palette, fonts, event/track colors
     components/
       DocketReplayCard.tsx    # card 1 · brand opener with radar/dossier motif
       ProblemCard.tsx         # card 2 · RAG fragments vs. single-pass graph
@@ -125,7 +125,7 @@ remotion/
       forensicInterp.ts       # smooth sampling of ForensicKeyframe values (continuous + discrete)
       interpolate.ts          # ported from web/src/lib/interpolate.ts
       map.ts                  # ported from web/src/lib/map.ts
-      timeline.ts             # event/track time normalisation + pose sampling
+      timeline.ts             # event/track time normalization + pose sampling
       timewarp.ts             # adaptive time compression for the playback
       format.ts               # number/time formatting
       verify.ts               # joins citations to verify.json results
