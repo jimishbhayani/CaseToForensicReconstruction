@@ -6,10 +6,10 @@
   ([Flight 1549 (Hero)](https://jimishbhayani.github.io/docket-replay/?case=flight1549) ·
   [Titanic](https://jimishbhayani.github.io/docket-replay/?case=titanic) ·
   [Key Bridge](https://jimishbhayani.github.io/docket-replay/?case=keybridge))
-- **Narrated 1080p Exhibit (111s):** [Watch Flight 1549 Narrated Video (`flight1549_narrated.mp4`)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/flight1549_narrated.mp4?raw=1)
+- **Narrated 1080p Exhibit (111s):** [Watch Flight 1549 Narrated Video (`docket-replay-flight1549.mp4`)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/docket-replay-flight1549.mp4?raw=1)
 - **Contest Track:** SubQ Contextmaxxing Competition (`#BuiltWithSavant`) — **Best Document Intelligence**
 
-[![DocketReplay — Flight 1549 Dual-Stage Forensic Cutaway (click to watch 111s narrated exhibit)](docs/assets/flight1549_still.png)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/flight1549_narrated.mp4?raw=1)
+[![DocketReplay — Flight 1549 Dual-Stage Forensic Cutaway (click to watch 111s narrated exhibit)](docs/assets/flight1549_still.png)](https://github.com/jimishbhayani/docket-replay/blob/main/docs/assets/docket-replay-flight1549.mp4?raw=1)
 
 <details>
 <summary>More exhibit stills: Titanic (3.05M tok) &amp; Key Bridge (1.38M tok)</summary>
@@ -149,20 +149,35 @@ because the conflicting passages never entered the top-k window.
 
 ---
 
+## Honest limits
+
+- **Verbatim occurrence vs. semantic truth:** `verify_citations.py` confirms literal quote presence in the cited `doc_id` and chunk/page overlap—not semantic correctness of every inferred interpretation.
+- **Unpruned `not_found` misses:** Missing matches can reflect PDF line-wrap or extraction artifacts rather than fabricated quotes; unmatched citations are reported openly without pruning.
+- **Key Bridge coverage:** Key Bridge (`66.7%` verified, 2 citations shy of Snap's `0.70` threshold) currently has `0` `official` tracks and `0` sightlines (vs. `5` on Titanic and `1` on Flight 1549).
+
+## Blinding
+
+The reconstruction never sees the answer. Full NTSB dockets keep every factual group report, exhibit and telemetry file, but final and preliminary Board conclusion reports, probable-cause statements and investigative updates are skipped at download time by `ingest/ntsb_docket.py`. Titanic inputs keep only the contemporaneous witness-day record—the final reports and rulings are excluded. The model reconstructs from raw evidence; published ground truth is used only to evaluate it afterwards.
+
+---
+
 ## Quick start
 
-The project targets Python 3.12. To create the environment:
+The project targets Python 3.12 with `SUBQ_API_KEY` set in your environment or a local `.env` file (`--base-url` overrides `https://api.subq.ai/v1`).
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# End-to-end for a brand-new case
+.venv/bin/python -m ingest.folder data/mycase --case-id mycase
+.venv/bin/python -m engine.compile_scene data/blinded/mycase.txt
+.venv/bin/python engine/verify_citations.py examples/mycase.scene.json --json-out examples/mycase.verify.json
+.venv/bin/python -m engine.snap_score examples/mycase.scene.json --verify examples/mycase.verify.json --out examples/mycase.snap.json
+cd web && npm install && npm run dev
 ```
 
-Set `SUBQ_API_KEY` in your environment or a local `.env` file (every engine
-command accepts `--api-key-env` and `--env-file`). The default API base is
-`https://api.subq.ai/v1` (`--base-url` overrides it).
-
-## 1 · Ingest - build a blinded, anchored corpus
+<details>
+<summary>1 · Ingest — build a blinded, anchored corpus</summary>
 
 Every document is split into chunks that carry an anchor
 (`=== DOC: <doc_id> | LOC: <loc> ===`), so every later citation resolves to an
@@ -213,7 +228,10 @@ attachment into `099_FDR_10B_1Hz_telemetry.txt` (1,456 1 Hz lines) and
 (`140_House_Aviation_Hearing_2009_02_24_CHRG-111hhrg47866.txt`). Pass
 `--skip-supplements` for raw docket downloads only.
 
-## 2 · Engine - reconstruct, verify, judge
+</details>
+
+<details>
+<summary>2 · Engine — reconstruct, verify, judge</summary>
 
 ```bash
 # Whole corpus -> validated SceneGraph, ONE request (no chunking, no retrieval)
@@ -223,7 +241,7 @@ attachment into `099_FDR_10B_1Hz_telemetry.txt` (1,456 1 Hz lines) and
 # Inspect the request without spending tokens
 .venv/bin/python -m engine.compile_scene data/blinded/mycase.txt --dry-run
 
-# Re-validate/normalise an existing raw model payload
+# Re-validate/normalize an existing raw model payload
 .venv/bin/python -m engine.compile_scene data/blinded/mycase.txt \
   --from-raw examples/mycase.scene.raw.json --out examples/mycase.scene.json
 
@@ -249,12 +267,15 @@ Reproduce a shipped case end to end (Titanic shown):
 
 `compile_scene` refuses oversized inputs only when you pass
 `--max-input-tokens` / `--max-input-chars`; otherwise the whole record goes in
-one message, normalises and chronologically sorts `forensic_replay` keyframes,
+one message, normalizes and chronologically sorts `forensic_replay` keyframes,
 and reconciles unambiguous single-match chunk anchors (`--no-reconcile-locs`
 disables this). `verify_citations` exits non-zero with `--min-rate 0.9` or
 `--fail-on-miss` when you want a CI gate.
 
-## 3 · Web - interactive reconstruction viewer
+</details>
+
+<details>
+<summary>3 · Web — interactive reconstruction viewer</summary>
 
 ```bash
 cd web
@@ -264,8 +285,8 @@ npm run build    # typecheck + production build
 ```
 
 The viewer auto-discovers every `examples/*.scene.json` and pairs it with its
-`*.verify.json`. Use **Load Local .scene.json** (or drag a file onto the stage)
-for a case that is not in `examples/`.
+`*.verify.json` and `*.snap.json`. Use **Load Local .scene.json** (or drag a
+file onto the stage) for a case that is not in `examples/`.
 
 Two views:
 
@@ -276,22 +297,25 @@ Two views:
   compartment to inspect it), lights-out states, hull breakup and stern
   rotation, funnel falls, bridge-span collapse and the A320 glide/ditching
   profile. A **Primary / Compare** switch overlays a competing account as a
-  dashed cyan hull.
+  dashed cyan track/hull.
 - **Tactical Radar Map** - the plan-view map scaled to `map_bounds`, with
   landmarks, entities, narrative tracks, sightlines, contradictions and
   per-citation verification.
 
-## 4 · Remotion - render an MP4 exhibit
+</details>
+
+<details>
+<summary>4 · Remotion — render a 1080p MP4 exhibit</summary>
 
 ```bash
 cd remotion
 npm install
 
-# 68-second, 1920x1080 / 30 fps exhibit for any case
+# 111-second, 1920x1080 / 30 fps exhibit for any case
 node scripts/render_case.mjs \
-  --scene ../examples/titanic.scene.json \
-  --verify ../examples/titanic.verify.json \
-  --out ../out/titanic.mp4
+  --scene ../examples/flight1549.scene.json \
+  --verify ../examples/flight1549.verify.json \
+  --out ../out/docket-replay-flight1549.mp4
 
 # Preview compositions in Remotion Studio
 npm run dev
@@ -301,47 +325,31 @@ When the scene carries `forensic_replay`, the reconstruction act renders the
 same Dual-Stage Forensic Cutaway as the web viewer
 (`remotion/src/components/ForensicStage.tsx`: top-down encounter,
 side-elevation cross-section, regional radar, live telemetry, competing-accounts
-card and cinema ticker); otherwise it falls back to the tactical map. The three
-shipped exhibits - `out/titanic.mp4`, `out/flight1549.mp4` and
-`out/keybridge.mp4` - are 1920x1080, 30 fps, 38 seconds.
+card and cinema ticker); otherwise it falls back to the tactical map. The
+narrated Flight 1549 exhibit (`out/docket-replay-flight1549.mp4` and
+`docs/assets/docket-replay-flight1549.mp4`) is 1920x1080, 30 fps, 111 seconds
+(6 cards / 3,330 frames).
 
 Useful flags: `--still 620` for a single PNG, `--frames 0-119` for the title
 card only, `--scale 0.5` for a quick draft, `--browser <path>` on hosts without
 a Remotion-managed Chromium.
 
-## End-to-end for a brand-new case
+</details>
 
-```bash
-.venv/bin/python -m ingest.folder data/mycase --case-id mycase
-.venv/bin/python -m engine.compile_scene data/blinded/mycase.txt
-.venv/bin/python engine/verify_citations.py examples/mycase.scene.json --json-out examples/mycase.verify.json
-.venv/bin/python -m engine.snap_score examples/mycase.scene.json
-cd web && npm run dev
-# or: cd ../remotion && node scripts/render_case.mjs \
-#   --scene ../examples/mycase.scene.json \
-#   --verify ../examples/mycase.verify.json --out ../out/mycase.mp4
-```
-
-## What is in the box
+<details>
+<summary>What is in the box</summary>
 
 ```
 ingest/      source documents -> anchored blinded corpus + manifest; ntsb_docket.py for full NTSB dockets
 engine/      SceneGraph schema (incl. forensic_replay) · single-pass compiler · citation verifier · Snap judge
 examples/    SceneGraphs, verify reports and Snap scores for the three cases
-benchmarks/  GROUND_TRUTH_COMPARISON.md - blinded reconstructions vs. published ground truth
+benchmarks/  GROUND_TRUTH_COMPARISON.md - blinded reconstructions vs. published ground truth + 64K RAG baseline
 web/         interactive React/Vite viewer: Dual-Stage Forensic Cutaway + Tactical Radar Map
-remotion/    Remotion 1080p MP4 exhibit renderer (ForensicStage)
+remotion/    Remotion 1080p MP4 exhibit renderer (ForensicStage + CaseExhibit)
+docs/assets/ hero stills and narrated Flight 1549 exhibit MP4
 out/         rendered 1080p MP4 exhibits and still frames
 data/raw/    source dockets, PDFs and cached inquiry HTML (git-ignored)
 data/blinded/ anchored corpora + manifests (git-ignored; regenerate with ingest/)
 ```
 
-## Blinding
-
-The reconstruction never sees the answer. Full NTSB dockets keep every factual
-group report, exhibit and telemetry file, but final and preliminary Board
-conclusion reports, probable-cause statements and investigative updates are
-skipped at download time by `ingest/ntsb_docket.py`. Titanic inputs keep only
-the contemporaneous witness-day record - the final reports and rulings are
-excluded. The model reconstructs from raw evidence; the published ground truth
-is used only to evaluate it afterwards.
+</details>
